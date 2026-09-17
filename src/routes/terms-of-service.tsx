@@ -24,7 +24,7 @@ const SECTIONS: LegalSection[] = [
     heading: "Acceptance of Terms",
     body: (
       <p>
-        By accessing or using LUNA (also referred to as Luna.io or StudyLUNA), you agree to these Terms
+        By accessing or using LUNA (also referred to as StudyLuna.ai or StudyLUNA), you agree to these Terms
         of Service and to our Privacy Policy. If you do not agree with any part of these terms, please
         stop using the platform. If you use LUNA on behalf of a college, club or organisation, you
         confirm that you are authorised to accept these terms for them.

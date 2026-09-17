@@ -53,7 +53,7 @@ Learner profile:
 - Study time available: ${data.hoursPerWeek} hours per week
 - Interests / notes: ${data.interests || "none given"}
 
-Known Luna.io career tracks:
+Known StudyLuna.ai career tracks:
 ${tracks}
 
 Available mini projects (slug | title | domain | level):

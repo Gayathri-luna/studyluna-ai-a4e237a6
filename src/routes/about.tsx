@@ -20,13 +20,13 @@ import {
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Luna.io" },
+      { title: "About StudyLuna.ai" },
       {
         name: "description",
         content:
-          "Learn about Luna.io's mission, vision, core values, and the team behind the AI-powered learning platform for engineering students.",
+          "Learn about StudyLuna.ai's mission, vision, core values, and the team behind the AI-powered learning platform for engineering students.",
       },
-      { property: "og:title", content: "About Luna.io" },
+      { property: "og:title", content: "About StudyLuna.ai" },
       {
         property: "og:description",
         content:
@@ -123,7 +123,7 @@ function AboutPage() {
             Every Branch · Every Engineer · AI
           </div>
           <h1 className="text-4xl font-extrabold tracking-tight text-gradient-circuit sm:text-5xl">
-            About Luna.io
+            About StudyLuna.ai
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
             Empowering the next generation of engineers across every branch with
@@ -141,7 +141,7 @@ function AboutPage() {
               Our Mission
             </div>
             <p className="text-lg leading-relaxed text-muted-foreground">
-              Luna.io is an AI-powered platform built to make engineering education
+              StudyLuna.ai is an AI-powered platform built to make engineering education
               accessible, practical, and career-focused for every branch.
               The goal is to help learners confidently navigate their degree by providing
               structured learning paths, career roadmaps, project guidance, AI
@@ -204,12 +204,12 @@ function AboutPage() {
                     Gayathri Marasani
                   </h3>
                   <p className="text-sm font-medium text-primary">
-                    Founder & Developer of Luna.io
+                    Founder & Developer of StudyLuna.ai
                   </p>
                 </div>
 
                 <blockquote className="border-l-4 border-primary pl-4 italic text-muted-foreground">
-                  &ldquo;I created Luna.io to solve a problem faced by many
+                  &ldquo;I created StudyLuna.ai to solve a problem faced by many
                   engineering students—knowing what to learn, where to start, and how to build a
                   successful career. My vision is to create a platform where every
                   engineering student can find
@@ -314,11 +314,11 @@ function AboutPage() {
                       Varshini Yarramsetty
                     </h3>
                     <p className="text-sm font-medium text-primary">
-                      Co-Founder of Luna.io
+                      Co-Founder of StudyLuna.ai
                     </p>
                   </div>
                   <p className="text-sm leading-relaxed text-muted-foreground">
-                    Co-Founder at Luna.io, working alongside the founder on
+                    Co-Founder at StudyLuna.ai, working alongside the founder on
                     content, learning experience, and community growth for
                     engineering students.
                   </p>
