@@ -127,7 +127,7 @@ function HealthIndexPage() {
                 </span>
               </Link>
               <div className="mt-3 flex flex-wrap items-center gap-2">
-                <AskLunaButton variant="inline" topic={guide.title} label="Ask Luna" />
+                <AskLunaButton variant="inline" topic={guide.title} label="Ask StudyLuna.ai" />
                 <BookmarkButton
                   item={{
                     kind: "health",

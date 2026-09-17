@@ -56,7 +56,7 @@ function InterestsPage() {
               </span>
             </Link>
             <div className="mt-3 flex flex-wrap items-center gap-2">
-              <AskLunaButton variant="inline" topic={item.name} label="Ask Luna" />
+              <AskLunaButton variant="inline" topic={item.name} label="Ask StudyLuna.ai" />
               <BookmarkButton
                 item={{
                   kind: "interest",

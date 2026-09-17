@@ -136,7 +136,7 @@ function CareerHubPage() {
           Every listing links straight to the official page — no generic redirects, no dead ends.
         </p>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-          <AskLunaButton variant="inline" topic="career opportunities for engineering students" label="Ask Luna for a plan" />
+          <AskLunaButton variant="inline" topic="career opportunities for engineering students" label="Ask StudyLuna.ai for a plan" />
           <Link
             to="/hub"
             search={{ tab: "career" }}
@@ -324,7 +324,7 @@ function CareerHubPage() {
                 >
                   Official source <ExternalLink className="h-3.5 w-3.5" />
                 </a>
-                <AskLunaButton variant="inline" topic={`${o.title} preparation`} label="Ask Luna" />
+                <AskLunaButton variant="inline" topic={`${o.title} preparation`} label="Ask StudyLuna.ai" />
               </div>
             </article>
           ))}

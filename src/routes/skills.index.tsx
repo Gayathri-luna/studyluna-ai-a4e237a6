@@ -69,7 +69,7 @@ function SkillGrid({ items, query }: { items: Skill[]; query: string }) {
           <AskLunaButton
             variant="inline"
             topic={skill.name}
-            label="Ask Luna"
+            label="Ask StudyLuna.ai"
             className="mt-3"
           />
         </div>
