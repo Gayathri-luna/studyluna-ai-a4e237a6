@@ -51,7 +51,7 @@ export async function verifyRequestUser(request: Request): Promise<Verified> {
   return { userId };
 }
 
-/** Increments the caller's daily LunaAI counter and enforces the cap. */
+/** Increments the caller's daily StudyLuna.ai counter and enforces the cap. */
 export async function consumeAiQuota(userId: string): Promise<Response | null> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   // NOTE: `rpc` must stay bound to the client — detaching it loses `this`.
@@ -80,7 +80,7 @@ export async function consumeAiQuota(userId: string): Promise<Response | null> {
   return null;
 }
 
-/** Guests may try LunaAI without an account: 10 messages per 10 minutes per IP. */
+/** Guests may try StudyLuna.ai without an account: 10 messages per 10 minutes per IP. */
 export const GUEST_MESSAGE_LIMIT = 10;
 export const GUEST_WINDOW_MS = 10 * 60_000;
 const guestHits = new Map<string, number[]>();

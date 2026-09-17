@@ -42,7 +42,7 @@ const SECTIONS: LegalSection[] = [
           <li>Mini project ideas with procedures</li>
           <li>Government job and exam preparation guides</li>
           <li>Career updates and community features</li>
-          <li>LunaAI, an AI mentor that answers study questions and works with uploaded files</li>
+          <li>StudyLuna.ai, an AI mentor that answers study questions and works with uploaded files</li>
         </ul>
         <p>
           Features may be added, changed or removed at any time as the platform evolves. Some features
@@ -80,7 +80,7 @@ const SECTIONS: LegalSection[] = [
             it.
           </li>
           <li>
-            Misuse LunaAI — including attempting to bypass usage limits, using multiple accounts to get
+            Misuse StudyLuna.ai — including attempting to bypass usage limits, using multiple accounts to get
             extra AI capacity, reselling access, using it to generate harmful, illegal, hateful or
             sexually explicit material, or using it to cheat in an exam or assessment where AI help is
             not permitted.
@@ -96,7 +96,7 @@ const SECTIONS: LegalSection[] = [
           </li>
         </ul>
         <p>
-          To keep the AI mentor available and affordable for everyone, LunaAI has fair-use limits,
+          To keep the AI mentor available and affordable for everyone, StudyLuna.ai has fair-use limits,
           including a daily message cap per account. We may adjust these limits at any time.
         </p>
       </>
@@ -188,7 +188,7 @@ const SECTIONS: LegalSection[] = [
     heading: "Account Suspension & Termination",
     body: (
       <p>
-        We may suspend or terminate an account that breaches these terms, abuses LunaAI, harms other
+        We may suspend or terminate an account that breaches these terms, abuses StudyLuna.ai, harms other
         users, or creates legal or security risk — usually with notice, and immediately where the risk
         is serious. You can delete your account at any time from your account settings or by emailing
         us. On termination, your right to use the platform ends and your personal data is handled as
@@ -225,7 +225,7 @@ function TermsPage() {
     <LegalPage
       title="Terms of Service"
       updated="13 August 2026"
-      intro="These terms explain what you can expect from LUNA and what we expect from you when you use our roadmaps, skill guides, projects, government job guides, resources, community and the LunaAI mentor."
+      intro="These terms explain what you can expect from LUNA and what we expect from you when you use our roadmaps, skill guides, projects, government job guides, resources, community and the StudyLuna.ai mentor."
       sections={SECTIONS}
     />
   );

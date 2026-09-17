@@ -66,7 +66,7 @@ export const ACTIVITY_LABELS: { kind: ActivityKind; label: string; hint: string 
   { kind: "assignment", label: "Assignment done", hint: "Completed a self-assignment end to end" },
   { kind: "project", label: "Project milestone", hint: "Shipped a build step of a project" },
   { kind: "reading", label: "Study reading", hint: "Read notes, docs or a resource page" },
-  { kind: "ai-session", label: "LunaAI study session", hint: "Learned a concept with LunaAI" },
+  { kind: "ai-session", label: "StudyLuna.ai study session", hint: "Learned a concept with StudyLuna.ai" },
 ];
 
 /* ---------------- Levels ---------------- */
@@ -219,7 +219,7 @@ export const CHALLENGES: Challenge[] = [
   {
     id: "w-teach",
     title: "Explain it simply",
-    goal: "Explain one difficult topic in your own words to LunaAI or a friend.",
+    goal: "Explain one difficult topic in your own words to StudyLuna.ai or a friend.",
     why: "Teaching exposes the gaps you did not know you had.",
     xp: 50,
     cadence: "Weekly",

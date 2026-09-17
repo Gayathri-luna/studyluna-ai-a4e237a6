@@ -221,13 +221,13 @@ function BranchRoadmapPage() {
         <div className="rounded-2xl border border-border/70 bg-card/50 p-6 text-center backdrop-blur-xl">
           <h2 className="text-lg font-bold text-foreground">Want this tailored to you?</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Tell Luna AI your semester and hours per week for a personalised plan.
+            Tell StudyLuna.ai your semester and hours per week for a personalised plan.
           </p>
           <Link
             to="/luna-ai"
             className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.03]"
           >
-            <Sparkles className="h-4 w-4" /> Ask Luna AI
+            <Sparkles className="h-4 w-4" /> Ask StudyLuna.ai
           </Link>
         </div>
       </div>

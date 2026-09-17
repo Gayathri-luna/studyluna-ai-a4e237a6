@@ -155,7 +155,7 @@ function InterestPage() {
         to="/luna-ai"
         className="mt-12 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.03]"
       >
-        <Sparkles className="h-4 w-4" /> Ask Luna AI about {interest.name}
+        <Sparkles className="h-4 w-4" /> Ask StudyLuna.ai about {interest.name}
       </Link>
     </div>
   );

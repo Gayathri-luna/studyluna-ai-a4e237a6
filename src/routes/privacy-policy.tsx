@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
 
 const DESCRIPTION =
-  "How LUNA collects, uses, stores and protects your data — accounts, learning progress, LunaAI chats, cookies, retention and your privacy rights.";
+  "How LUNA collects, uses, stores and protects your data — accounts, learning progress, StudyLuna.ai chats, cookies, retention and your privacy rights.";
 
 export const Route = createFileRoute("/privacy-policy")({
   head: () => ({
@@ -39,7 +39,7 @@ const SECTIONS: LegalSection[] = [
             progress, completed) and bookmarks.
           </li>
           <li>
-            <strong>LunaAI chat data</strong> — the messages you send, the AI's replies, and any images,
+            <strong>StudyLuna.ai chat data</strong> — the messages you send, the AI's replies, and any images,
             audio or documents you attach for analysis.
           </li>
           <li>
@@ -61,7 +61,7 @@ const SECTIONS: LegalSection[] = [
         <li>To create and secure your account and sign you in</li>
         <li>To personalise roadmaps, subjects, projects and career updates to your branch</li>
         <li>To save your plans, progress, bookmarks and chat history across devices</li>
-        <li>To generate answers through LunaAI and to enforce fair usage limits</li>
+        <li>To generate answers through StudyLuna.ai and to enforce fair usage limits</li>
         <li>To fix bugs, monitor reliability and improve the platform</li>
         <li>To respond to your support or privacy requests</li>
       </ul>
@@ -92,7 +92,7 @@ const SECTIONS: LegalSection[] = [
             <strong>Hosting and content delivery</strong> — serves the website and handles requests.
           </li>
           <li>
-            <strong>AI model providers</strong> — the text, image and audio you send to LunaAI is
+            <strong>AI model providers</strong> — the text, image and audio you send to StudyLuna.ai is
             forwarded to third-party AI model providers (currently Google Gemini models accessed
             through our AI gateway) to generate a response. Do not send confidential or sensitive
             personal information to the AI mentor.
@@ -127,7 +127,7 @@ const SECTIONS: LegalSection[] = [
       <ul>
         <li>Account, profile and progress data is kept while your account is active.</li>
         <li>
-          LunaAI chat history is kept until you delete the conversation or your account; locally stored
+          StudyLuna.ai chat history is kept until you delete the conversation or your account; locally stored
           threads stay only in your browser.
         </li>
         <li>AI usage counters are kept for a short period for abuse prevention.</li>
@@ -209,7 +209,7 @@ function PrivacyPage() {
     <LegalPage
       title="Privacy Policy"
       updated="13 August 2026"
-      intro="This policy explains what data LUNA collects when you use our roadmaps, skills, projects, government job guides, community and the LunaAI mentor — and how we use, store and protect it."
+      intro="This policy explains what data LUNA collects when you use our roadmaps, skills, projects, government job guides, community and the StudyLuna.ai mentor — and how we use, store and protect it."
       sections={SECTIONS}
     />
   );

@@ -24,9 +24,9 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-const TITLE = "Luna AI V3 Pro — ₹299/month | StudyLUNA";
+const TITLE = "StudyLuna.ai V3 Pro — ₹299/month | StudyLUNA";
 const DESCRIPTION =
-  "Luna AI V3 Pro is the premium StudyLUNA AI plan: advanced Luna AI, image, video, flashcard, podcast, notes, quiz and presentation generation, advanced file analysis and higher usage limits for ₹299/month.";
+  "StudyLuna.ai V3 Pro is the premium StudyLUNA AI plan: advanced StudyLuna.ai, image, video, flashcard, podcast, notes, quiz and presentation generation, advanced file analysis and higher usage limits for ₹299/month.";
 const URL = "https://studyluna-ai.lovable.app/luna-pro";
 
 export const Route = createFileRoute("/luna-pro")({
@@ -48,7 +48,7 @@ export const Route = createFileRoute("/luna-pro")({
 const PRO_FEATURES = [
   {
     icon: Brain,
-    title: "Advanced Luna AI",
+    title: "Advanced StudyLuna.ai",
     text: "Deeper reasoning, longer context and step-by-step explanations built for tough engineering concepts.",
   },
   {
@@ -129,7 +129,7 @@ function LunaProPage() {
         </span>
 
         <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-          ✨ Luna AI V3 Pro
+          ✨ StudyLuna.ai V3 Pro
         </h1>
         <p className="mt-3 max-w-2xl text-base text-muted-foreground sm:text-lg">
           The smarter AI learning experience for students — every premium Luna tool in one place.
@@ -146,7 +146,7 @@ function LunaProPage() {
           className="mt-7 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-lg transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Sparkles className="h-4 w-4" />
-          Upgrade to Luna AI V3 Pro — ₹299/month
+          Upgrade to StudyLuna.ai V3 Pro — ₹299/month
         </button>
 
         <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground">
@@ -186,7 +186,7 @@ function LunaProPage() {
         </div>
         <ul className="space-y-2 text-sm">
           {[
-            "Free: chat with Luna AI, roadmaps, skills, projects and resources",
+            "Free: chat with StudyLuna.ai, roadmaps, skills, projects and resources",
             "Pro: image, video, flashcards, podcast, quiz and presentation generation",
             "Pro: advanced study notes and advanced file analysis",
             "Pro: higher daily usage limits and early access to new features",
@@ -205,7 +205,7 @@ function LunaProPage() {
           onClick={() => setOpen(true)}
           className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.03]"
         >
-          <Sparkles className="h-4 w-4" /> Upgrade to Luna AI V3 Pro — ₹299/month
+          <Sparkles className="h-4 w-4" /> Upgrade to StudyLuna.ai V3 Pro — ₹299/month
         </button>
         <Link
           to="/luna-ai"
@@ -223,7 +223,7 @@ function LunaProPage() {
               <Sparkles className="h-5 w-5 text-primary" /> Checkout is not live yet
             </DialogTitle>
             <DialogDescription>
-              Luna AI V3 Pro is ₹299/month. Online payment isn’t connected to StudyLUNA yet, so no
+              StudyLuna.ai V3 Pro is ₹299/month. Online payment isn’t connected to StudyLUNA yet, so no
               charge can be made and no subscription is activated right now. Once payments are
               connected, this button will open a real, secure checkout.
             </DialogDescription>

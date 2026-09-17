@@ -10,7 +10,7 @@ export function loginHref(redirect: string) {
 
 /**
  * Gates a feature behind login. Browsing public pages stays open;
- * this is only used for LunaAI and community participation.
+ * this is only used for StudyLuna.ai and community participation.
  */
 export function RequireAuth({
   children,

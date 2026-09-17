@@ -42,7 +42,7 @@ export function ProjectGuide({ project }: { project: BranchProject }) {
           <AskLunaButton
             variant="inline"
             topic={`building the project "${project.title}" (${project.aim})`}
-            label="Ask Luna AI about this project"
+            label="Ask StudyLuna.ai about this project"
           />
         </div>
       </CardHeader>

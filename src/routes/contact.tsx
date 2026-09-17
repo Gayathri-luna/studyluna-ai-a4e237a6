@@ -103,7 +103,7 @@ function ContactPage() {
         <MessageSquare className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
         <p className="text-sm text-muted-foreground">
           Quick questions about roadmaps, skills or projects are usually answered
-          instantly by Luna AI — try it before emailing.
+          instantly by StudyLuna.ai — try it before emailing.
         </p>
       </div>
     </div>

@@ -120,10 +120,10 @@ type MediaItem = {
 function friendlyError(error: unknown): string {
   const raw = (error instanceof Error ? error.message : String(error ?? "")).trim();
   if (!raw || /^(error|failed to fetch|load failed)$/i.test(raw)) {
-    return "Could not reach LunaAI. Check your connection and try again.";
+    return "Could not reach StudyLuna.ai. Check your connection and try again.";
   }
   if (/<\/?[a-z]/i.test(raw) || raw.length > 220) {
-    return "LunaAI could not respond. Please try again.";
+    return "StudyLuna.ai could not respond. Please try again.";
   }
   return raw;
 }
@@ -446,7 +446,7 @@ function ChatWindow({
         continue;
       }
       if (file.type.startsWith("audio/") && !/mpeg|mp3|wav/.test(file.type)) {
-        toast.error("Audio must be mp3 or wav so LunaAI can actually process it.");
+        toast.error("Audio must be mp3 or wav so StudyLuna.ai can actually process it.");
         continue;
       }
       next.push({
@@ -520,7 +520,7 @@ function ChatWindow({
     void submit(initialInput);
   }, [autoSend, authLoading, initialInput, messages.length]);
 
-  /** Sends a YouTube video to LunaAI, using its captions when available. */
+  /** Sends a YouTube video to StudyLuna.ai, using its captions when available. */
   const submitYouTube = async (rawUrl: string, pasted?: string, questionOverride?: string) => {
     const videoId = extractVideoId(rawUrl);
     if (!videoId) {
@@ -835,7 +835,7 @@ function ChatWindow({
         )}
 
         {status === "submitted" && (
-          <p className="animate-pulse text-sm text-muted-foreground">LunaAI is thinking…</p>
+          <p className="animate-pulse text-sm text-muted-foreground">StudyLuna.ai is thinking…</p>
         )}
 
         {media.map((item) => (
@@ -918,7 +918,7 @@ function ChatWindow({
         <div className="mt-3 rounded-xl border border-border bg-card p-4">
           <p className="text-sm font-semibold text-foreground">🎙️ Podcast learning</p>
           <p className="mt-1 text-xs text-muted-foreground">
-            Upload an mp3/wav episode, then pick what LunaAI should produce.
+            Upload an mp3/wav episode, then pick what StudyLuna.ai should produce.
           </p>
           <Button
             type="button"
@@ -981,7 +981,7 @@ function ChatWindow({
         <div className="mt-3 rounded-xl border border-border bg-card p-4">
           <p className="text-sm font-medium text-foreground">Learn from a YouTube video</p>
           <p className="mt-1 text-xs text-muted-foreground">
-            Paste a video link and LunaAI will read its captions, then explain and summarise it.
+            Paste a video link and StudyLuna.ai will read its captions, then explain and summarise it.
           </p>
           <div className="mt-3 flex flex-col gap-2 sm:flex-row">
             <input

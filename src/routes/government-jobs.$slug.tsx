@@ -118,7 +118,7 @@ function GovJobDetail() {
         to="/luna-ai"
         className="mt-8 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.03]"
       >
-        Ask Luna AI to plan your {job.org} preparation
+        Ask StudyLuna.ai to plan your {job.org} preparation
       </Link>
     </div>
   );
