@@ -60,7 +60,7 @@ export function LearningHubPanel() {
           Your personalised learning roadmap
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          Tell Luna AI where you are and where you want to land. You get a phased
+          Tell StudyLuna.ai where you are and where you want to land. You get a phased
           study plan, a weekly routine, interview topics, and mini projects
           matched to your level.
         </p>

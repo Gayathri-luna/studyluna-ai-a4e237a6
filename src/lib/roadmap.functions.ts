@@ -53,7 +53,7 @@ Learner profile:
 - Study time available: ${data.hoursPerWeek} hours per week
 - Interests / notes: ${data.interests || "none given"}
 
-Known Luna.io career tracks:
+Known StudyLuna.ai career tracks:
 ${tracks}
 
 Available mini projects (slug | title | domain | level):
@@ -85,12 +85,12 @@ Respond with ONLY a JSON object (no markdown fences, no commentary) shaped exact
     try {
       parsed = JSON.parse(cleaned.slice(cleaned.indexOf("{"), cleaned.lastIndexOf("}") + 1));
     } catch {
-      throw new Error("Luna AI returned an unexpected response. Please try again.");
+      throw new Error("StudyLuna.ai returned an unexpected response. Please try again.");
     }
 
     const result = PlanSchema.safeParse(parsed);
     if (!result.success) {
-      throw new Error("Luna AI returned an incomplete roadmap. Please try again.");
+      throw new Error("StudyLuna.ai returned an incomplete roadmap. Please try again.");
     }
 
     const projects = result.data.projectSlugs

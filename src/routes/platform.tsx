@@ -37,8 +37,8 @@ export const Route = createFileRoute("/platform")({
 const FEATURES = [
   {
     icon: Bot,
-    title: "LunaAI 7.0 — Multimodal AI Learning Assistant",
-    text: "LunaAI understands text, photos, audio and podcasts, answers concept doubts, explains circuits and code, and mentors you like a senior engineer.",
+    title: "StudyLuna.ai — Multimodal AI Learning Assistant",
+    text: "StudyLuna.ai understands text, photos, audio and podcasts, answers concept doubts, explains circuits and code, and mentors you like a senior engineer.",
   },
   {
     icon: RouteIcon,
@@ -214,7 +214,7 @@ function PlatformPage() {
             to="/luna-ai"
             className="inline-flex items-center justify-center rounded-md border border-primary/40 bg-card/60 px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
           >
-            Ask Luna AI
+            Ask StudyLuna.ai
           </Link>
         </div>
       </section>

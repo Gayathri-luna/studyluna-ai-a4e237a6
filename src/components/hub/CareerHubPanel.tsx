@@ -38,7 +38,7 @@ export function CareerHubPanel() {
           className="mt-6 inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
         >
           <Sparkles className="h-4 w-4" />
-          Ask Luna AI to personalise a roadmap
+          Ask StudyLuna.ai to personalise a roadmap
         </Link>
       </header>
 
@@ -176,7 +176,7 @@ export function CareerHubPanel() {
           Not sure which track fits you?
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
-          Tell Luna AI your semester, interests, and available time. It will
+          Tell StudyLuna.ai your semester, interests, and available time. It will
           shortlist a track and turn it into a weekly study plan.
         </p>
         <Link
@@ -184,7 +184,7 @@ export function CareerHubPanel() {
           className="mt-6 inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
         >
           <Sparkles className="h-4 w-4" />
-          Open Luna AI
+          Open StudyLuna.ai
         </Link>
       </section>
     </div>

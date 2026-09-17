@@ -38,7 +38,7 @@ function ProgressPage() {
           </h1>
           <p className="mt-3 text-muted-foreground">
             Motivation without the noise. Every point here comes from real study work — lessons,
-            quizzes, assignments, projects and LunaAI sessions — and every badge tells you exactly
+            quizzes, assignments, projects and StudyLuna.ai sessions — and every badge tells you exactly
             why you earned it.
           </p>
         </header>

@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import lunaLogo from "@/assets/luna-logo.png";
 
 const DESCRIPTION =
-  "Sign in to LUNA to save your Luna AI chats, bookmarks and learning progress across devices.";
+  "Sign in to LUNA to save your StudyLuna.ai chats, bookmarks and learning progress across devices.";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({

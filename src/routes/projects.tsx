@@ -61,7 +61,7 @@ function ProjectsPage() {
           className="mt-6 inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
         >
           <Sparkles className="h-4 w-4" />
-          Ask Luna AI to debug or extend a project
+          Ask StudyLuna.ai to debug or extend a project
         </Link>
       </header>
 
@@ -89,7 +89,7 @@ function ProjectsPage() {
         ) : (
           <p className="text-center text-sm text-muted-foreground">
             Detailed guides for this branch are coming soon — meanwhile use the project ideas above
-            and ask Luna AI for a full procedure.
+            and ask StudyLuna.ai for a full procedure.
           </p>
         )}
       </div>

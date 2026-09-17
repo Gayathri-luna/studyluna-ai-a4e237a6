@@ -1,5 +1,5 @@
 /**
- * YouTube URL helpers shared by the LunaAI chat UI and the transcript route.
+ * YouTube URL helpers shared by the StudyLuna.ai chat UI and the transcript route.
  */
 
 const ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;

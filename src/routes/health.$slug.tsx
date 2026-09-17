@@ -80,7 +80,7 @@ function HealthGuidePage() {
       <p className="mt-3 text-muted-foreground">{guide.summary}</p>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <AskLunaButton variant="inline" topic={guide.title} label="Ask Luna about this" />
+        <AskLunaButton variant="inline" topic={guide.title} label="Ask StudyLuna.ai about this" />
         <BookmarkButton
           item={{ kind: "health", slug: guide.slug, label: guide.title, href: `/health/${guide.slug}` }}
         />

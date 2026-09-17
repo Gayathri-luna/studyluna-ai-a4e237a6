@@ -1,5 +1,5 @@
 /**
- * Daily greeting + motivational quote for the Luna AI chat.
+ * Daily greeting + motivational quote for the StudyLuna.ai chat.
  *
  * Both values are derived from the clock and the calendar day, so every student
  * sees the same quote on a given day and a brand new one the next morning.

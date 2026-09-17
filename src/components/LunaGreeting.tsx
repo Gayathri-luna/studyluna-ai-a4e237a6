@@ -3,7 +3,7 @@ import { useAuth } from "@/lib/auth";
 import { dayIndex, greetingForHour, learnerName, quoteForDay } from "@/lib/luna-greeting";
 
 /**
- * Calm cosmic welcome shown at the top of the Luna AI chat. It refreshes the
+ * Calm cosmic welcome shown at the top of the StudyLuna.ai chat. It refreshes the
  * greeting as the hours pass and picks a new quote once the date changes, so a
  * student who leaves the tab open still gets tomorrow's line tomorrow.
  */
