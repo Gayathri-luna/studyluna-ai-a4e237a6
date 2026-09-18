@@ -258,6 +258,155 @@ export type Database = {
         }
         Relationships: []
       }
+      project_comments: {
+        Row: {
+          author_name: string | null
+          body: string
+          created_at: string
+          id: string
+          project_id: string
+          user_id: string
+        }
+        Insert: {
+          author_name?: string | null
+          body: string
+          created_at?: string
+          id?: string
+          project_id: string
+          user_id: string
+        }
+        Update: {
+          author_name?: string | null
+          body?: string
+          created_at?: string
+          id?: string
+          project_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "project_comments_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "student_projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      project_files: {
+        Row: {
+          created_at: string
+          file_name: string
+          fingerprint: string | null
+          id: string
+          kind: string
+          mime_type: string
+          path: string
+          project_id: string
+          size_bytes: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          file_name: string
+          fingerprint?: string | null
+          id?: string
+          kind?: string
+          mime_type: string
+          path: string
+          project_id: string
+          size_bytes: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          file_name?: string
+          fingerprint?: string | null
+          id?: string
+          kind?: string
+          mime_type?: string
+          path?: string
+          project_id?: string
+          size_bytes?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "project_files_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "student_projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      project_reports: {
+        Row: {
+          created_at: string
+          details: string | null
+          id: string
+          project_id: string
+          reason: string
+          reporter_id: string
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          details?: string | null
+          id?: string
+          project_id: string
+          reason: string
+          reporter_id: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          details?: string | null
+          id?: string
+          project_id?: string
+          reason?: string
+          reporter_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "project_reports_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "student_projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      project_votes: {
+        Row: {
+          created_at: string
+          id: string
+          project_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          project_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          project_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "project_votes_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "student_projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       roadmaps: {
         Row: {
           branch: string
@@ -330,6 +479,108 @@ export type Database = {
           topic?: string | null
           unit?: string | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      student_projects: {
+        Row: {
+          anonymous: boolean
+          branch: string | null
+          category: string | null
+          comment_count: number
+          components: string[]
+          created_at: string
+          demo_video_url: string | null
+          description: string | null
+          display_name: string | null
+          duplicate_warning: Json | null
+          expected_result: string | null
+          final_result: string | null
+          github_url: string | null
+          helpful_count: number
+          id: string
+          outdated: boolean
+          problem_statement: string | null
+          project_status: string
+          project_type: string
+          published_at: string | null
+          report_count: number
+          review_note: string | null
+          review_status: string
+          steps: string[]
+          submitted_at: string | null
+          technologies: string[]
+          title: string
+          updated_at: string
+          user_id: string
+          visibility: string
+          year_semester: string | null
+        }
+        Insert: {
+          anonymous?: boolean
+          branch?: string | null
+          category?: string | null
+          comment_count?: number
+          components?: string[]
+          created_at?: string
+          demo_video_url?: string | null
+          description?: string | null
+          display_name?: string | null
+          duplicate_warning?: Json | null
+          expected_result?: string | null
+          final_result?: string | null
+          github_url?: string | null
+          helpful_count?: number
+          id?: string
+          outdated?: boolean
+          problem_statement?: string | null
+          project_status?: string
+          project_type?: string
+          published_at?: string | null
+          report_count?: number
+          review_note?: string | null
+          review_status?: string
+          steps?: string[]
+          submitted_at?: string | null
+          technologies?: string[]
+          title: string
+          updated_at?: string
+          user_id: string
+          visibility?: string
+          year_semester?: string | null
+        }
+        Update: {
+          anonymous?: boolean
+          branch?: string | null
+          category?: string | null
+          comment_count?: number
+          components?: string[]
+          created_at?: string
+          demo_video_url?: string | null
+          description?: string | null
+          display_name?: string | null
+          duplicate_warning?: Json | null
+          expected_result?: string | null
+          final_result?: string | null
+          github_url?: string | null
+          helpful_count?: number
+          id?: string
+          outdated?: boolean
+          problem_statement?: string | null
+          project_status?: string
+          project_type?: string
+          published_at?: string | null
+          report_count?: number
+          review_note?: string | null
+          review_status?: string
+          steps?: string[]
+          submitted_at?: string | null
+          technologies?: string[]
+          title?: string
+          updated_at?: string
+          user_id?: string
+          visibility?: string
+          year_semester?: string | null
         }
         Relationships: []
       }
