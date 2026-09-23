@@ -482,6 +482,45 @@ export type Database = {
         }
         Relationships: []
       }
+      student_profiles: {
+        Row: {
+          academic_year: string | null
+          answer_style: string
+          branch: string | null
+          career_interests: string[]
+          created_at: string
+          current_subjects: string[]
+          learning_level: string
+          updated_at: string
+          user_id: string
+          weak_topics: string[]
+        }
+        Insert: {
+          academic_year?: string | null
+          answer_style?: string
+          branch?: string | null
+          career_interests?: string[]
+          created_at?: string
+          current_subjects?: string[]
+          learning_level?: string
+          updated_at?: string
+          user_id: string
+          weak_topics?: string[]
+        }
+        Update: {
+          academic_year?: string | null
+          answer_style?: string
+          branch?: string | null
+          career_interests?: string[]
+          created_at?: string
+          current_subjects?: string[]
+          learning_level?: string
+          updated_at?: string
+          user_id?: string
+          weak_topics?: string[]
+        }
+        Relationships: []
+      }
       student_projects: {
         Row: {
           anonymous: boolean
@@ -581,6 +620,134 @@ export type Database = {
           user_id?: string
           visibility?: string
           year_semester?: string | null
+        }
+        Relationships: []
+      }
+      study_plan_tasks: {
+        Row: {
+          created_at: string
+          day_index: number
+          detail: string
+          done: boolean
+          id: string
+          minutes: number
+          plan_id: string
+          rescheduled_count: number
+          scheduled_for: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          day_index?: number
+          detail?: string
+          done?: boolean
+          id?: string
+          minutes?: number
+          plan_id: string
+          rescheduled_count?: number
+          scheduled_for: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          day_index?: number
+          detail?: string
+          done?: boolean
+          id?: string
+          minutes?: number
+          plan_id?: string
+          rescheduled_count?: number
+          scheduled_for?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "study_plan_tasks_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "study_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      study_plans: {
+        Row: {
+          created_at: string
+          days: number
+          focus: string
+          id: string
+          kind: string
+          start_date: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          days?: number
+          focus?: string
+          id?: string
+          kind?: string
+          start_date?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          days?: number
+          focus?: string
+          id?: string
+          kind?: string
+          start_date?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      topic_progress: {
+        Row: {
+          created_at: string
+          id: string
+          last_studied_at: string
+          practice_count: number
+          state: string
+          subject_name: string
+          subject_slug: string
+          topic: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          last_studied_at?: string
+          practice_count?: number
+          state?: string
+          subject_name?: string
+          subject_slug: string
+          topic: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          last_studied_at?: string
+          practice_count?: number
+          state?: string
+          subject_name?: string
+          subject_slug?: string
+          topic?: string
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
