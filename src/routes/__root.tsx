@@ -153,6 +153,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const isHomepage = pathname === "/";
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -160,17 +162,17 @@ function RootComponent() {
         <FloatingBackground />
         <GalaxyBackground />
         <div className="flex min-h-screen flex-col">
-          <Navbar />
+          {!isHomepage && <Navbar />}
 
 
           <main className="flex-1">
             {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
             <PageTransition />
           </main>
-          <Footer />
+          {!isHomepage && <Footer />}
         </div>
-        <BranchWelcome />
-        <LearningReminders />
+        {!isHomepage && <BranchWelcome />}
+        {!isHomepage && <LearningReminders />}
         <Toaster />
       </AuthProvider>
     </QueryClientProvider>
