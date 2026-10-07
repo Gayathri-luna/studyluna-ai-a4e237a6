@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep homepage navigation and animation changes in the homepage route; reuse reduced-motion-aware helpers to preserve internal pages.
