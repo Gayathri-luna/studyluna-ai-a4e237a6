@@ -46,7 +46,7 @@ export const generateStudyPlan = createServerFn({ method: "POST" })
     });
 
     const result = streamText({
-      model: lovable.responses("openai/gpt-6-astra"),
+      model: lovable.responses("openai/gpt-6-astra") as unknown as Parameters<typeof streamText>[0]["model"],
       output: Output.object({ schema: PlanSchema }),
       system:
         "You are StudyLuna.ai, a study planner for engineering students. Build realistic plans that fit the available time. Never invent exam dates or facts. Write plain text with no LaTeX.",

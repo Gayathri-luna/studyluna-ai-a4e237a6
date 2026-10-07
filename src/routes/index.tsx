@@ -79,7 +79,7 @@ function greetingForHour(hour: number) {
 }
 
 function DailyGreeting() {
-  const [copy, setCopy] = useState({ greeting: "Welcome, learner", thought: THOUGHTS[0] });
+  const [copy, setCopy] = useState<{ greeting: string; thought: string }>({ greeting: "Welcome, learner", thought: THOUGHTS[0] });
   useEffect(() => {
     const now = new Date();
     const start = new Date(now.getFullYear(), 0, 0);
