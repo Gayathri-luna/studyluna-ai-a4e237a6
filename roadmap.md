@@ -9,4 +9,4 @@
 - [x] Place the menu icon on the left and animate opening and closing.
 - [x] Make learning-loop and project cards open existing pages.
 - [x] Animate homepage sections while respecting reduced motion.
-- [ ] Verify menu navigation and homepage rendering.
+- [x] Verify menu navigation and homepage rendering (menu and project links passed, no overflow or runtime errors; build OK).
