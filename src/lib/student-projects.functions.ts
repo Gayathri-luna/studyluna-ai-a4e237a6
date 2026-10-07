@@ -141,7 +141,7 @@ export const submitProjectForReview = createServerFn({ method: "POST" })
         review_status: "submitted",
         submitted_at: new Date().toISOString(),
         review_note: null,
-        duplicate_warning: top.length > 0 ? { checked_at: new Date().toISOString(), matches: top } : null,
+        duplicate_warning: top.length > 0 ? JSON.parse(JSON.stringify({ checked_at: new Date().toISOString(), matches: top })) : null,
       })
       .eq("id", project.id)
       .eq("user_id", userId);
