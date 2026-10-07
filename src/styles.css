@@ -361,3 +361,12 @@
     animation: none !important;
   }
 }
+
+/* Soft dark rounded badge + subtle glow behind the LUNA logo mark */
+.luna-logo-badge {
+  background: rgb(10 14 26 / 0.55);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    0 0 16px rgb(122 158 255 / 0.35);
+  backdrop-filter: blur(6px);
+}

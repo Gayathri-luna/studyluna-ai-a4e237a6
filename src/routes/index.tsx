@@ -145,6 +145,7 @@ function HomePage() {
           <h1 className="mt-5 max-w-5xl text-5xl font-extrabold leading-[1.05] text-foreground sm:text-7xl lg:text-8xl">Your Learning Universe.</h1>
           <p className="mt-6 text-xl font-bold text-primary sm:text-2xl">Learn smarter. Prepare better. Build your future.</p>
           <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">AI-powered learning, exam preparation, projects, skills, and career exploration—together in one student-first platform.</p>
+          <p className="mt-3 text-sm font-semibold text-primary">Ask anything. No personal details needed.</p>
           <div className="mt-8 flex w-full max-w-md flex-col justify-center gap-3 sm:flex-row">
             <Button asChild size="lg" className="h-12 flex-1"><Link to="/luna-ai">Start Learning <ArrowRight /></Link></Button>
             <Button asChild size="lg" variant="outline" className="h-12 flex-1 bg-background/60 backdrop-blur"><Link to="/platform">Explore StudyLuna</Link></Button>
