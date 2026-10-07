@@ -84,7 +84,7 @@ function DailyGreeting() {
     const now = new Date();
     const start = new Date(now.getFullYear(), 0, 0);
     const day = Math.floor((now.getTime() - start.getTime()) / 86_400_000);
-    setCopy({ greeting: greetingForHour(now.getHours()), thought: THOUGHTS[day % THOUGHTS.length] });
+    setCopy({ greeting: greetingForHour(now.getHours()), thought: THOUGHTS[day % THOUGHTS.length] ?? "Keep learning, one idea at a time." });
   }, []);
   return (
     <p className="text-sm text-muted-foreground">
