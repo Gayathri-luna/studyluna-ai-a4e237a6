@@ -42,7 +42,7 @@ export function LunaLogo({
 
   return (
     <span
-      className={`relative inline-flex items-center justify-center ${className}`}
+      className={`luna-logo-badge relative inline-flex items-center justify-center overflow-hidden rounded-full ${className}`}
       style={{ width: size, height: size }}
       title={festival ? `Happy ${festival.name} from StudyLuna` : "StudyLuna"}
     >
