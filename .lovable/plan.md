@@ -2,7 +2,7 @@
 
 ## Scope
 - Redesign only the public homepage; keep the dashboard, StudyLuna.ai tutor, projects, exam preparation, career tools, admin pages, data, and existing URLs unchanged.
-- Treat the uploaded blank image as non-visual and follow the previously provided homepage brief.
+- Use all available direction: the previously provided homepage brief, the existing homepage structure, and any corrected visual reference supplied later. The current upload is blank, so it will not be embedded.
 
 ## Homepage experience
 - Add a homepage-only minimal navigation with StudyLuna AI, Home, AI Learning, Courses, Projects, Skills, Careers, Sign In, and Get Started.
@@ -24,6 +24,7 @@
 - Keep motion lightweight and honor reduced-motion settings.
 
 ## Verification
+- Compare the finished page with the current homepage so existing working behavior is preserved while the full new homepage experience is added.
 - Confirm every homepage link reaches an existing page and the AI question hand-off still works.
 - Check desktop and mobile layouts, light and dark appearance, readability, reduced motion, and overflow.
 - Confirm no internal page was redesigned and the current build remains error-free.
