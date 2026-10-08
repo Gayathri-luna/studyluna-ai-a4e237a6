@@ -151,7 +151,7 @@ function HomePage() {
         </Reveal>
       </AnimatedSection>
 
-      <AnimatedSection className="border-b border-border/50 bg-background/80 px-4 py-24 sm:px-6 sm:py-32">
+      <AnimatedSection className="border-b border-border/50 px-4 py-24 sm:px-6 sm:py-32">
         <div className="mx-auto max-w-6xl">
           <SectionHeading eyebrow="StudyLuna.ai tutor" title="Ask. Learn. Understand." />
           <Reveal className="mx-auto mt-12 max-w-4xl rounded-lg border border-border bg-card p-4 shadow-lg sm:p-7">
@@ -177,7 +177,7 @@ function HomePage() {
         </div>
       </AnimatedSection>
 
-      <AnimatedSection className="border-b border-border/50 bg-background/80 px-4 py-24 sm:px-6 sm:py-32">
+      <AnimatedSection className="border-b border-border/50 px-4 py-24 sm:px-6 sm:py-32">
         <div className="mx-auto max-w-6xl">
           <SectionHeading eyebrow="Explore your direction" title="Your branch. Your skills. Your path." />
           <div className="mt-12 flex flex-wrap justify-center gap-2">{BRANCHES.map((branch) => <Link key={branch} to="/roadmaps" className="rounded-md border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/60 hover:bg-accent">{branch}</Link>)}</div>
@@ -193,7 +193,7 @@ function HomePage() {
         </div>
       </AnimatedSection>
 
-      <AnimatedSection className="border-b border-border/50 bg-background/80 px-4 py-24 sm:px-6 sm:py-32">
+      <AnimatedSection className="border-b border-border/50 px-4 py-24 sm:px-6 sm:py-32">
         <div className="mx-auto max-w-6xl">
           <SectionHeading eyebrow="Career discovery" title="Not sure what’s next? Start here." />
           <Stagger className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{CAREERS.map((career) => <Reveal key={career.title} className="rounded-lg border border-border bg-card transition-transform duration-200 hover:-translate-y-1 motion-reduce:transform-none"><Link to="/career-hub" search={{ kind: "all" }} className="flex flex-col items-center rounded-lg p-8 text-center focus-visible:outline-2 focus-visible:outline-ring"><span className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary"><Code2 className="h-7 w-7" /></span><h3 className="mt-5 text-lg font-bold text-foreground">{career.title}</h3><div className="mt-4 flex flex-wrap justify-center gap-2">{career.tags.map((tag) => <span key={tag} className="rounded-full border border-border px-3 py-1 text-xs font-semibold text-muted-foreground">{tag}</span>)}</div></Link></Reveal>)}</Stagger>
@@ -205,7 +205,7 @@ function HomePage() {
         <div className="mx-auto max-w-3xl"><h2 className="text-4xl font-bold text-foreground sm:text-5xl">Your learning journey starts here.</h2><Button asChild size="lg" className="mt-10 h-12"><Link to="/luna-ai">Start Learning with StudyLuna <ArrowRight /></Link></Button></div>
       </AnimatedSection>
 
-      <footer className="border-t border-border/50 bg-background/85 px-4 py-10 sm:px-6"><div className="mx-auto flex justify-center gap-6 text-sm"><Link to="/privacy-policy" className="text-muted-foreground transition-colors hover:text-foreground">Privacy</Link><Link to="/terms-of-service" className="text-muted-foreground transition-colors hover:text-foreground">Terms</Link><Link to="/contact" className="text-muted-foreground transition-colors hover:text-foreground">Contact</Link></div></footer>
+      <footer className="border-t border-border/50 px-4 py-10 sm:px-6"><div className="mx-auto flex justify-center gap-6 text-sm"><Link to="/privacy-policy" className="text-muted-foreground transition-colors hover:text-foreground">Privacy</Link><Link to="/terms-of-service" className="text-muted-foreground transition-colors hover:text-foreground">Terms</Link><Link to="/contact" className="text-muted-foreground transition-colors hover:text-foreground">Contact</Link></div></footer>
     </div>
   );
 }
