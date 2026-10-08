@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   BookOpen,
+  Bot,
   BriefcaseBusiness,
   ChevronRight,
   CircuitBoard,
@@ -154,7 +155,7 @@ function HomePage() {
         <div className="mx-auto max-w-6xl">
           <SectionHeading eyebrow="StudyLuna.ai tutor" title="Ask. Learn. Understand." />
           <Reveal className="mx-auto mt-12 max-w-4xl rounded-lg border border-border bg-card p-4 shadow-lg sm:p-7">
-            <div className="flex items-start gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary"><BookOpen className="h-5 w-5" /></span><div><p className="text-xs font-semibold text-muted-foreground">YOU ASKED</p><p className="mt-1 font-semibold text-foreground">Explain transistor working in simple words.</p></div></div>
+            <div className="flex items-start gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary"><Bot className="h-5 w-5" /></span><div><p className="text-xs font-semibold text-muted-foreground">YOU ASKED</p><p className="mt-1 font-semibold text-foreground">Explain transistor working in simple words.</p></div></div>
             <div className="mt-6 border-l-2 border-primary/50 pl-4 sm:pl-6"><p className="font-semibold text-foreground">Think of a transistor as a tiny electronic switch.</p><p className="mt-3 leading-7 text-muted-foreground">A small signal at one terminal controls a larger flow of current through the other two. That simple idea powers amplifiers, processors, and nearly every modern electronic device.</p></div>
             <div className="mt-4 flex flex-wrap items-center gap-5 pl-4 text-sm font-semibold sm:pl-6">
               <a href="https://www.youtube.com/results?search_query=transistor+working+explained" target="_blank" rel="noreferrer" className="text-primary underline-offset-4 transition-colors hover:text-foreground hover:underline">▶ Watch video</a>
