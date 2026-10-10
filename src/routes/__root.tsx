@@ -19,8 +19,8 @@ import { Navbar } from "@/components/Navbar";
 import { BranchWelcome } from "@/components/BranchWelcome";
 import { AuthProvider } from "@/lib/auth";
 import { LearningReminders } from "@/components/LearningReminders";
-import { MotionPage, FloatingBackground } from "@/components/motion";
-import { GalaxyBackground } from "@/components/GalaxyBackground";
+import { MotionPage } from "@/components/motion";
+import { BottomNav } from "@/components/BottomNav";
 import { AnimatePresence } from "framer-motion";
 
 
@@ -86,9 +86,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-const SITE_TITLE = "LUNA | One Platform. Endless Learning";
+const SITE_TITLE = "StudyLuna.ai | Learn at your pace";
 const SITE_DESCRIPTION =
-  "LUNA is an AI-powered learning platform that helps engineering students with roadmaps, AI guidance, projects, skills, career preparation, and learning resources.";
+  "StudyLuna.ai is an AI-powered learning platform that helps engineering students with roadmaps, AI guidance, projects, skills, career preparation, and learning resources.";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
@@ -97,15 +97,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: SITE_TITLE },
       { name: "description", content: SITE_DESCRIPTION },
-      { property: "og:site_name", content: "LUNA" },
+      { property: "og:site_name", content: "StudyLuna.ai" },
       { property: "og:title", content: SITE_TITLE },
       { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: SITE_TITLE },
       { name: "twitter:description", content: SITE_DESCRIPTION },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/04b2959e61258e9a92c5eea1640689f2/id-preview-1b0e053c--b2249bb6-cc8c-4a44-8977-6cfa205e2b7d.lovable.app-1786704148023.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/04b2959e61258e9a92c5eea1640689f2/id-preview-1b0e053c--b2249bb6-cc8c-4a44-8977-6cfa205e2b7d.lovable.app-1786704148023.png" },
     ],
     links: [
       {
@@ -120,8 +118,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
-          name: "LUNA",
-          alternateName: "LUNA — One Platform. Endless Learning",
+          name: "StudyLuna.ai",
+          alternateName: "StudyLuna AI",
           url: "https://studyluna-ai.lovable.app",
           description: SITE_DESCRIPTION,
         }),
@@ -135,14 +133,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem('luna-theme')||'circuit';var r=document.documentElement;r.classList.remove('theme-circuit','dark');if(t==='circuit')r.classList.add('theme-circuit');if(t==='dark')r.classList.add('dark');}catch(e){document.documentElement.classList.add('theme-circuit');}})();`;
+
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="theme-circuit">
+    <html lang="en" className="student-light">
       <head>
         <HeadContent />
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
         {children}
@@ -156,14 +153,17 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const isHomepage = pathname === "/";
+  const pageTone = isHomepage ? "home" : pathname === "/auth" ? "login"
+    : pathname.startsWith("/hub") ? "warm"
+    : /^\/(categories|roadmaps|subjects)/.test(pathname) ? "lavender"
+    : /^\/(skills|projects|student-projects)/.test(pathname) ? "teal"
+    : pathname.startsWith("/government-jobs") ? "cool" : "plain";
 
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <FloatingBackground />
-        <GalaxyBackground />
-        <div className="flex min-h-screen flex-col">
-          {!isHomepage && <Navbar />}
+        <div className="student-app flex min-h-screen flex-col" data-page={pageTone}>
+          <Navbar />
 
 
           <main className="flex-1">
@@ -171,6 +171,7 @@ function RootComponent() {
             <PageTransition />
           </main>
           {!isHomepage && <Footer />}
+          <BottomNav />
         </div>
         {!isHomepage && <BranchWelcome />}
         {!isHomepage && <LearningReminders />}

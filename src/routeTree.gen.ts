@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CareerHubRouteImport } from './routes/career-hub'
+import { Route as CategoriesRouteImport } from './routes/categories'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DashboardRouteImport } from './routes/dashboard'
@@ -27,6 +28,7 @@ import { Route as PlatformRouteImport } from './routes/platform'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsOfServiceRouteImport } from './routes/terms-of-service'
 import { Route as AdminScribdRouteImport } from './routes/admin.scribd'
@@ -70,6 +72,11 @@ const AuthRoute = AuthRouteImport.update({
 const CareerHubRoute = CareerHubRouteImport.update({
   id: '/career-hub',
   path: '/career-hub',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriesRoute = CategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CommunityRoute = CommunityRouteImport.update({
@@ -140,6 +147,11 @@ const ProgressRoute = ProgressRouteImport.update({
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -268,6 +280,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/career-hub': typeof CareerHubRoute
+  '/categories': typeof CategoriesRoute
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
@@ -282,6 +295,7 @@ export interface FileRoutesByFullPath {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/progress': typeof ProgressRoute
   '/projects': typeof ProjectsRoute
+  '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-service': typeof TermsOfServiceRoute
   '/admin/scribd': typeof AdminScribdRoute
@@ -312,6 +326,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/career-hub': typeof CareerHubRoute
+  '/categories': typeof CategoriesRoute
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
@@ -325,6 +340,7 @@ export interface FileRoutesByTo {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/progress': typeof ProgressRoute
   '/projects': typeof ProjectsRoute
+  '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-service': typeof TermsOfServiceRoute
   '/admin/scribd': typeof AdminScribdRoute
@@ -356,6 +372,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/career-hub': typeof CareerHubRoute
+  '/categories': typeof CategoriesRoute
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
@@ -370,6 +387,7 @@ export interface FileRoutesById {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/progress': typeof ProgressRoute
   '/projects': typeof ProjectsRoute
+  '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-service': typeof TermsOfServiceRoute
   '/admin/scribd': typeof AdminScribdRoute
@@ -402,6 +420,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/career-hub'
+    | '/categories'
     | '/community'
     | '/contact'
     | '/dashboard'
@@ -416,6 +435,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/progress'
     | '/projects'
+    | '/settings'
     | '/sitemap.xml'
     | '/terms-of-service'
     | '/admin/scribd'
@@ -446,6 +466,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/career-hub'
+    | '/categories'
     | '/community'
     | '/contact'
     | '/dashboard'
@@ -459,6 +480,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/progress'
     | '/projects'
+    | '/settings'
     | '/sitemap.xml'
     | '/terms-of-service'
     | '/admin/scribd'
@@ -489,6 +511,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/career-hub'
+    | '/categories'
     | '/community'
     | '/contact'
     | '/dashboard'
@@ -503,6 +526,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/progress'
     | '/projects'
+    | '/settings'
     | '/sitemap.xml'
     | '/terms-of-service'
     | '/admin/scribd'
@@ -534,6 +558,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
   CareerHubRoute: typeof CareerHubRoute
+  CategoriesRoute: typeof CategoriesRoute
   CommunityRoute: typeof CommunityRoute
   ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRoute
@@ -548,6 +573,7 @@ export interface RootRouteChildren {
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ProgressRoute: typeof ProgressRoute
   ProjectsRoute: typeof ProjectsRoute
+  SettingsRoute: typeof SettingsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsOfServiceRoute: typeof TermsOfServiceRoute
   AdminScribdRoute: typeof AdminScribdRoute
@@ -600,6 +626,13 @@ declare module '@tanstack/react-router' {
       path: '/career-hub'
       fullPath: '/career-hub'
       preLoaderRoute: typeof CareerHubRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categories': {
+      id: '/categories'
+      path: '/categories'
+      fullPath: '/categories'
+      preLoaderRoute: typeof CategoriesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/community': {
@@ -698,6 +731,13 @@ declare module '@tanstack/react-router' {
       path: '/projects'
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -889,6 +929,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
   CareerHubRoute: CareerHubRoute,
+  CategoriesRoute: CategoriesRoute,
   CommunityRoute: CommunityRoute,
   ContactRoute: ContactRoute,
   DashboardRoute: DashboardRoute,
@@ -903,6 +944,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   ProgressRoute: ProgressRoute,
   ProjectsRoute: ProjectsRoute,
+  SettingsRoute: SettingsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsOfServiceRoute: TermsOfServiceRoute,
   AdminScribdRoute: AdminScribdRoute,
