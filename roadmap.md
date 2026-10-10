@@ -1,4 +1,9 @@
 
+## Simple student experience
+- [ ] Apply light page palettes, clearer type and spacious cards without removing features.
+- [ ] Add Home, Student Hub, Categories and Settings bottom navigation and working pages.
+- [ ] Verify page navigation, mobile readability, and intentional public roadmap security.
+
 ## Galaxy dashboard request
 - Dashboard work below is deferred until the user requests it; the current task is homepage-only.
 - [ ] Build the requested sidebar dashboard layout after the active homepage-only redesign.
