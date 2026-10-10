@@ -408,3 +408,88 @@
     transform: none;
   }
 }
+
+/* Student-first light palette: independent of previously saved themes. */
+:root.student-light {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.278 0.033 256.848);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.541 0.281 293.009);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.96 0.016 300);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.96 0.008 280);
+  --muted-foreground: oklch(0.455 0.025 257);
+  --accent: oklch(0.955 0.024 300);
+  --accent-foreground: var(--foreground);
+  --border: oklch(0.9 0.014 285);
+  --input: var(--border);
+  --ring: var(--primary);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: var(--primary-foreground);
+  --chart-1: var(--primary);
+  --chart-2: oklch(0.55 0.09 185);
+  --chart-3: oklch(0.55 0.09 245);
+  --chart-4: oklch(0.58 0.12 310);
+  --chart-5: oklch(0.55 0.08 210);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --badge: oklch(0.705 0.213 43.3);
+  --badge-foreground: var(--foreground);
+  --page-home: oklch(0.991 0.003 300);
+  --page-lavender: oklch(0.967 0.019 300);
+  --page-warm: oklch(0.978 0.018 65);
+  --page-teal: oklch(0.974 0.018 180);
+  --page-cool: oklch(0.973 0.01 245);
+  --surface-shadow: 0 6px 24px -12px oklch(0.278 0.033 256.848 / 12%);
+  --glow-primary: var(--surface-shadow);
+  --radius: 1rem;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@theme inline {
+  --color-badge: var(--badge);
+  --color-badge-foreground: var(--badge-foreground);
+}
+.student-app { background: var(--background); padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+.student-app[data-page="home"] { background: var(--page-home); background-image: radial-gradient(ellipse 80% 35% at 50% 0%, var(--page-lavender), transparent); }
+.student-app[data-page="lavender"], .student-app[data-page="login"] { background: var(--page-lavender); }
+.student-app[data-page="warm"] { background: var(--page-warm); }
+.student-app[data-page="teal"] { background: var(--page-teal); }
+.student-app[data-page="cool"] { background: var(--page-cool); }
+.student-app[data-page="login"]::before {
+  content: "☾ · ✧ ·"; position: absolute; top: 110px; right: 8%;
+  font-size: 64px; color: color-mix(in oklab, var(--primary) 12%, transparent); pointer-events: none;
+}
+.student-app main { position: relative; }
+.student-app .circuit-grid { background-image: none; }
+.student-app .space-card, .student-app .luna-card { background: var(--card); border-color: var(--border); border-radius: var(--radius); box-shadow: var(--surface-shadow); backdrop-filter: none; }
+.student-app .space-card:hover, .student-app .luna-card:hover { box-shadow: var(--surface-shadow); transform: translateY(-2px); }
+.student-app .luna-logo-badge { background: var(--accent); box-shadow: none; }
+.student-app .tracking-tight, .student-app .tracking-tighter { letter-spacing: 0; }
+.student-app p { line-height: 1.7; }
+.student-app .text-sm { font-size: 1rem; line-height: 1.5; }
+.student-app .text-xs { font-size: 0.875rem; line-height: 1.5; }
+.student-app .text-gradient-animated, .student-app .text-gradient-circuit { background: none; color: var(--foreground); animation: none; }
+.student-app .circuit-scan::after { display: none; }
+.student-app .home-content section { border-bottom: none; }
+.student-app .home-content h1 { font-size: 3.5rem; line-height: 1.12; max-width: 720px; }
+.student-app .home-content h2 { font-size: 2rem; line-height: 1.25; }
+.student-app .home-content section:first-child { min-height: 560px; padding-top: 0; }
+.student-app .home-content section:not(:first-child) { padding-top: 64px; padding-bottom: 64px; }
+@media (max-width: 640px) {
+  .student-app .home-content h1 { font-size: 2.75rem; }
+  .student-app .home-content section:first-child { min-height: 460px; }
+  .student-app .home-content section:not(:first-child) { padding-top: 48px; padding-bottom: 48px; }
+  .student-app .home-content .space-card a { padding: 24px 16px; }
+  .student-app .home-content h3 { overflow-wrap: anywhere; }
+}

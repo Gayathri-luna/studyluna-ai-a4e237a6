@@ -15,9 +15,9 @@ export const Route = createFileRoute("/hub")({
   }),
   head: () => ({
     meta: [
-      { title: "Hub — Careers & Learning for Engineers | LUNA" },
+      { title: "Student Hub | StudyLuna.ai" },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "LUNA Hub — Careers & Learning" },
+      { property: "og:title", content: "Student Hub | StudyLuna.ai" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -27,8 +27,8 @@ export const Route = createFileRoute("/hub")({
 });
 
 const TABS = [
-  { id: "learning" as const, label: "Learning Hub", icon: GraduationCap, blurb: "Roadmaps, skills and resources" },
-  { id: "career" as const, label: "Career Hub", icon: Briefcase, blurb: "Jobs, hiring domains and updates" },
+  { id: "learning" as const, label: "Learning", icon: GraduationCap, blurb: "Roadmaps, skills and resources" },
+  { id: "career" as const, label: "Careers", icon: Briefcase, blurb: "Jobs, hiring domains and updates" },
 ];
 
 function HubPage() {
@@ -40,9 +40,9 @@ function HubPage() {
     <div>
       <div className="border-b border-border/60 bg-muted/20">
         <div className="container mx-auto px-4 pb-4 pt-10">
-          <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">Hub</h1>
+          <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">Student Hub</h1>
           <p className="mt-2 max-w-2xl text-muted-foreground">
-            Everything for your growth in one place — learning on one side, careers on the other.
+            Choose your next step.
           </p>
 
           <div

@@ -138,8 +138,7 @@ function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) 
 
 function HomePage() {
   return (
-    <div className="overflow-hidden bg-background/25">
-      <HomeNav />
+    <div className="home-content overflow-hidden">
       <AnimatedSection className="relative flex min-h-[92svh] items-center border-b border-border/50 pt-20">
         <Reveal className="mx-auto flex w-full max-w-7xl flex-col items-center px-4 py-16 text-center sm:px-6 sm:py-20">
           <h1 className="max-w-5xl text-5xl font-extrabold leading-[1.05] text-foreground sm:text-7xl lg:text-8xl">Your Learning Universe.</h1>
@@ -162,7 +161,7 @@ function HomePage() {
               <Link to="/luna-ai" search={{ q: "Explain transistor working in more detail" }} className="text-primary underline-offset-4 transition-colors hover:text-foreground hover:underline">📖 Read more</Link>
             </div>
             <div className="mt-7 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-              {['Simple Explanation', 'Example', 'Diagram', 'Practice'].map((action) => <Button key={action} variant="outline" size="sm" asChild><Link to="/luna-ai" search={{ q: `${action}: Explain transistor working` }}>{action}</Link></Button>)}
+              {['Explain', 'Example', 'Diagram', 'Practice'].map((action) => <Button key={action} variant="outline" size="sm" asChild><Link to="/luna-ai" search={{ q: `${action}: Explain transistor working` }}>{action}</Link></Button>)}
             </div>
           </Reveal>
         </div>
@@ -202,7 +201,7 @@ function HomePage() {
       </AnimatedSection>
 
       <AnimatedSection className="px-4 py-28 text-center sm:px-6 sm:py-36">
-        <div className="mx-auto max-w-3xl"><h2 className="text-4xl font-bold text-foreground sm:text-5xl">Your learning journey starts here.</h2><Button asChild size="lg" className="mt-10 h-12"><Link to="/luna-ai">Start Learning with StudyLuna <ArrowRight /></Link></Button></div>
+        <div className="mx-auto max-w-3xl"><h2 className="text-4xl font-bold text-foreground sm:text-5xl">Your learning journey starts here.</h2><Button asChild size="lg" className="mt-10 h-12"><Link to="/luna-ai">Start Learning <ArrowRight /></Link></Button></div>
       </AnimatedSection>
 
       <footer className="border-t border-border/50 px-4 py-10 sm:px-6"><div className="mx-auto flex justify-center gap-6 text-sm"><Link to="/privacy-policy" className="text-muted-foreground transition-colors hover:text-foreground">Privacy</Link><Link to="/terms-of-service" className="text-muted-foreground transition-colors hover:text-foreground">Terms</Link><Link to="/contact" className="text-muted-foreground transition-colors hover:text-foreground">Contact</Link></div></footer>
