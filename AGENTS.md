@@ -9,4 +9,5 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Keep homepage navigation and animation changes in the homepage route; reuse reduced-motion-aware helpers to preserve internal pages.
+- Shared student navigation belongs in Navbar and BottomNav; route-based light surfaces belong in the root shell and semantic CSS tokens so features and URLs remain intact.
+- Use /hub for Student Hub, /categories for the browse index, and /settings for account and support links; retain existing content routes to avoid breaking saved links.

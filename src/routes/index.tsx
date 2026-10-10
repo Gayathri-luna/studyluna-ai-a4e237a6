@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   BookOpen,
@@ -9,14 +8,10 @@ import {
   CircuitBoard,
   Code2,
   Lightbulb,
-  Menu,
   Rocket,
   Target,
-  X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { LunaLogo } from "@/components/LunaLogo";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { AnimatedSection, Reveal, Stagger } from "@/components/motion";
 
 const DESCRIPTION =
@@ -39,14 +34,6 @@ export const Route = createFileRoute("/")({
   }),
   component: HomePage,
 });
-
-const NAV_ITEMS = [
-  { label: "Home", to: "/" },
-  { label: "AI Learning", to: "/luna-ai" },
-  { label: "Courses", to: "/subjects" },
-  { label: "Projects", to: "/projects" },
-  { label: "Careers", to: "/career-hub" },
-] as const;
 
 const BRANCHES = [
   "CSE", "ECE", "EEE", "Mechanical", "Civil", "Aerospace", "AI / ML",
@@ -75,62 +62,6 @@ const LOOP_STEPS = [
   { icon: CircuitBoard, title: "Build", to: "/projects" },
   { icon: Rocket, title: "Grow", to: "/skills" },
 ] as const;
-
-function HomeNav() {
-  const [open, setOpen] = useState(false);
-  const reduced = useReducedMotion();
-  const menuRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    const onOutside = (event: PointerEvent) => {
-      if (event.target instanceof Node && !menuRef.current?.contains(event.target)) setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onOutside);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onOutside);
-    };
-  }, [open]);
-  return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
-        <div ref={menuRef} className="relative shrink-0">
-          <Button type="button" size="icon" variant="ghost" onClick={() => setOpen((value) => !value)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="homepage-menu">
-            <motion.span animate={{ rotate: open ? 90 : 0 }} transition={{ duration: reduced ? 0 : 0.2 }}>
-              {open ? <X /> : <Menu />}
-            </motion.span>
-          </Button>
-          <AnimatePresence>
-            {open && (
-              <motion.nav id="homepage-menu" initial={reduced ? false : { opacity: 0, x: -16, y: -6 }} animate={{ opacity: 1, x: 0, y: 0 }} exit={{ opacity: 0, x: -16, y: -6 }} transition={{ duration: reduced ? 0 : 0.22 }} className="absolute left-0 top-full mt-3 max-h-[calc(100svh-5rem)] w-[min(20rem,calc(100vw-2rem))] overflow-y-auto rounded-lg border border-border bg-popover p-3 shadow-xl" aria-label="Homepage menu">
-                {NAV_ITEMS.map((item) => <Link key={item.label} to={item.to} onClick={() => setOpen(false)} className="group flex items-center justify-between rounded-md px-3 py-3 text-sm font-medium text-popover-foreground transition-colors hover:bg-accent focus-visible:bg-accent"><span>{item.label}</span><ChevronRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1" /></Link>)}
-                <div className="mt-3 grid grid-cols-2 gap-2 border-t border-border pt-3">
-                  <Button asChild variant="outline"><Link to="/auth" search={{}} onClick={() => setOpen(false)}>Sign In</Link></Button>
-                  <Button asChild><Link to="/roadmaps" onClick={() => setOpen(false)}>Get Started</Link></Button>
-                </div>
-              </motion.nav>
-            )}
-          </AnimatePresence>
-        </div>
-        <Link to="/" className="group flex shrink-0 items-center gap-2.5" aria-label="StudyLuna AI home" onClick={() => setOpen(false)}>
-          <LunaLogo size={36} />
-          <span className="text-base font-bold text-foreground">StudyLuna AI</span>
-        </Link>
-        <nav className="ml-auto hidden items-center gap-5 lg:flex" aria-label="Homepage navigation">
-          {NAV_ITEMS.map((item) => <Link key={item.label} to={item.to} className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">{item.label}</Link>)}
-        </nav>
-        <div className="ml-auto hidden items-center gap-2 lg:ml-3 lg:flex">
-          <Button asChild variant="ghost"><Link to="/auth" search={{}}>Sign In</Link></Button>
-          <Button asChild><Link to="/roadmaps">Get Started</Link></Button>
-        </div>
-      </div>
-    </header>
-  );
-}
 
 function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
   return <div className="mx-auto max-w-2xl text-center"><p className="text-xs font-bold uppercase text-primary">{eyebrow}</p><h2 className="mt-3 text-3xl font-bold text-foreground sm:text-4xl">{title}</h2></div>;
