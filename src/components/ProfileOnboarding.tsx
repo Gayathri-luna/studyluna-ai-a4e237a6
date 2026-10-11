@@ -28,7 +28,10 @@ export function ProfileOnboarding() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (!user) return setOpen(false);
+    if (!user) {
+      setOpen(false);
+      return;
+    }
     let cancelled = false;
     void supabase
       .from("profiles")
@@ -59,7 +62,10 @@ export function ProfileOnboarding() {
       state: state.trim().slice(0, 80),
     });
     setBusy(false);
-    if (error) return toast.error("Could not save. Please try again.");
+    if (error) {
+      toast.error("Could not save. Please try again.");
+      return;
+    }
     setBranch(branch);
     setOpen(false);
     toast.success("Profile saved");

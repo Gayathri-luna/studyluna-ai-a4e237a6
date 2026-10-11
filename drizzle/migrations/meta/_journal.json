@@ -15,6 +15,13 @@
       "when": 1791709041495,
       "tag": "0001_opportunities_and_profile_location",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791709308510,
+      "tag": "0002_roadmaps_published_flag",
+      "breakpoints": true
     }
   ]
 }
