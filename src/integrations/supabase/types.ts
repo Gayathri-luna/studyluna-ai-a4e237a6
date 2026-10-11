@@ -228,6 +228,62 @@ export type Database = {
           },
         ]
       }
+      notification_reads: {
+        Row: {
+          notification_id: string
+          read_at: string
+          user_id: string
+        }
+        Insert: {
+          notification_id: string
+          read_at?: string
+          user_id: string
+        }
+        Update: {
+          notification_id?: string
+          read_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notification_reads_notification_id_fkey"
+            columns: ["notification_id"]
+            isOneToOne: false
+            referencedRelation: "notifications"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notifications: {
+        Row: {
+          branches: string[]
+          category: string
+          created_at: string
+          id: string
+          link: string | null
+          message: string
+          title: string
+        }
+        Insert: {
+          branches?: string[]
+          category: string
+          created_at?: string
+          id?: string
+          link?: string | null
+          message: string
+          title: string
+        }
+        Update: {
+          branches?: string[]
+          category?: string
+          created_at?: string
+          id?: string
+          link?: string | null
+          message?: string
+          title?: string
+        }
+        Relationships: []
+      }
       opportunities: {
         Row: {
           approved: boolean
