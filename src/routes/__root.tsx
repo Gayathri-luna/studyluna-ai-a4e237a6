@@ -17,6 +17,7 @@ import { Footer } from "@/components/Footer";
 import { Toaster } from "@/components/ui/sonner";
 import { Navbar } from "@/components/Navbar";
 import { BranchWelcome } from "@/components/BranchWelcome";
+import { ProfileOnboarding } from "@/components/ProfileOnboarding";
 import { AuthProvider } from "@/lib/auth";
 import { LearningReminders } from "@/components/LearningReminders";
 import { MotionPage } from "@/components/motion";
@@ -175,6 +176,7 @@ function RootComponent() {
         </div>
         {!isHomepage && <BranchWelcome />}
         {!isHomepage && <LearningReminders />}
+        <ProfileOnboarding />
         <Toaster />
       </AuthProvider>
     </QueryClientProvider>
