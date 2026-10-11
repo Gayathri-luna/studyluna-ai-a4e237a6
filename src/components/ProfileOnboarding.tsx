@@ -62,7 +62,10 @@ export function ProfileOnboarding() {
       state: state.trim().slice(0, 80),
     });
     setBusy(false);
-    if (error) return toast.error("Could not save. Please try again.");
+    if (error) {
+      toast.error("Could not save. Please try again.");
+      return;
+    }
     setBranch(branch);
     setOpen(false);
     toast.success("Profile saved");
