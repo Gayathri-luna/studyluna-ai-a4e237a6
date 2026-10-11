@@ -86,7 +86,7 @@ function OpportunitiesPage() {
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <select aria-label="Type" className={select} value={type} onChange={(e) => setType(e.target.value)}>
             {TYPES.map((t) => (
-              <option key={t} value={t}>{t === "all" ? "All types" : t[0].toUpperCase() + t.slice(1)}</option>
+              <option key={t} value={t}>{t === "all" ? "All types" : t.charAt(0).toUpperCase() + t.slice(1)}</option>
             ))}
           </select>
           <select aria-label="Branch" className={select} value={branch} onChange={(e) => setBranch(e.target.value)}>

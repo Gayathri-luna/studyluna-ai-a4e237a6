@@ -28,7 +28,10 @@ export function ProfileOnboarding() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (!user) return setOpen(false);
+    if (!user) {
+      setOpen(false);
+      return;
+    }
     let cancelled = false;
     void supabase
       .from("profiles")
