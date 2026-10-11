@@ -21,6 +21,7 @@ const CATEGORIES = [
   { title: "Projects", to: "/projects", icon: CircuitBoard },
   { title: "Exam Prep", to: "/exams", icon: Target },
   { title: "Govt Jobs", to: "/government-jobs", icon: BriefcaseBusiness },
+  { title: "Opportunities", to: "/opportunities", icon: BriefcaseBusiness },
   { title: "Health", to: "/health", icon: Heart },
   { title: "Updates", to: "/industry-news", icon: Newspaper },
   { title: "Resources", to: "/resources", icon: Library },

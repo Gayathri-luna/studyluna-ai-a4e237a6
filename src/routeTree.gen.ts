@@ -24,6 +24,7 @@ import { Route as LearningHubRouteImport } from './routes/learning-hub'
 import { Route as LunaAiRouteImport } from './routes/luna-ai'
 import { Route as LunaProRouteImport } from './routes/luna-pro'
 import { Route as MyPlanRouteImport } from './routes/my-plan'
+import { Route as OpportunitiesRouteImport } from './routes/opportunities'
 import { Route as PlatformRouteImport } from './routes/platform'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ProgressRouteImport } from './routes/progress'
@@ -127,6 +128,11 @@ const LunaProRoute = LunaProRouteImport.update({
 const MyPlanRoute = MyPlanRouteImport.update({
   id: '/my-plan',
   path: '/my-plan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpportunitiesRoute = OpportunitiesRouteImport.update({
+  id: '/opportunities',
+  path: '/opportunities',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlatformRoute = PlatformRouteImport.update({
@@ -291,6 +297,7 @@ export interface FileRoutesByFullPath {
   '/luna-ai': typeof LunaAiRouteWithChildren
   '/luna-pro': typeof LunaProRoute
   '/my-plan': typeof MyPlanRoute
+  '/opportunities': typeof OpportunitiesRoute
   '/platform': typeof PlatformRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/progress': typeof ProgressRoute
@@ -336,6 +343,7 @@ export interface FileRoutesByTo {
   '/learning-hub': typeof LearningHubRoute
   '/luna-pro': typeof LunaProRoute
   '/my-plan': typeof MyPlanRoute
+  '/opportunities': typeof OpportunitiesRoute
   '/platform': typeof PlatformRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/progress': typeof ProgressRoute
@@ -383,6 +391,7 @@ export interface FileRoutesById {
   '/luna-ai': typeof LunaAiRouteWithChildren
   '/luna-pro': typeof LunaProRoute
   '/my-plan': typeof MyPlanRoute
+  '/opportunities': typeof OpportunitiesRoute
   '/platform': typeof PlatformRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/progress': typeof ProgressRoute
@@ -431,6 +440,7 @@ export interface FileRouteTypes {
     | '/luna-ai'
     | '/luna-pro'
     | '/my-plan'
+    | '/opportunities'
     | '/platform'
     | '/privacy-policy'
     | '/progress'
@@ -476,6 +486,7 @@ export interface FileRouteTypes {
     | '/learning-hub'
     | '/luna-pro'
     | '/my-plan'
+    | '/opportunities'
     | '/platform'
     | '/privacy-policy'
     | '/progress'
@@ -522,6 +533,7 @@ export interface FileRouteTypes {
     | '/luna-ai'
     | '/luna-pro'
     | '/my-plan'
+    | '/opportunities'
     | '/platform'
     | '/privacy-policy'
     | '/progress'
@@ -569,6 +581,7 @@ export interface RootRouteChildren {
   LunaAiRoute: typeof LunaAiRouteWithChildren
   LunaProRoute: typeof LunaProRoute
   MyPlanRoute: typeof MyPlanRoute
+  OpportunitiesRoute: typeof OpportunitiesRoute
   PlatformRoute: typeof PlatformRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ProgressRoute: typeof ProgressRoute
@@ -703,6 +716,13 @@ declare module '@tanstack/react-router' {
       path: '/my-plan'
       fullPath: '/my-plan'
       preLoaderRoute: typeof MyPlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/opportunities': {
+      id: '/opportunities'
+      path: '/opportunities'
+      fullPath: '/opportunities'
+      preLoaderRoute: typeof OpportunitiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/platform': {
@@ -940,6 +960,7 @@ const rootRouteChildren: RootRouteChildren = {
   LunaAiRoute: LunaAiRouteWithChildren,
   LunaProRoute: LunaProRoute,
   MyPlanRoute: MyPlanRoute,
+  OpportunitiesRoute: OpportunitiesRoute,
   PlatformRoute: PlatformRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   ProgressRoute: ProgressRoute,
