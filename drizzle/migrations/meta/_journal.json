@@ -8,6 +8,13 @@
       "when": 1791612739012,
       "tag": "0000_roadmaps_admin_writes_public_catalog",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791709041495,
+      "tag": "0001_opportunities_and_profile_location",
+      "breakpoints": true
     }
   ]
 }

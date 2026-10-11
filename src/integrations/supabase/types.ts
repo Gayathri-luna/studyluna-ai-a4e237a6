@@ -228,32 +228,83 @@ export type Database = {
           },
         ]
       }
+      opportunities: {
+        Row: {
+          approved: boolean
+          branches: string[]
+          city: string | null
+          created_at: string
+          deadline: string
+          description: string | null
+          id: string
+          link: string
+          state: string | null
+          title: string
+          type: string
+        }
+        Insert: {
+          approved?: boolean
+          branches?: string[]
+          city?: string | null
+          created_at?: string
+          deadline: string
+          description?: string | null
+          id?: string
+          link: string
+          state?: string | null
+          title: string
+          type: string
+        }
+        Update: {
+          approved?: boolean
+          branches?: string[]
+          city?: string | null
+          created_at?: string
+          deadline?: string
+          description?: string | null
+          id?: string
+          link?: string
+          state?: string | null
+          title?: string
+          type?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           branch: string | null
+          city: string | null
+          college: string | null
           college_year: string | null
           created_at: string
           display_name: string | null
           full_name: string | null
           id: string
+          state: string | null
           updated_at: string
         }
         Insert: {
           branch?: string | null
+          city?: string | null
+          college?: string | null
           college_year?: string | null
           created_at?: string
           display_name?: string | null
           full_name?: string | null
           id: string
+          state?: string | null
           updated_at?: string
         }
         Update: {
           branch?: string | null
+          city?: string | null
+          college?: string | null
           college_year?: string | null
           created_at?: string
           display_name?: string | null
           full_name?: string | null
           id?: string
+          state?: string | null
           updated_at?: string
         }
         Relationships: []
