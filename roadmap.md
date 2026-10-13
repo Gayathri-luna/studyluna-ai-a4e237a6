@@ -15,3 +15,8 @@
 - [x] Make learning-loop and project cards open existing pages.
 - [x] Animate homepage sections while respecting reduced motion.
 - [x] Verify menu navigation and homepage rendering (menu and project links passed, no overflow or runtime errors; build OK).
+
+## Smart student feed
+- [ ] Extend existing profile, opportunity, notification and bookmark data; add student preferences, skills, podcasts and safe source verification.
+- [ ] Build consent-based onboarding, the personalized feed, bell/read tracking, and admin listing management.
+- [ ] Verify ranking, filters, reminders, mobile layout, access rules and all new navigation.
