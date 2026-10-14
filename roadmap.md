@@ -17,8 +17,8 @@
 - [x] Verify menu navigation and homepage rendering (menu and project links passed, no overflow or runtime errors; build OK).
 
 ## Smart student feed
-- [ ] Send each newly submitted lead to the user's Slack channel; identify the lead form and connect Slack.
-- [ ] Add and verify the shared notification bell, branch-filtered newest-first night-sky list, unread count, and individual/all-read actions (current request).
+- [ ] Send new leads to Slack — blocked: Slack connection declined; no lead submission form exists, so the user must identify the intended form and channel.
+- [x] Add and verify the shared notification bell, branch-filtered newest-first night-sky list, unread count, and individual/all-read actions; signed-in read status persisted after reload.
 - [ ] Extend existing profile, opportunity, notification and bookmark data; add student preferences, skills, podcasts and safe source verification.
 - [ ] Build consent-based onboarding, the personalized feed, bell/read tracking, and admin listing management.
 - [ ] Verify ranking, filters, reminders, mobile layout, access rules and all new navigation.
