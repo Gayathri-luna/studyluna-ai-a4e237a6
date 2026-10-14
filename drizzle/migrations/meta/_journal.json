@@ -29,6 +29,13 @@
       "when": 1791709643770,
       "tag": "0003_notifications",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1791953966485,
+      "tag": "0004_notification_categories_hiring_podcast",
+      "breakpoints": true
     }
   ]
 }
