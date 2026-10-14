@@ -72,7 +72,7 @@ export function NotificationBell() {
       .filter((x) => !reminded.current.has(x.id));
     if (!fresh.length) return;
     fresh.forEach((x) => reminded.current.add(x.id));
-    const text = fresh.length === 1 ? fresh[0].t : `${fresh.length} new alerts and reminders`;
+    const text = fresh.length === 1 ? fresh[0]!.t : `${fresh.length} new alerts and reminders`;
     toast("StudyLuna reminder", { description: text, action: { label: "Open", onClick: () => setOpen(true) } });
     try {
       if (typeof Notification !== "undefined" && Notification.permission === "granted") new Notification("StudyLuna.ai", { body: text });
