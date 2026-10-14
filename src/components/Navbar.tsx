@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { GlobalSearch } from "@/components/GlobalSearch";
 import { LunaLogo } from "@/components/LunaLogo";
 import { useAuth } from "@/lib/auth";
+import { NotificationBell } from "@/components/NotificationBell";
 
 const NAV_LINKS = [
   { to: "/", label: "Home" },
@@ -60,6 +61,7 @@ export function Navbar() {
         </div>
         <Link to="/" aria-label="StudyLuna.ai home" className="flex min-w-0 items-center gap-2"><LunaLogo size={36} /><span className="text-lg font-bold text-foreground sm:text-xl">StudyLuna.ai</span></Link>
         <div className="ml-auto flex shrink-0 items-center gap-2">
+          <NotificationBell />
           <Button variant="ghost" size="icon" aria-label="Search" title="Search" onClick={() => setSearchOpen(true)}><Search /></Button>
           <Button asChild variant="outline" className="hidden sm:inline-flex"><Link to={user ? "/settings" : "/auth"} search={{}}>{user ? "Account" : "Sign in"}</Link></Button>
         </div>
