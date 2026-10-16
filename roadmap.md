@@ -21,4 +21,5 @@
 - [x] Add and verify the shared notification bell, branch-filtered newest-first night-sky list, unread count, and individual/all-read actions; signed-in read status persisted after reload.
 - [ ] Extend existing profile, opportunity, notification and bookmark data; add student preferences, skills, podcasts and safe source verification.
 - [ ] Build consent-based onboarding, the personalized feed, bell/read tracking, and admin listing management.
+- [ ] Replace sample opportunities with real internships, hackathons and competitions, and post a live alert for each one.
 - [ ] Verify ranking, filters, reminders, mobile layout, access rules and all new navigation.
