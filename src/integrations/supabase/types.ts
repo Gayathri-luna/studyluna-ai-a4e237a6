@@ -157,6 +157,65 @@ export type Database = {
         }
         Relationships: []
       }
+      feed_preferences: {
+        Row: {
+          academic_year: string | null
+          career_goal: string | null
+          categories: string[]
+          city: string | null
+          created_at: string
+          digest_frequency: string
+          education_level: string | null
+          interests: string[]
+          language: string
+          location_consent: boolean
+          skills: string[]
+          state: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          academic_year?: string | null
+          career_goal?: string | null
+          categories?: string[]
+          city?: string | null
+          created_at?: string
+          digest_frequency?: string
+          education_level?: string | null
+          interests?: string[]
+          language?: string
+          location_consent?: boolean
+          skills?: string[]
+          state?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          academic_year?: string | null
+          career_goal?: string | null
+          categories?: string[]
+          city?: string | null
+          created_at?: string
+          digest_frequency?: string
+          education_level?: string | null
+          interests?: string[]
+          language?: string
+          location_consent?: boolean
+          skills?: string[]
+          state?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "feed_preferences_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       interest_progress: {
         Row: {
           created_at: string
@@ -294,6 +353,10 @@ export type Database = {
           description: string | null
           id: string
           link: string
+          remote: boolean
+          required_skills: string[]
+          source_name: string | null
+          source_verified: boolean
           state: string | null
           title: string
           type: string
@@ -307,6 +370,10 @@ export type Database = {
           description?: string | null
           id?: string
           link: string
+          remote?: boolean
+          required_skills?: string[]
+          source_name?: string | null
+          source_verified?: boolean
           state?: string | null
           title: string
           type: string
@@ -320,9 +387,52 @@ export type Database = {
           description?: string | null
           id?: string
           link?: string
+          remote?: boolean
+          required_skills?: string[]
+          source_name?: string | null
+          source_verified?: boolean
           state?: string | null
           title?: string
           type?: string
+        }
+        Relationships: []
+      }
+      podcasts: {
+        Row: {
+          category: string
+          channel_name: string | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          published: boolean
+          title: string
+          updated_at: string
+          youtube_url: string
+        }
+        Insert: {
+          category: string
+          channel_name?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          published?: boolean
+          title: string
+          updated_at?: string
+          youtube_url: string
+        }
+        Update: {
+          category?: string
+          channel_name?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          published?: boolean
+          title?: string
+          updated_at?: string
+          youtube_url?: string
         }
         Relationships: []
       }
@@ -589,6 +699,33 @@ export type Database = {
           topic?: string | null
           unit?: string | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      skills: {
+        Row: {
+          category: string | null
+          created_at: string
+          description: string | null
+          id: string
+          name: string
+          published: boolean
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          name: string
+          published?: boolean
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          name?: string
+          published?: boolean
         }
         Relationships: []
       }
