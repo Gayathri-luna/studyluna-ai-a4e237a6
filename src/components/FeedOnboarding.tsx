@@ -19,7 +19,9 @@ const SKIP_KEY = "feed-onboarding-skipped";
 export const feedOnboardingSkipped = () => sessionStorage.getItem(SKIP_KEY) === "1";
 const markSkipped = () => sessionStorage.setItem(SKIP_KEY, "1");
 
-const empty: Omit<FeedPrefs, "user_id" | "created_at" | "updated_at"> = {
+type FeedPrefDraft = Omit<FeedPrefs, "user_id" | "created_at" | "updated_at">;
+
+const empty: FeedPrefDraft = {
   education_level: "Undergraduate",
   academic_year: "2nd year",
   skills: [],
@@ -57,9 +59,10 @@ function Chips({ options, selected, onToggle }: { options: string[]; selected: s
 }
 
 export function FeedOnboarding({ skillOptions, initial, onDone }: { skillOptions: string[]; initial?: FeedPrefs | null; onDone: () => void }) {
-  const { user } = useAuth();
+  const { user, branch, setBranch } = useAuth();
   const [step, setStep] = useState(0);
-  const [form, setForm] = useState(() => (initial ? { ...empty, ...initial } : empty));
+  const [selectedBranch, setSelectedBranch] = useState(branch ?? "cse");
+  const [form, setForm] = useState<FeedPrefDraft>(() => (initial ? { ...empty, ...initial } : empty));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [customInterest, setCustomInterest] = useState("");
@@ -71,6 +74,7 @@ export function FeedOnboarding({ skillOptions, initial, onDone }: { skillOptions
     if (!user) return;
     setSaving(true);
     setError(null);
+    setBranch(selectedBranch);
     const { error: upsertError } = await supabase.from("feed_preferences").upsert({ user_id: user.id, ...form });
     setSaving(false);
     if (upsertError) {
@@ -91,8 +95,7 @@ export function FeedOnboarding({ skillOptions, initial, onDone }: { skillOptions
             </select>
           </label>
           <label className="text-sm"><span className="mb-1 block font-medium">Branch</span>
-            <select className={field} value={form.education_level && false ? "" : form.city ? "" : ""} hidden aria-hidden="true" />
-            <select className={field} value={(form as unknown as { branch?: string }).branch ?? ""} onChange={(e) => setForm({ ...form, ...( { branch: e.target.value } as Partial<FeedPrefs>) })}>
+            <select className={field} value={selectedBranch} onChange={(e) => setSelectedBranch(e.target.value)}>
               {ONBOARDING_BRANCHES.map((b) => <option key={b.slug} value={b.slug}>{b.label}</option>)}
             </select>
           </label>
@@ -108,8 +111,8 @@ export function FeedOnboarding({ skillOptions, initial, onDone }: { skillOptions
       title: "Your skills",
       body: (
         <div className="space-y-3">
-          <p className="text-sm text-muted-foreground">Pick what you already know — we match listings to it and show what to build next.</p>
-          <Chips options={skillOptions.length ? skillOptions : ["Python", "JavaScript", "C/C++", "SQL"]} selected={form.skills} onToggle={(v) => toggle("skills", v)} />
+          <p className="text-sm text-muted-foreground">Pick what you already know — listings match to it, and we show what's worth building next.</p>
+          <Chips options={skillOptions.length > 0 ? skillOptions : ["Python", "JavaScript", "C/C++", "SQL"]} selected={form.skills} onToggle={(v) => toggle("skills", v)} />
         </div>
       ),
     },
@@ -122,7 +125,7 @@ export function FeedOnboarding({ skillOptions, initial, onDone }: { skillOptions
             <input className={field} placeholder="Add your own interest" value={customInterest} onChange={(e) => setCustomInterest(e.target.value)} />
             <Button type="button" variant="outline" onClick={() => { if (customInterest.trim()) { toggle("interests", customInterest.trim()); setCustomInterest(""); } }}>Add</Button>
           </div>
-          <label className="text-sm block"><span className="mb-1 block font-medium">Career goal (optional)</span>
+          <label className="block text-sm"><span className="mb-1 block font-medium">Career goal (optional)</span>
             <input className={field} placeholder="e.g. AI engineer, embedded developer" value={form.career_goal ?? ""} onChange={(e) => setForm({ ...form, career_goal: e.target.value })} />
           </label>
         </div>
@@ -154,7 +157,7 @@ export function FeedOnboarding({ skillOptions, initial, onDone }: { skillOptions
       title: "Your location",
       body: (
         <div className="space-y-4">
-          <p className="text-sm text-muted-foreground">Used only to show nearby opportunities. Type your city and state — we never auto-detect or store your device location.</p>
+          <p className="text-sm text-muted-foreground">Used only to show nearby opportunities. Type your city and state — nothing is auto-detected and your device location is never taken.</p>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="text-sm"><span className="mb-1 block font-medium">City</span>
               <input className={field} placeholder="e.g. Vijayawada" value={form.city ?? ""} onChange={(e) => setForm({ ...form, city: e.target.value })} />
