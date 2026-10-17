@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BookOpen, Route as RouteIcon, Code2, CircuitBoard, Target, BriefcaseBusiness, Heart, Newspaper, ChevronRight, Library, Compass } from "lucide-react";
+import { BookOpen, Route as RouteIcon, Code2, CircuitBoard, Target, BriefcaseBusiness, Heart, Newspaper, ChevronRight, Library, Compass, Headphones } from "lucide-react";
 
 const DESCRIPTION = "Browse StudyLuna.ai courses, roadmaps, skills, projects, exams and career resources.";
 export const Route = createFileRoute("/categories")({
@@ -22,6 +22,7 @@ const CATEGORIES = [
   { title: "Exam Prep", to: "/exams", icon: Target },
   { title: "Govt Jobs", to: "/government-jobs", icon: BriefcaseBusiness },
   { title: "Opportunities", to: "/opportunities", icon: BriefcaseBusiness },
+  { title: "Podcasts", to: "/podcasts", icon: Headphones },
   { title: "Health", to: "/health", icon: Heart },
   { title: "Updates", to: "/industry-news", icon: Newspaper },
   { title: "Resources", to: "/resources", icon: Library },
