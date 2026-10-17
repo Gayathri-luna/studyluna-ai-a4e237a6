@@ -26,6 +26,7 @@ import { Route as LunaProRouteImport } from './routes/luna-pro'
 import { Route as MyPlanRouteImport } from './routes/my-plan'
 import { Route as OpportunitiesRouteImport } from './routes/opportunities'
 import { Route as PlatformRouteImport } from './routes/platform'
+import { Route as PodcastsRouteImport } from './routes/podcasts'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as ProjectsRouteImport } from './routes/projects'
@@ -138,6 +139,11 @@ const OpportunitiesRoute = OpportunitiesRouteImport.update({
 const PlatformRoute = PlatformRouteImport.update({
   id: '/platform',
   path: '/platform',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PodcastsRoute = PodcastsRouteImport.update({
+  id: '/podcasts',
+  path: '/podcasts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
@@ -299,6 +305,7 @@ export interface FileRoutesByFullPath {
   '/my-plan': typeof MyPlanRoute
   '/opportunities': typeof OpportunitiesRoute
   '/platform': typeof PlatformRoute
+  '/podcasts': typeof PodcastsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/progress': typeof ProgressRoute
   '/projects': typeof ProjectsRoute
@@ -345,6 +352,7 @@ export interface FileRoutesByTo {
   '/my-plan': typeof MyPlanRoute
   '/opportunities': typeof OpportunitiesRoute
   '/platform': typeof PlatformRoute
+  '/podcasts': typeof PodcastsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/progress': typeof ProgressRoute
   '/projects': typeof ProjectsRoute
@@ -393,6 +401,7 @@ export interface FileRoutesById {
   '/my-plan': typeof MyPlanRoute
   '/opportunities': typeof OpportunitiesRoute
   '/platform': typeof PlatformRoute
+  '/podcasts': typeof PodcastsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/progress': typeof ProgressRoute
   '/projects': typeof ProjectsRoute
@@ -442,6 +451,7 @@ export interface FileRouteTypes {
     | '/my-plan'
     | '/opportunities'
     | '/platform'
+    | '/podcasts'
     | '/privacy-policy'
     | '/progress'
     | '/projects'
@@ -488,6 +498,7 @@ export interface FileRouteTypes {
     | '/my-plan'
     | '/opportunities'
     | '/platform'
+    | '/podcasts'
     | '/privacy-policy'
     | '/progress'
     | '/projects'
@@ -535,6 +546,7 @@ export interface FileRouteTypes {
     | '/my-plan'
     | '/opportunities'
     | '/platform'
+    | '/podcasts'
     | '/privacy-policy'
     | '/progress'
     | '/projects'
@@ -583,6 +595,7 @@ export interface RootRouteChildren {
   MyPlanRoute: typeof MyPlanRoute
   OpportunitiesRoute: typeof OpportunitiesRoute
   PlatformRoute: typeof PlatformRoute
+  PodcastsRoute: typeof PodcastsRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ProgressRoute: typeof ProgressRoute
   ProjectsRoute: typeof ProjectsRoute
@@ -730,6 +743,13 @@ declare module '@tanstack/react-router' {
       path: '/platform'
       fullPath: '/platform'
       preLoaderRoute: typeof PlatformRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/podcasts': {
+      id: '/podcasts'
+      path: '/podcasts'
+      fullPath: '/podcasts'
+      preLoaderRoute: typeof PodcastsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy-policy': {
@@ -962,6 +982,7 @@ const rootRouteChildren: RootRouteChildren = {
   MyPlanRoute: MyPlanRoute,
   OpportunitiesRoute: OpportunitiesRoute,
   PlatformRoute: PlatformRoute,
+  PodcastsRoute: PodcastsRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   ProgressRoute: ProgressRoute,
   ProjectsRoute: ProjectsRoute,
