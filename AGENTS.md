@@ -12,3 +12,4 @@
 - Shared student navigation belongs in Navbar and BottomNav; route-based light surfaces belong in the root shell and semantic CSS tokens so features and URLs remain intact.
 - Use /hub for Student Hub, /categories for the browse index, and /settings for account and support links; retain existing content routes to avoid breaking saved links.
 - NotificationBell owns user-keyed Query caching and duplicate-safe read inserts against existing notification tables; this keeps the shared bell isolated and respects insert-only read permissions.
+- Podcasts use official publisher audio enclosures, a public read-only server function and native audio controls on /podcasts; this supports real playback without unauthorized rehosting or exposing private catalog fields.
