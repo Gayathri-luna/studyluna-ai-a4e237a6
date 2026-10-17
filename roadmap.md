@@ -17,6 +17,7 @@
 - [x] Verify menu navigation and homepage rendering (menu and project links passed, no overflow or runtime errors; build OK).
 
 ## Smart student feed
+- [ ] Replace sample podcasts with official CEO/tech audio and verify in-app playback.
 - [ ] Send new leads to Slack — blocked: Slack connection declined; no lead submission form exists, so the user must identify the intended form and channel.
 - [x] Add and verify the shared notification bell, branch-filtered newest-first night-sky list, unread count, and individual/all-read actions; signed-in read status persisted after reload.
 - [ ] Extend existing profile, opportunity, notification and bookmark data; add student preferences, skills, podcasts and safe source verification.

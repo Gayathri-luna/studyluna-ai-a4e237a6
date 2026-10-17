@@ -399,6 +399,7 @@ export type Database = {
       }
       podcasts: {
         Row: {
+          audio_url: string | null
           category: string
           channel_name: string | null
           created_at: string
@@ -406,11 +407,13 @@ export type Database = {
           description: string | null
           id: string
           published: boolean
+          source_url: string | null
           title: string
           updated_at: string
           youtube_url: string
         }
         Insert: {
+          audio_url?: string | null
           category: string
           channel_name?: string | null
           created_at?: string
@@ -418,11 +421,13 @@ export type Database = {
           description?: string | null
           id?: string
           published?: boolean
+          source_url?: string | null
           title: string
           updated_at?: string
           youtube_url: string
         }
         Update: {
+          audio_url?: string | null
           category?: string
           channel_name?: string | null
           created_at?: string
@@ -430,6 +435,7 @@ export type Database = {
           description?: string | null
           id?: string
           published?: boolean
+          source_url?: string | null
           title?: string
           updated_at?: string
           youtube_url?: string
