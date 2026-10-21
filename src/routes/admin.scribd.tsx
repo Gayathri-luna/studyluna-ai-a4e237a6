@@ -17,10 +17,10 @@ import {
 export const Route = createFileRoute("/admin/scribd")({
   head: () => ({
     meta: [
-      { title: "Scribd Resources Admin | LUNA" },
+      { title: "Scribd Materials Admin | StudyLuna.ai" },
       { name: "description", content: "Manage Scribd study materials for every branch and core subject." },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Scribd Resources Admin | LUNA" },
+      { property: "og:title", content: "Scribd Materials Admin | StudyLuna.ai" },
       { property: "og:description", content: "Add, edit and remove Scribd study materials per branch and subject." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
