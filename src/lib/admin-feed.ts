@@ -99,7 +99,7 @@ export function useAdminList<T extends { id: string }>(table: "opportunities" | 
       .from(table)
       .select("*")
       .order(order.column, { ascending: order.ascending });
-    if (!error) setItems((data ?? []) as T[]);
+    if (!error) setItems((data ?? []) as unknown as T[]);
     setLoading(false);
   }, [table, enabled]);
 
