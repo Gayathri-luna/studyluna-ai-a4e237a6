@@ -3,6 +3,7 @@ import { UserRound, Shield, FileText, Mail, LogOut, ChevronRight } from "lucide-
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/lib/auth";
+import { useIsAdmin } from "@/lib/scribd";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -22,6 +23,7 @@ export const Route = createFileRoute("/settings")({
 
 function SettingsPage() {
   const { user, loading } = useAuth();
+  const { isAdmin, loading: roleLoading } = useIsAdmin();
   const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
   const queryClient = useQueryClient();

@@ -34,6 +34,7 @@ import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsOfServiceRouteImport } from './routes/terms-of-service'
 import { Route as AdminScribdRouteImport } from './routes/admin.scribd'
+import { Route as AdminSmartFeedRouteImport } from './routes/admin.smart-feed'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiGenerateAudioRouteImport } from './routes/api/generate-audio'
 import { Route as ApiGenerateImageRouteImport } from './routes/api/generate-image'
@@ -181,6 +182,11 @@ const AdminScribdRoute = AdminScribdRouteImport.update({
   path: '/admin/scribd',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminSmartFeedRoute = AdminSmartFeedRouteImport.update({
+  id: '/admin/smart-feed',
+  path: '/admin/smart-feed',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
@@ -313,6 +319,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-service': typeof TermsOfServiceRoute
   '/admin/scribd': typeof AdminScribdRoute
+  '/admin/smart-feed': typeof AdminSmartFeedRoute
   '/api/chat': typeof ApiChatRoute
   '/api/generate-audio': typeof ApiGenerateAudioRoute
   '/api/generate-image': typeof ApiGenerateImageRoute
@@ -360,6 +367,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-service': typeof TermsOfServiceRoute
   '/admin/scribd': typeof AdminScribdRoute
+  '/admin/smart-feed': typeof AdminSmartFeedRoute
   '/api/chat': typeof ApiChatRoute
   '/api/generate-audio': typeof ApiGenerateAudioRoute
   '/api/generate-image': typeof ApiGenerateImageRoute
@@ -409,6 +417,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-service': typeof TermsOfServiceRoute
   '/admin/scribd': typeof AdminScribdRoute
+  '/admin/smart-feed': typeof AdminSmartFeedRoute
   '/api/chat': typeof ApiChatRoute
   '/api/generate-audio': typeof ApiGenerateAudioRoute
   '/api/generate-image': typeof ApiGenerateImageRoute
@@ -459,6 +468,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms-of-service'
     | '/admin/scribd'
+    | '/admin/smart-feed'
     | '/api/chat'
     | '/api/generate-audio'
     | '/api/generate-image'
@@ -506,6 +516,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms-of-service'
     | '/admin/scribd'
+    | '/admin/smart-feed'
     | '/api/chat'
     | '/api/generate-audio'
     | '/api/generate-image'
@@ -554,6 +565,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms-of-service'
     | '/admin/scribd'
+    | '/admin/smart-feed'
     | '/api/chat'
     | '/api/generate-audio'
     | '/api/generate-image'
@@ -603,6 +615,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsOfServiceRoute: typeof TermsOfServiceRoute
   AdminScribdRoute: typeof AdminScribdRoute
+  AdminSmartFeedRoute: typeof AdminSmartFeedRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiGenerateAudioRoute: typeof ApiGenerateAudioRoute
   ApiGenerateImageRoute: typeof ApiGenerateImageRoute
@@ -801,6 +814,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminScribdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/smart-feed': {
+      id: '/admin/smart-feed'
+      path: '/admin/smart-feed'
+      fullPath: '/admin/smart-feed'
+      preLoaderRoute: typeof AdminSmartFeedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/chat': {
       id: '/api/chat'
       path: '/api/chat'
@@ -990,6 +1010,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsOfServiceRoute: TermsOfServiceRoute,
   AdminScribdRoute: AdminScribdRoute,
+  AdminSmartFeedRoute: AdminSmartFeedRoute,
   ApiChatRoute: ApiChatRoute,
   ApiGenerateAudioRoute: ApiGenerateAudioRoute,
   ApiGenerateImageRoute: ApiGenerateImageRoute,
