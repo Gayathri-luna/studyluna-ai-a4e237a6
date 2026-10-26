@@ -20,7 +20,7 @@
 - [x] Replace sample podcasts with four official CEO/founder and tech audio episodes; verified playback, single-episode audio, category navigation and mobile readability.
 - [ ] Send new leads to Slack — blocked: Slack connection declined; no lead submission form exists, so the user must identify the intended form and channel.
 - [x] Add and verify the shared notification bell, branch-filtered newest-first night-sky list, unread count, and individual/all-read actions; signed-in read status persisted after reload.
-- [ ] Extend existing profile, opportunity, notification and bookmark data; add student preferences, skills, podcasts and safe source verification.
-- [ ] Build consent-based onboarding, the personalized feed, bell/read tracking, and admin listing management.
-- [ ] Replace sample opportunities with real internships, hackathons and competitions, and post a live alert for each one.
+- [x] Extend existing profile, opportunity, notification and bookmark data; add student preferences, skills, podcasts and safe source verification.
+- [x] Build consent-based onboarding, the personalized feed, bell/read tracking, and admin listing management.
+- [x] Replace sample opportunities with real internships, hackathons and competitions, and post a live alert for each one.
 - [ ] Verify ranking, filters, reminders, mobile layout, access rules and all new navigation.
