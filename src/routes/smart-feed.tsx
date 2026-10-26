@@ -208,7 +208,7 @@ function SmartFeedPage() {
 
         <ul className="mt-6 space-y-4">
           {items.map(({ op, scored }) => (
-            <OpportunityCard key={op.id} op={op} scored={scored} personalized={tab === "foryou"} />
+            <OpportunityCard key={op.id} op={op} scored={scored ?? null} personalized={tab === "foryou"} />
           ))}
         </ul>
       </div>
@@ -216,7 +216,7 @@ function SmartFeedPage() {
   );
 }
 
-function OpportunityCard({ op, scored, personalized }: { op: Opportunity; scored?: Scored; personalized: boolean }) {
+function OpportunityCard({ op, scored, personalized }: { op: Opportunity; scored: Scored | null; personalized: boolean }) {
   const { isBookmarked, toggle, signedIn } = useBookmarks("opportunity");
   const saved = isBookmarked({ kind: "opportunity", slug: op.id });
   const left = daysLeft(op.deadline);
