@@ -17,7 +17,9 @@ export interface StudentFeedContext {
 
 const norm = (value: string) => value.toLowerCase().trim();
 
-const cap = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
+const ACRONYMS = new Set(["ai", "ml", "sql", "css", "html", "api", "iot", "cad", "pcb", "embedded c"]);
+
+const cap = (value: string) => (ACRONYMS.has(value.toLowerCase()) ? value.toUpperCase() : value.charAt(0).toUpperCase() + value.slice(1));
 
 export function daysLeft(deadline: string): number {
   const d = new Date(deadline + "T23:59:59");
