@@ -32,6 +32,7 @@ import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SmartFeedRouteImport } from './routes/smart-feed'
 import { Route as TermsOfServiceRouteImport } from './routes/terms-of-service'
 import { Route as AdminScribdRouteImport } from './routes/admin.scribd'
 import { Route as AdminSmartFeedRouteImport } from './routes/admin.smart-feed'
@@ -170,6 +171,11 @@ const SettingsRoute = SettingsRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SmartFeedRoute = SmartFeedRouteImport.update({
+  id: '/smart-feed',
+  path: '/smart-feed',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsOfServiceRoute = TermsOfServiceRouteImport.update({
@@ -317,6 +323,7 @@ export interface FileRoutesByFullPath {
   '/projects': typeof ProjectsRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/smart-feed': typeof SmartFeedRoute
   '/terms-of-service': typeof TermsOfServiceRoute
   '/admin/scribd': typeof AdminScribdRoute
   '/admin/smart-feed': typeof AdminSmartFeedRoute
@@ -365,6 +372,7 @@ export interface FileRoutesByTo {
   '/projects': typeof ProjectsRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/smart-feed': typeof SmartFeedRoute
   '/terms-of-service': typeof TermsOfServiceRoute
   '/admin/scribd': typeof AdminScribdRoute
   '/admin/smart-feed': typeof AdminSmartFeedRoute
@@ -415,6 +423,7 @@ export interface FileRoutesById {
   '/projects': typeof ProjectsRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/smart-feed': typeof SmartFeedRoute
   '/terms-of-service': typeof TermsOfServiceRoute
   '/admin/scribd': typeof AdminScribdRoute
   '/admin/smart-feed': typeof AdminSmartFeedRoute
@@ -466,6 +475,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/settings'
     | '/sitemap.xml'
+    | '/smart-feed'
     | '/terms-of-service'
     | '/admin/scribd'
     | '/admin/smart-feed'
@@ -514,6 +524,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/settings'
     | '/sitemap.xml'
+    | '/smart-feed'
     | '/terms-of-service'
     | '/admin/scribd'
     | '/admin/smart-feed'
@@ -563,6 +574,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/settings'
     | '/sitemap.xml'
+    | '/smart-feed'
     | '/terms-of-service'
     | '/admin/scribd'
     | '/admin/smart-feed'
@@ -613,6 +625,7 @@ export interface RootRouteChildren {
   ProjectsRoute: typeof ProjectsRoute
   SettingsRoute: typeof SettingsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SmartFeedRoute: typeof SmartFeedRoute
   TermsOfServiceRoute: typeof TermsOfServiceRoute
   AdminScribdRoute: typeof AdminScribdRoute
   AdminSmartFeedRoute: typeof AdminSmartFeedRoute
@@ -798,6 +811,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/smart-feed': {
+      id: '/smart-feed'
+      path: '/smart-feed'
+      fullPath: '/smart-feed'
+      preLoaderRoute: typeof SmartFeedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms-of-service': {
@@ -1008,6 +1028,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProjectsRoute: ProjectsRoute,
   SettingsRoute: SettingsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SmartFeedRoute: SmartFeedRoute,
   TermsOfServiceRoute: TermsOfServiceRoute,
   AdminScribdRoute: AdminScribdRoute,
   AdminSmartFeedRoute: AdminSmartFeedRoute,
