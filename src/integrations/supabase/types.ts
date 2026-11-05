@@ -397,6 +397,47 @@ export type Database = {
         }
         Relationships: []
       }
+      opportunity_applications: {
+        Row: {
+          created_at: string
+          id: string
+          opportunity_id: string
+          reminder_enabled: boolean
+          reminder_sent_at: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          opportunity_id: string
+          reminder_enabled?: boolean
+          reminder_sent_at?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          opportunity_id?: string
+          reminder_enabled?: boolean
+          reminder_sent_at?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "opportunity_applications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       podcasts: {
         Row: {
           audio_url: string | null
