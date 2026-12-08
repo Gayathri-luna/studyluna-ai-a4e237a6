@@ -3,21 +3,19 @@
 import { cn } from "@/lib/utils";
 import type { MotionProps } from "motion/react";
 import { motion } from "motion/react";
-import type { CSSProperties, ElementType, JSX } from "react";
+import type { ComponentType, CSSProperties, ElementType } from "react";
 import { memo, useMemo } from "react";
 
 type MotionHTMLProps = MotionProps & Record<string, unknown>;
 
 // Cache motion components at module level to avoid creating during render
-const motionComponentCache = new Map<
-  keyof JSX.IntrinsicElements,
-  React.ComponentType<MotionHTMLProps>
->();
+const motionComponentCache = new Map<ElementType, ComponentType<MotionHTMLProps>>();
 
-const getMotionComponent = (element: keyof JSX.IntrinsicElements) => {
+const getMotionComponent = (element: ElementType) => {
   let component = motionComponentCache.get(element);
   if (!component) {
-    component = motion.create(element);
+    // The dynamic element type is safe here; motion.create keeps the original tag.
+    component = motion.create(element) as unknown as ComponentType<MotionHTMLProps>;
     motionComponentCache.set(element, component);
   }
   return component;
@@ -38,9 +36,7 @@ const ShimmerComponent = ({
   duration = 2,
   spread = 2,
 }: TextShimmerProps) => {
-  const MotionComponent = getMotionComponent(
-    Component as keyof JSX.IntrinsicElements
-  );
+  const MotionComponent = getMotionComponent(Component);
 
   const dynamicSpread = useMemo(
     () => (children?.length ?? 0) * spread,

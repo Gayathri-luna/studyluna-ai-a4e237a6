@@ -24,7 +24,6 @@ import {
 import type {
   BundledLanguage,
   BundledTheme,
-  HighlighterGeneric,
   ThemedToken,
 } from "shiki";
 import { createHighlighter } from "shiki";
@@ -130,10 +129,9 @@ const CodeBlockContext = createContext<CodeBlockContextType>({
 });
 
 // Highlighter cache (singleton per language)
-const highlighterCache = new Map<
-  string,
-  Promise<HighlighterGeneric<BundledLanguage, BundledTheme>>
->();
+type ShikiHighlighter = Awaited<ReturnType<typeof createHighlighter>>;
+
+const highlighterCache = new Map<string, Promise<ShikiHighlighter>>();
 
 // Token cache
 const tokensCache = new Map<string, TokenizedCode>();
@@ -149,7 +147,7 @@ const getTokensCacheKey = (code: string, language: BundledLanguage) => {
 
 const getHighlighter = (
   language: BundledLanguage
-): Promise<HighlighterGeneric<BundledLanguage, BundledTheme>> => {
+): Promise<ShikiHighlighter> => {
   const cached = highlighterCache.get(language);
   if (cached) {
     return cached;
