@@ -1,4 +1,7 @@
 
+## Platform upgrade audit
+- [ ] Analyze the current application and recommend a phased student-platform upgrade without implementing features.
+
 ## Simple student experience
 - [ ] Apply light page palettes, clearer type and spacious cards without removing features.
 - [ ] Add Home, Student Hub, Categories and Settings bottom navigation and working pages.
