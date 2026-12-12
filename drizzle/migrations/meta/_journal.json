@@ -64,6 +64,13 @@
       "when": 1796824538230,
       "tag": "0008_scope_notifications_and_community_posts",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797059420521,
+      "tag": "0009_student_onboarding_profile_fields",
+      "breakpoints": true
     }
   ]
 }

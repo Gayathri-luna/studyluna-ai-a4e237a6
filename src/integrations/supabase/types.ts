@@ -166,6 +166,7 @@ export type Database = {
         Row: {
           academic_year: string | null
           career_goal: string | null
+          career_target_year: number | null
           categories: string[]
           city: string | null
           created_at: string
@@ -183,6 +184,7 @@ export type Database = {
         Insert: {
           academic_year?: string | null
           career_goal?: string | null
+          career_target_year?: number | null
           categories?: string[]
           city?: string | null
           created_at?: string
@@ -199,6 +201,7 @@ export type Database = {
         Update: {
           academic_year?: string | null
           career_goal?: string | null
+          career_target_year?: number | null
           categories?: string[]
           city?: string | null
           created_at?: string
@@ -502,10 +505,12 @@ export type Database = {
           city: string | null
           college: string | null
           college_year: string | null
+          course_name: string | null
           created_at: string
           display_name: string | null
           full_name: string | null
           id: string
+          onboarding_completed_at: string | null
           state: string | null
           updated_at: string
         }
@@ -515,10 +520,12 @@ export type Database = {
           city?: string | null
           college?: string | null
           college_year?: string | null
+          course_name?: string | null
           created_at?: string
           display_name?: string | null
           full_name?: string | null
           id: string
+          onboarding_completed_at?: string | null
           state?: string | null
           updated_at?: string
         }
@@ -527,10 +534,12 @@ export type Database = {
           city?: string | null
           college?: string | null
           college_year?: string | null
+          course_name?: string | null
           created_at?: string
           display_name?: string | null
           full_name?: string | null
           id?: string
+          onboarding_completed_at?: string | null
           state?: string | null
           updated_at?: string
         }

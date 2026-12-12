@@ -1,4 +1,7 @@
 
+## Student onboarding
+- [ ] Build first-time conversational setup using existing profiles and feed preferences; preserve returning-user navigation and profile editing.
+
 ## Platform upgrade audit
 - [ ] Analyze the current application and recommend a phased student-platform upgrade without implementing features.
 
