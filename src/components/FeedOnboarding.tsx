@@ -27,6 +27,7 @@ const empty: FeedPrefDraft = {
   skills: [],
   interests: [],
   career_goal: "",
+  career_target_year: null,
   categories: ["internship", "hackathon", "competition"],
   digest_frequency: "daily",
   language: "english",
