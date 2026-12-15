@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { isPublicDuplicateCandidate } from "./project-security";
 
 export interface DuplicateMatch {
   project_id: string;
@@ -72,22 +73,29 @@ export const submitProjectForReview = createServerFn({ method: "POST" })
     const [{ data: others }, { data: myFiles }] = await Promise.all([
       supabaseAdmin
         .from("student_projects")
-        .select("id, title, description, problem_statement, github_url, user_id")
+        .select("id, title, description, problem_statement, github_url, user_id, review_status, visibility")
         .neq("id", project.id)
+        .eq("review_status", "published")
+        .in("visibility", ["public", "unlisted"])
         .limit(2000),
       supabaseAdmin.from("project_files").select("fingerprint").eq("project_id", project.id),
     ]);
+
+    // Defense in depth: only publicly visible projects may appear in duplicate results.
+    const publicOthers = (others ?? []).filter(isPublicDuplicateCandidate);
+    const publicProjectIds = publicOthers.map((other) => other.id);
 
     const fingerprints = (myFiles ?? [])
       .map((f) => f.fingerprint)
       .filter((f): f is string => Boolean(f));
 
-    const fileMatches = fingerprints.length
+    const fileMatches = fingerprints.length && publicProjectIds.length
       ? ((
           await supabaseAdmin
             .from("project_files")
             .select("project_id, fingerprint")
             .in("fingerprint", fingerprints)
+            .in("project_id", publicProjectIds)
             .neq("project_id", project.id)
         ).data ?? [])
       : [];
@@ -98,7 +106,7 @@ export const submitProjectForReview = createServerFn({ method: "POST" })
         duplicates.push(match);
     };
 
-    for (const other of others ?? []) {
+    for (const other of publicOthers) {
       const titleScore = similarity(project.title, other.title);
       const descScore = similarity(project.description, other.description);
       const contentScore = similarity(

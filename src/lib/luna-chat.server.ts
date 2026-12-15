@@ -26,7 +26,8 @@ export function sanitizeMessages(input: unknown): UIMessage[] {
     if (!raw || typeof raw !== "object") continue;
     const message = raw as { id?: unknown; role?: unknown; parts?: unknown };
     const role = message.role;
-    if (role !== "user" && role !== "assistant" && role !== "system") continue;
+    // The server owns the system prompt. Never accept caller-supplied system messages.
+    if (role !== "user" && role !== "assistant") continue;
     if (!Array.isArray(message.parts)) continue;
 
     const parts = (message.parts as AnyPart[]).filter(isSupportedPart).map((part) =>

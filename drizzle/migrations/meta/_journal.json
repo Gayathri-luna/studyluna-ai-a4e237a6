@@ -71,6 +71,13 @@
       "when": 1797059420521,
       "tag": "0009_student_onboarding_profile_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797300366422,
+      "tag": "0010_secure_project_review_and_role_checks",
+      "breakpoints": true
     }
   ]
 }
