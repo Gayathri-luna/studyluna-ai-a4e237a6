@@ -44,8 +44,7 @@ import { readLunaModel } from "@/lib/luna-models";
 import { extractVideoId, findYouTubeLink, watchUrl } from "@/lib/youtube";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
-import { useGuestTrial } from "@/lib/guest-trial";
-import { GuestTrialBadge, GuestTrialModal } from "@/components/GuestTrialGate";
+import { GuestTrialGate } from "@/components/GuestTrialGate";
 import { LunaGreeting } from "@/components/LunaGreeting";
 
 import {
@@ -296,21 +295,15 @@ function ChatWindow({
   const [errorText, setErrorText] = useState<string | null>(null);
   const sendingRef = useRef(false);
 
-  // Guests get a free trial; signed-in students are unrestricted.
   const { user, loading: authLoading } = useAuth();
   const isGuest = !authLoading && !user;
-  const trial = useGuestTrial(isGuest);
-  const [trialModalOpen, setTrialModalOpen] = useState(false);
 
-  /** Returns false (and prompts login) when the guest trial is exhausted. */
+  /** Prevents any chat request until the caller has a verified app session. */
   const allowGuestMessage = () => {
-    if (!isGuest) return true;
-    if (trial.expired) {
-      setTrialModalOpen(true);
-      return false;
-    }
-    trial.consume();
-    return true;
+    if (authLoading) return false;
+    if (user) return true;
+    setErrorText("Sign in or create a free account to chat with StudyLuna.ai.");
+    return false;
   };
   const [media, setMedia] = useState<MediaItem[]>([]);
 
@@ -379,7 +372,6 @@ function ChatWindow({
     onError: (error) => {
       sendingRef.current = false;
       const message = friendlyError(error);
-      if (/free trial is over|please log in/i.test(message)) setTrialModalOpen(true);
       setErrorText(message);
       toast.error(message);
     },
@@ -1031,18 +1023,7 @@ function ChatWindow({
         </div>
       )}
 
-      {isGuest && (
-        <GuestTrialBadge
-          left={trial.expired ? 0 : trial.left}
-          minutesLeft={trial.minutesLeft}
-        />
-      )}
-
-      <GuestTrialModal
-        open={trialModalOpen}
-        onOpenChange={setTrialModalOpen}
-        reason={trial.timedOut ? "time" : "messages"}
-      />
+      {isGuest && <GuestTrialGate />}
 
       <form
         className="mt-3 flex items-end gap-2"

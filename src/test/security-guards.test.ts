@@ -1,7 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { verifyRequestUser } from "../lib/ai-limit.server";
 import { sanitizeMessages } from "../lib/luna-chat.server";
 import { isPublicDuplicateCandidate } from "../lib/project-security";
+
+test("protected AI routes reject requests without a signed-in session", async () => {
+  const result = await verifyRequestUser(new Request("https://studyluna.test/api/chat"));
+
+  assert.ok("error" in result);
+  if ("error" in result) assert.equal(result.error.status, 401);
+});
 
 test("caller-supplied system messages are excluded from chat history", () => {
   const messages = sanitizeMessages([

@@ -1,4 +1,5 @@
 import { searchYouTube } from "@/lib/youtube-search.server";
+import { verifyRequestUser } from "@/lib/ai-limit.server";
 import { createFileRoute } from "@tanstack/react-router";
 
 /** Secure server-side YouTube search endpoint (the API key stays on the server). */
@@ -6,6 +7,9 @@ export const Route = createFileRoute("/api/search-youtube")({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        const verified = await verifyRequestUser(request);
+        if ("error" in verified) return verified.error;
+
         let body: { query?: unknown; maxResults?: unknown; language?: unknown };
         try {
           body = (await request.json()) as typeof body;

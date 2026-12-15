@@ -78,6 +78,13 @@
       "when": 1797300366422,
       "tag": "0010_secure_project_review_and_role_checks",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797301019102,
+      "tag": "0011_restrict_scribd_catalog_reads",
+      "breakpoints": true
     }
   ]
 }

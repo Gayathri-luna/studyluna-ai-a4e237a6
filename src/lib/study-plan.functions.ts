@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { createOpenAI } from "@ai-sdk/openai";
 import { Output, streamText } from "ai";
 import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 const InputSchema = z.object({
   kind: z.enum(["daily", "exam", "subject", "skill"]),
@@ -34,6 +35,7 @@ const KIND_BRIEF: Record<string, string> = {
 };
 
 export const generateStudyPlan = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => InputSchema.parse(input))
   .handler(async ({ data }): Promise<GeneratedPlan> => {
     const key = process.env["LOVABLE_API_KEY"];
