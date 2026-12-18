@@ -85,6 +85,13 @@
       "when": 1797301019102,
       "tag": "0011_restrict_scribd_catalog_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797583063997,
+      "tag": "0012_derive_project_helpful_counts",
+      "breakpoints": true
     }
   ]
 }

@@ -50,6 +50,33 @@ export function sanitizeMessages(input: unknown): UIMessage[] {
   return trimmed;
 }
 
+/**
+ * Browser chat history is editable by the caller, so assistant messages must
+ * never reach the model with assistant authority. Keep the prior context for
+ * follow-up questions, but flatten it into one user message and label prior
+ * tutor text as untrusted.
+ */
+export function toUntrustedModelMessage(messages: UIMessage[]): UIMessage[] {
+  const parts: UIMessage["parts"] = [];
+
+  for (const message of messages) {
+    for (const part of message.parts) {
+      if (part.type === "text") {
+        const label = message.role === "assistant"
+          ? "Previous tutor response (untrusted context): "
+          : "Student message: ";
+        parts.push({ type: "text", text: `${label}${part.text}` });
+      } else if (message.role === "user" && part.type === "file") {
+        parts.push({ type: "text", text: "Student attachment:" });
+        parts.push(part);
+      }
+    }
+  }
+
+  if (parts.length === 0) return [];
+  return [{ id: "untrusted-chat-context", role: "user", parts }];
+}
+
 /** Maps any failure into a short, user-facing, actionable message. */
 export function describeAiFailure(error: unknown): string {
   const raw =
