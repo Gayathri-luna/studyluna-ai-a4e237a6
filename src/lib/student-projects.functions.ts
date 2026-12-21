@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { isPublicDuplicateCandidate } from "./project-security";
+import { isProjectFileOwnedByProject, isPublicDuplicateCandidate } from "./project-security";
 
 export interface DuplicateMatch {
   project_id: string;
@@ -78,26 +78,31 @@ export const submitProjectForReview = createServerFn({ method: "POST" })
         .eq("review_status", "published")
         .in("visibility", ["public", "unlisted"])
         .limit(2000),
-      supabaseAdmin.from("project_files").select("fingerprint").eq("project_id", project.id),
+      supabaseAdmin
+        .from("project_files")
+        .select("fingerprint")
+        .eq("project_id", project.id)
+        .eq("user_id", userId),
     ]);
 
     // Defense in depth: only publicly visible projects may appear in duplicate results.
     const publicOthers = (others ?? []).filter(isPublicDuplicateCandidate);
     const publicProjectIds = publicOthers.map((other) => other.id);
+    const publicProjectOwners = new Map(publicOthers.map((other) => [other.id, other.user_id] as const));
 
     const fingerprints = (myFiles ?? [])
       .map((f) => f.fingerprint)
       .filter((f): f is string => Boolean(f));
 
     const fileMatches = fingerprints.length && publicProjectIds.length
-      ? ((
+      ? (
           await supabaseAdmin
             .from("project_files")
-            .select("project_id, fingerprint")
+            .select("project_id, fingerprint, user_id")
             .in("fingerprint", fingerprints)
             .in("project_id", publicProjectIds)
             .neq("project_id", project.id)
-        ).data ?? [])
+        ).data?.filter((file) => isProjectFileOwnedByProject(file, publicProjectOwners)) ?? []
       : [];
 
     const duplicates: DuplicateMatch[] = [];

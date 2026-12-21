@@ -31,3 +31,8 @@
 - [x] Build consent-based onboarding, the personalized feed, bell/read tracking, and admin listing management.
 - [x] Replace sample opportunities with real internships, hackathons and competitions, and post a live alert for each one.
 - [ ] Verify ranking, filters, reminders, mobile layout, access rules and all new navigation.
+
+## Selected security findings
+- [x] Prevent cross-owner project-file fingerprints from creating false duplicate warnings; database policy and focused tests verified.
+- [ ] Decide whether image generation must stay blocked until paid subscriptions are connected; no entitlement system exists yet.
+- [ ] Decide whether generated roadmaps should require sign-in; this changes access for public visitors.

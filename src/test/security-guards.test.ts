@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { verifyRequestUser } from "../lib/ai-limit.server";
 import { sanitizeMessages, toUntrustedModelMessage } from "../lib/luna-chat.server";
-import { isPublicDuplicateCandidate } from "../lib/project-security";
+import { isProjectFileOwnedByProject, isPublicDuplicateCandidate } from "../lib/project-security";
 
 test("protected AI routes reject requests without a signed-in session", async () => {
   const result = await verifyRequestUser(new Request("https://studyluna.test/api/chat"));
@@ -49,4 +49,21 @@ test("duplicate checks only include published public or unlisted projects", () =
   assert.equal(isPublicDuplicateCandidate({ review_status: "published", visibility: "unlisted" }), true);
   assert.equal(isPublicDuplicateCandidate({ review_status: "draft", visibility: "public" }), false);
   assert.equal(isPublicDuplicateCandidate({ review_status: "published", visibility: "private" }), false);
+});
+
+test("duplicate file matches require the file owner to own its project", () => {
+  const projectOwners = new Map([["project-a", "owner-a"]]);
+
+  assert.equal(
+    isProjectFileOwnedByProject({ project_id: "project-a", user_id: "owner-a" }, projectOwners),
+    true,
+  );
+  assert.equal(
+    isProjectFileOwnedByProject({ project_id: "project-a", user_id: "attacker" }, projectOwners),
+    false,
+  );
+  assert.equal(
+    isProjectFileOwnedByProject({ project_id: "unknown", user_id: "owner-a" }, projectOwners),
+    false,
+  );
 });

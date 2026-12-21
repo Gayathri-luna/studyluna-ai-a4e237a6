@@ -92,6 +92,13 @@
       "when": 1797583063997,
       "tag": "0012_derive_project_helpful_counts",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797859249888,
+      "tag": "0013_validate_project_file_ownership",
+      "breakpoints": true
     }
   ]
 }
