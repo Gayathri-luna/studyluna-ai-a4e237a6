@@ -54,7 +54,7 @@ const PRO_FEATURES = [
   {
     icon: ImageIcon,
     title: "Generate Image",
-    text: "Turn any concept, circuit or diagram idea into a clear visual you can study from.",
+    text: "Planned for V3 Pro; image generation stays unavailable until paid subscriptions can be verified.",
   },
   {
     icon: Video,
@@ -187,7 +187,7 @@ function LunaProPage() {
         <ul className="space-y-2 text-sm">
           {[
             "Free: chat with StudyLuna.ai, roadmaps, skills, projects and resources",
-            "Pro: image, video, flashcards, podcast, quiz and presentation generation",
+            "V3 Pro plans to include image, video, flashcards, podcast, quiz and presentation generation; image generation is unavailable until paid access can be verified",
             "Pro: advanced study notes and advanced file analysis",
             "Pro: higher daily usage limits and early access to new features",
           ].map((line) => (

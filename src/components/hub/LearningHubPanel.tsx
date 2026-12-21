@@ -1,9 +1,11 @@
+import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Loader2, Sparkles, Target, CalendarClock, Wrench } from "lucide-react";
 import { generateRoadmap, type RoadmapPlan } from "@/lib/roadmap.functions";
+import { useAuth } from "@/lib/auth";
 import { roadmaps } from "@/data/ece";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -35,6 +37,7 @@ const LEVELS = [
 ];
 
 export function LearningHubPanel() {
+  const { user, loading: authLoading } = useAuth();
   const [level, setLevel] = useState<string>(LEVELS[2]!);
   const [targetJob, setTargetJob] = useState<string>(roadmaps[0]!.title);
   const [hours, setHours] = useState(10);
@@ -127,23 +130,35 @@ export function LearningHubPanel() {
             />
           </div>
 
-          <Button
-            onClick={() => mutate()}
-            disabled={isPending}
-            size="lg"
-            className="w-full"
-          >
-            {isPending ? (
-              <>
-                <Loader2 className="mr-2 size-4 animate-spin" /> Generating your
-                roadmap…
-              </>
-            ) : (
-              <>
-                <Sparkles className="mr-2 size-4" /> Generate my roadmap
-              </>
-            )}
-          </Button>
+          {user ? (
+            <Button
+              onClick={() => mutate()}
+              disabled={isPending}
+              size="lg"
+              className="w-full"
+            >
+              {isPending ? (
+                <>
+                  <Loader2 className="mr-2 size-4 animate-spin" /> Generating your
+                  roadmap…
+                </>
+              ) : (
+                <>
+                  <Sparkles className="mr-2 size-4" /> Generate my roadmap
+                </>
+              )}
+            </Button>
+          ) : authLoading ? (
+            <Button disabled size="lg" className="w-full">
+              Checking sign-in…
+            </Button>
+          ) : (
+            <Button asChild size="lg" className="w-full">
+              <Link to="/auth" search={{ redirect: "/hub" }}>
+                Sign in to generate my roadmap
+              </Link>
+            </Button>
+          )}
         </CardContent>
       </Card>
 

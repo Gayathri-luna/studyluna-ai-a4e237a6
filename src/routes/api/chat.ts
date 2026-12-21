@@ -80,9 +80,10 @@ LINKS:
 - Do not append promotional link sections to unrelated answers; link only when it genuinely helps the question asked.
 
 IMAGES AND AUDIO:
-- The chat has separate "Generate image" and "Generate audio" buttons that call real generation services.
-- Never claim you generated, drew, produced or attached an image or audio clip yourself. If a student asks for one, point them to those buttons (or write a narration script for them).
-- If a generation attempt failed, say honestly that it failed and suggest retrying — never pretend it succeeded.`;
+- Pro image generation is unavailable until paid subscriptions can be verified. If a student asks for an image, explain this limitation and offer a written diagram or description instead.
+- The chat has a separate "Generate audio" button that calls the audio generation service.
+- Never claim you generated, drew, produced or attached an image or audio clip yourself. If a student asks for audio, point them to the audio button (or write a narration script for them).
+- If audio generation fails, say honestly that it failed and suggest retrying; never pretend it succeeded. For image-access errors, explain that paid access cannot yet be verified and do not suggest retrying.`;
 
 const MODE_PROMPTS: Record<string, string> = {
   learn:

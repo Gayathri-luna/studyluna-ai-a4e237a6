@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { verifyRequestUser } from "../lib/ai-limit.server";
 import { sanitizeMessages, toUntrustedModelMessage } from "../lib/luna-chat.server";
+import { unavailableProImageGenerationResponse } from "../lib/premium-access.server";
 import { isProjectFileOwnedByProject, isPublicDuplicateCandidate } from "../lib/project-security";
 
 test("protected AI routes reject requests without a signed-in session", async () => {
@@ -9,6 +10,13 @@ test("protected AI routes reject requests without a signed-in session", async ()
 
   assert.ok("error" in result);
   if ("error" in result) assert.equal(result.error.status, 401);
+});
+
+test("premium image generation fails closed until paid access can be verified", async () => {
+  const response = unavailableProImageGenerationResponse();
+
+  assert.equal(response.status, 403);
+  assert.match(await response.text(), /until paid subscriptions can be verified/i);
 });
 
 test("caller-supplied system messages are excluded from chat history", () => {

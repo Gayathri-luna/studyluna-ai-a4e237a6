@@ -34,5 +34,4 @@
 
 ## Selected security findings
 - [x] Prevent cross-owner project-file fingerprints from creating false duplicate warnings; database policy and focused tests verified.
-- [ ] Decide whether image generation must stay blocked until paid subscriptions are connected; no entitlement system exists yet.
-- [ ] Decide whether generated roadmaps should require sign-in; this changes access for public visitors.
+- [x] Fail closed on paid image generation while checkout is inactive; require sign-in before generating AI roadmaps.

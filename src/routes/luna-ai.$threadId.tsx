@@ -325,7 +325,7 @@ function ChatWindow({
     if (!trimmed) {
       toast.error(
         kind === "image"
-          ? "Describe the image you want, then press Generate image."
+          ? "Image generation is unavailable until paid subscriptions can be verified."
           : "Type or generate a script first, then press Generate audio.",
       );
       return;
@@ -342,9 +342,13 @@ function ChatWindow({
       });
 
       if (!response.ok) {
+        const fallbackMessage =
+          kind === "image"
+            ? "Image generation is unavailable until paid subscriptions can be verified."
+            : "Audio generation failed. Please retry.";
         const message =
           (await response.text().catch(() => "")).trim() ||
-          `${kind === "image" ? "Image" : "Audio"} generation failed. Please retry.`;
+          fallbackMessage;
         patchMedia(id, { status: "error", error: message.slice(0, 220) });
         toast.error(message.slice(0, 220));
         return;
@@ -658,11 +662,13 @@ function ChatWindow({
         ))}
         <button
           type="button"
-          onClick={() => void generateMedia("image", input)}
-          className="ml-auto inline-flex items-center gap-1 rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground hover:bg-accent hover:text-foreground"
+          disabled
+          title="Image generation is unavailable until paid subscriptions can be verified."
+          aria-label="Generate image unavailable until paid access is active"
+          className="ml-auto inline-flex cursor-not-allowed items-center gap-1 rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground opacity-60"
         >
           <ImageIcon className="h-3 w-3" />
-          Generate image
+          Generate image unavailable
         </button>
         <button
           type="button"
@@ -1085,8 +1091,12 @@ function ChatWindow({
             <DropdownMenuLabel className="text-[11px] uppercase tracking-wide text-muted-foreground">
               Create
             </DropdownMenuLabel>
-            <DropdownMenuItem className="gap-2 rounded-lg py-2" onSelect={() => void generateMedia("image", input)}>
-              <ImageIcon className="h-4 w-4 text-primary" /> Generate Image
+            <DropdownMenuItem
+              disabled
+              title="Image generation is unavailable until paid subscriptions can be verified."
+              className="gap-2 rounded-lg py-2"
+            >
+              <ImageIcon className="h-4 w-4 text-primary" /> Generate Image (Unavailable)
             </DropdownMenuItem>
             <DropdownMenuItem className="gap-2 rounded-lg py-2" onSelect={() => runCreate("flashcards")}>
               <Layers className="h-4 w-4 text-primary" /> Create Flashcards
