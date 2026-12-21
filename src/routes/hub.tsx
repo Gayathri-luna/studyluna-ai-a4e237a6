@@ -40,7 +40,7 @@ function HubPage() {
     <div>
       <div className="border-b border-border/60 bg-muted/20">
         <div className="container mx-auto px-4 pb-4 pt-10">
-          <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">Student Hub</h1>
+          <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">Student Learning and Career Hub</h1>
           <p className="mt-2 max-w-2xl text-muted-foreground">
             Choose your next step.
           </p>

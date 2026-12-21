@@ -59,9 +59,9 @@ export function LearningHubPanel() {
         <Badge variant="secondary" className="mb-4">
           <Sparkles className="mr-1 size-3" /> AI-powered
         </Badge>
-        <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+        <h2 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
           Your personalised learning roadmap
-        </h1>
+        </h2>
         <p className="mt-4 text-lg text-muted-foreground">
           Tell StudyLuna.ai where you are and where you want to land. You get a phased
           study plan, a weekly routine, interview topics, and mini projects

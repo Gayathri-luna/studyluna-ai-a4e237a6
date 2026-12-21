@@ -25,9 +25,9 @@ export function CareerHubPanel() {
   return (
     <div className="container mx-auto px-4 py-16">
       <header className="mx-auto max-w-3xl text-center">
-        <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+        <h2 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
           Career Hub
-        </h1>
+        </h2>
         <p className="mt-4 text-lg text-muted-foreground">
           Stage-by-stage roadmaps for core engineering
           jobs, the skills each one demands, and what the industry is hiring for

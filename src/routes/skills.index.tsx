@@ -110,7 +110,7 @@ function SkillsPage() {
   return (
     <div className="container mx-auto px-4 py-14">
       <header className="mx-auto max-w-2xl text-center">
-        <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">Skills</h1>
+        <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">Technical and Professional Skills for Students</h1>
         <p className="mt-3 text-muted-foreground">
           Two things get you hired: what you can build, and how well you can explain it.
         </p>
