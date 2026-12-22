@@ -10,6 +10,9 @@
 - [ ] Add Home, Student Hub, Categories and Settings bottom navigation and working pages.
 - [ ] Verify page navigation, mobile readability, and intentional public roadmap security.
 
+## Premium cosmic visual refresh
+- [ ] Apply a cinematic dark cosmic design system, compact homepage, and accessible motion while preserving existing routes and features.
+
 ## Galaxy dashboard request
 - Dashboard work below is deferred until the user requests it; the current task is homepage-only.
 - [ ] Build the requested sidebar dashboard layout after the active homepage-only redesign.
