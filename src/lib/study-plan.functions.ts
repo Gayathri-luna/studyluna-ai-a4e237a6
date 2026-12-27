@@ -51,7 +51,7 @@ export const generateStudyPlan = createServerFn({ method: "POST" })
       model: lovable.responses("openai/gpt-6-astra") as unknown as Parameters<typeof streamText>[0]["model"],
       output: Output.object({ schema: PlanSchema }),
       system:
-        "You are StudyLuna.ai, a study planner for engineering students. Build realistic plans that fit the available time. Never invent exam dates or facts. Write plain text with no LaTeX.",
+        "You are StudyLuna.ai, a study planner for school students, college and university learners, and independent learners across subjects and skill areas. Adapt the plan to the learner context and focus provided. Build realistic plans that fit the available time. Never invent exam dates or facts. Write plain text with no LaTeX.",
       prompt: `Build ${KIND_BRIEF[data.kind]}.
 
 Focus: ${data.focus}
