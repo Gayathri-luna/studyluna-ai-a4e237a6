@@ -1,26 +1,94 @@
-# studyluna-ai
+# StudyLuna AI
 
-this is my website i have lot of what need to do
+> **A student-first AI learning workspace to help learners study, create, build, and grow.**
 
-This project was built with [Lovable](https://lovable.dev).
+StudyLuna AI is an evolving EdTech product designed around the everyday learning journey—not a single subject or degree. It brings guided AI workflows, learning resources, planning tools, and personal study features into one place.
 
-**Live app**: https://studyluna-ai.lovable.app
+**Live product:** https://studyluna-ai.lovable.app
 
-## Build with Lovable
+---
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/f576fc47-798b-47de-9de9-c98080aee210).
+## Product vision
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Make useful learning support easier to access by giving students one focused workspace for understanding concepts, practising skills, organising research, creating academic work responsibly, and tracking learning progress.
 
-## Development
+## What you can do
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+| Area | Capabilities |
+| --- | --- |
+| **LunaAI** | AI chat for learning questions and guided assistance |
+| **AI Tools** | Searchable directory of student-focused workflows |
+| **Study Kit Builder** | Create study notes, flashcards, quizzes, and study guides |
+| **Writing Studio** | Plan essays, improve clarity, structure assignments, and draft communications |
+| **Research Studio** | Develop research questions, plan literature reviews, and evaluate sources |
+| **Coding Studio** | Learn programming concepts, work through debugging, and plan projects |
+| **Creative Studio** | Plan presentations, brainstorm ideas, and structure diagrams |
+| **Learning Hub** | Explore subjects, skills, exams, roadmaps, and learning resources |
+| **Student Dashboard** | Review learning goals, activity, and progress |
+| **Saved Study Outputs** | Keep selected LunaAI responses in a browser-based library |
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+AI tool workflows currently guide users into the existing LunaAI experience; they are not represented as separate AI engines. Availability and usage may depend on sign-in and product limits.
+
+## Product principles
+
+- **Student-first:** useful across school, university, and independent learning.
+- **Learning over shortcuts:** encourage understanding, practice, and responsible use of AI.
+- **Honest product UX:** make limitations and external or limited-free experiences clear.
+- **Privacy-aware by design:** avoid sharing passwords, API keys, or sensitive personal information in prompts.
+- **Build on what works:** evolve the existing product while preserving its working routes, accounts, and integrations.
+
+## Technology
+
+- React 19 and TypeScript
+- TanStack Start and TanStack Router
+- Vite
+- Tailwind CSS
+- Supabase authentication and data services
+- AI SDK integrations
+- Framer Motion and Motion
+
+## Run locally
+
+### Requirements
+
+- [Bun](https://bun.sh/) (the repository's CI uses Bun)
+- Git
+
+### Setup
+
+```bash
+git clone https://github.com/Gayathri-luna/studyluna-ai-a4e237a6.git
+cd studyluna-ai-a4e237a6
+bun install
+bun run dev
 ```
+
+The app may require environment configuration for connected services. Use the project's documented example configuration where available; never commit real credentials or secret keys.
+
+### Available scripts
+
+| Command | Purpose |
+| --- | --- |
+| `bun run dev` | Start the local development server |
+| `bun run build` | Create a production build |
+| `bun run preview` | Preview a production build |
+| `bun run lint` | Run ESLint |
+| `bun run format` | Format the repository with Prettier |
+
+## Project status
+
+StudyLuna AI is actively evolving. Features, workflows, and integrations may change as the product is developed and validated. The repository's automated quality checks are being refined; check the latest GitHub Actions runs before relying on build or lint status.
+
+## Founder & product development
+
+StudyLuna AI is being built as a founder-led product initiative, with a focus on practical student needs, iterative product development, and responsible AI-assisted learning.
+
+The roadmap is centred on improving the core learning experience, making workflows genuinely useful, strengthening reliability and privacy, and expanding support for students across disciplines.
+
+## Contributing and feedback
+
+Ideas, bug reports, and thoughtful feedback are welcome. When reporting an issue, include the affected page, steps to reproduce, and expected behaviour. Do not include passwords, tokens, private student records, or other sensitive information.
+
+---
+
+**StudyLuna AI — Learn with clarity. Build with confidence. Grow with purpose.**
