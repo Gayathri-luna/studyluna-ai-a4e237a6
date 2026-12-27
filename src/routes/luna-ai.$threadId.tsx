@@ -30,6 +30,7 @@ import {
   Youtube,
   Loader2,
   ShieldCheck,
+  BookmarkPlus,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -57,6 +58,7 @@ import {
   type LunaThread,
   type PodcastOutput,
 } from "@/lib/luna-threads";
+import { saveStudyOutput } from "@/lib/saved-study-outputs";
 
 export const Route = createFileRoute("/luna-ai/$threadId")({
   component: LunaThreadPage,
@@ -769,6 +771,24 @@ function ChatWindow({
                 {text && !isLoading && (
                   <div className="flex flex-wrap items-center gap-1">
                     <CopyButton text={text} />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const conversation = loadThreads().find((thread) => thread.id === threadId);
+                        saveStudyOutput({
+                          id: threadId + ":" + message.id,
+                          threadId,
+                          title: (text.split(String.fromCharCode(10)).find((line) => line.trim()) ?? conversation?.title ?? "Study output").replace(/^#+\\s*/, "").slice(0, 90),
+                          content: text,
+                          mode,
+                        });
+                        toast.success("Saved to your study library.");
+                      }}
+                      className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                    >
+                      <BookmarkPlus className="h-3 w-3" />
+                      Save
+                    </button>
                     <button
                       type="button"
                       onClick={regenerate}
