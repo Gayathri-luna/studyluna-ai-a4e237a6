@@ -4,14 +4,18 @@ import { useAuth } from "@/lib/auth";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 export function BranchWelcome() {
-  const { branch, setBranch } = useAuth();
+  const { branch, branchReady, loading, setBranch } = useAuth();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || !branchReady || loading) return;
+    if (branch) {
+      setOpen(false);
+      return;
+    }
     const seen = localStorage.getItem("luna-welcome-seen");
-    if (!seen && !localStorage.getItem("luna-branch")) setOpen(true);
-  }, []);
+    if (!seen) setOpen(true);
+  }, [branch, branchReady, loading]);
 
   const choose = (slug: string) => {
     setBranch(slug);
