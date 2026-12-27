@@ -1,6 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState, type FormEvent } from "react";
-import { useNavigate } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, BriefcaseBusiness, Code2, FileText, Lightbulb, Search, Sparkles } from "lucide-react";
 
 const DESCRIPTION = "Explore StudyLuna AI tools for studying, writing, research, coding, creativity and career preparation.";
@@ -27,7 +26,7 @@ const STUDY_KIT_FORMATS: Record<string, "flashcards" | "notes" | "quiz" | "guide
   "Flashcard Generator": "flashcards",
   "Quiz Generator": "quiz",
   "Text Summarizer": "notes",
-  "Study Plan Generator": "guide",
+  "Study Guide Generator": "guide",
 };
 
 const TOOLS = [
@@ -40,6 +39,7 @@ const TOOLS = [
   { name: "Practice Question Generator", category: "study", description: "Practise a subject with targeted questions." },
   { name: "Explain Any Topic", category: "study", description: "Break a difficult concept into simple steps." },
   { name: "Study Plan Generator", category: "study", description: "Create a realistic study schedule around your goals." },
+  { name: "Study Guide Generator", category: "study", description: "Build a step-by-step learning guide with practice and revision checkpoints." },
   { name: "Concept Simplifier", category: "study", description: "Make complex ideas easier to understand." },
   { name: "Essay Assistant", category: "writing", description: "Plan and improve an essay in your own voice." },
   { name: "Grammar Checker", category: "writing", description: "Find grammar issues and improve clarity." },
@@ -100,18 +100,14 @@ function StudyKitBuilder({ initialFormat, onBack }: { initialFormat: StudyKitFor
   const [format, setFormat] = useState<StudyKitFormat>(initialFormat);
   const [topic, setTopic] = useState("");
   const [level, setLevel] = useState<StudyLevel>("school");
-  const [material, setMaterial] = useState("");
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const trimmedTopic = topic.trim();
     if (!trimmedTopic) return;
     const levelLabel = level === "school" ? "school-level learner" : level === "college" ? "college or university learner" : "independent learner";
-    const source = material.trim()
-      ? "\n\nUse the following student-provided material as the main source. Do not invent details that are not present; flag missing context.\n\n--- START MATERIAL ---\n" + material.trim().slice(0, 12000) + "\n--- END MATERIAL ---"
-      : "";
     const formatLabel = format === "quiz" ? "practice quiz" : format === "guide" ? "study guide" : format === "notes" ? "set of study notes" : "set of study flashcards";
-    const prompt = "Help me build a " + formatLabel + " for: " + trimmedTopic + ".\n\nMy learning level: " + levelLabel + ".\n\n" + STUDY_KIT_PROMPTS[format] + "\n\nTeach for understanding, use age-appropriate language, define unfamiliar terms, and include examples where useful. Do not present uncertain facts as certain. Help me learn and practise rather than write work for me to submit unchanged." + source;
+    const prompt = "Help me build a " + formatLabel + " for: " + trimmedTopic + ".\n\nMy learning level: " + levelLabel + ".\n\n" + STUDY_KIT_PROMPTS[format] + "\n\nTeach for understanding, use age-appropriate language, define unfamiliar terms, and include examples where useful. Do not present uncertain facts as certain. Help me learn and practise rather than write work for me to submit unchanged.";
     void navigate({ to: "/luna-ai", search: { q: prompt } });
   };
 
@@ -121,7 +117,7 @@ function StudyKitBuilder({ initialFormat, onBack }: { initialFormat: StudyKitFor
       <section className="mt-6 rounded-3xl border border-border bg-card p-6 sm:p-10">
         <span className="inline-flex rounded-full border border-primary/25 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary">STUDY TOOLKIT</span>
         <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">Build your study kit</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Choose what you want to create, tell LunaAI what you are learning, and add class notes or source text if you have them.</p>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Choose what you want to create, tell LunaAI what you are learning, and choose the learning level that suits you.</p>
         <form onSubmit={handleSubmit} className="mt-8 space-y-7">
           <fieldset>
             <legend className="text-sm font-semibold text-foreground">1. Choose a study format</legend>
@@ -147,11 +143,6 @@ function StudyKitBuilder({ initialFormat, onBack }: { initialFormat: StudyKitFor
                 <option value="independent">Independent learning</option>
               </select>
             </div>
-          </div>
-          <div>
-            <label htmlFor="study-material" className="text-sm font-semibold text-foreground">4. Add your notes or source text <span className="font-normal text-muted-foreground">(optional)</span></label>
-            <textarea id="study-material" rows={6} value={material} onChange={(event) => setMaterial(event.target.value.slice(0, 12000))} placeholder="Paste class notes, a lesson excerpt or your own revision material…" className="mt-2 w-full resize-y rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/15" />
-            <p className="mt-1 text-xs text-muted-foreground">{material.length.toLocaleString()} / 12,000 characters. Avoid pasting private information.</p>
           </div>
           <div className="flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs leading-5 text-muted-foreground">Opens a new LunaAI chat. Sign-in and existing usage limits apply.</p>
