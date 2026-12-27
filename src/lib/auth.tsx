@@ -7,6 +7,7 @@ interface AuthValue {
   user: User | null;
   loading: boolean;
   branch: string | null;
+  branchReady: boolean;
   setBranch: (slug: string) => void;
 }
 
@@ -15,6 +16,7 @@ const AuthContext = createContext<AuthValue>({
   user: null,
   loading: true,
   branch: null,
+  branchReady: false,
   setBranch: () => {},
 });
 
@@ -25,6 +27,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
   const [branch, setBranchState] = useState<string | null>(null);
+  const [branchReady, setBranchReady] = useState(false);
 
   useEffect(() => {
     setBranchState(localStorage.getItem(branchStorageKey(null)));
@@ -33,7 +36,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const settle = (next: Session | null, from: "event" | "initial") => {
       // Single source of truth: the first resolved value wins for `loading`,
       // later auth events still update the session.
-      if (from === "event" || !settled) setSession(next);
+      if (from === "event" || !settled) {
+        setBranchReady(false);
+        setSession(next);
+      }
       settled = true;
       setLoading(false);
     };
@@ -73,11 +79,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const userId = session?.user.id ?? null;
 
   useEffect(() => {
+    if (loading) {
+      setBranchReady(false);
+      return;
+    }
     if (!userId) {
       setBranchState(localStorage.getItem(branchStorageKey(null)));
+      setBranchReady(true);
       return;
     }
     setBranchState(null);
+    setBranchReady(false);
     let cancelled = false;
     const storageKey = branchStorageKey(userId);
     void supabase
@@ -97,11 +109,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (stored) {
           void supabase.from("profiles").update({ branch: stored }).eq("id", userId);
         }
+      })
+      .finally(() => {
+        if (!cancelled) setBranchReady(true);
       });
     return () => {
       cancelled = true;
     };
-  }, [userId]);
+  }, [userId, loading]);
 
   const value = useMemo<AuthValue>(
     () => ({
@@ -109,13 +124,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user: session?.user ?? null,
       loading,
       branch,
+      branchReady,
       setBranch: (slug: string) => {
         localStorage.setItem(branchStorageKey(userId), slug);
         setBranchState(slug);
         if (userId) void supabase.from("profiles").update({ branch: slug }).eq("id", userId);
       },
     }),
-    [session, loading, branch, userId],
+    [session, loading, branch, branchReady, userId],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
