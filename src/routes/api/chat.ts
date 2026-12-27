@@ -4,6 +4,7 @@ import {
   describeAiFailure,
   sanitizeMessages,
   toUntrustedModelMessage,
+  validateChatAttachments,
 } from "@/lib/luna-chat.server";
 import { searchYouTube } from "@/lib/youtube-search.server";
 import { createFileRoute } from "@tanstack/react-router";
@@ -131,6 +132,11 @@ export const Route = createFileRoute("/api/chat")({
           return new Response("StudyLuna.ai received an invalid request. Please try again.", {
             status: 400,
           });
+        }
+
+        const attachmentError = validateChatAttachments(body.messages);
+        if (attachmentError) {
+          return new Response(attachmentError, { status: 413 });
         }
 
         const { mode, model } = body;
