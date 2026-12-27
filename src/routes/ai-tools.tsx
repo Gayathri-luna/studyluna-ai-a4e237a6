@@ -22,7 +22,9 @@ const CATEGORIES = [
   { id: "career", name: "Career & Productivity", icon: BriefcaseBusiness, description: "Plan skills, goals and career next steps." },
 ] as const;
 
-const STUDY_KIT_FORMATS: Record<string, "flashcards" | "notes" | "quiz" | "guide"> = {
+type StudyKitFormat = "flashcards" | "notes" | "quiz" | "guide";
+
+const STUDY_KIT_FORMATS: Partial<Record<string, StudyKitFormat>> = {
   "Flashcard Generator": "flashcards",
   "Quiz Generator": "quiz",
   "Study Notes Generator": "notes",
@@ -78,8 +80,6 @@ const TOOLS = [
   { name: "Professional Email Assistant", category: "career", description: "Prepare professional messages with the right tone." },
 ] as const;
 
-
-type StudyKitFormat = "flashcards" | "notes" | "quiz" | "guide";
 type StudyLevel = "school" | "college" | "independent";
 
 const STUDY_KIT_OPTIONS: { id: StudyKitFormat; label: string; description: string }[] = [
