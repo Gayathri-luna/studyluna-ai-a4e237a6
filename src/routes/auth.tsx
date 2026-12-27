@@ -46,6 +46,7 @@ function AuthPage() {
       !redirect.startsWith("/") ||
       redirect.startsWith("//") ||
       redirect.includes("\\") ||
+      // eslint-disable-next-line no-control-regex -- rejects control characters in untrusted redirect paths.
       /[\u0000-\u001f]/.test(redirect)
     ) {
       return "/dashboard";
