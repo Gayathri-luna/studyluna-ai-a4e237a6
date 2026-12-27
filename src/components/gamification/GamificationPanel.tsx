@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import {
   Award,
   BookOpen,
+  CalendarDays,
   CheckCircle2,
   Flame,
   Gift,
@@ -78,6 +79,21 @@ export function GamificationPanel({ compact = false }: { compact?: boolean }) {
   const totalUnits = state.courses.reduce((n, c) => n + c.total, 0);
   const doneUnits = state.courses.reduce((n, c) => n + c.completed, 0);
   const overall = totalUnits ? Math.round((doneUnits / totalUnits) * 100) : 0;
+  const weekDays = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date();
+    date.setHours(0, 0, 0, 0);
+    date.setDate(date.getDate() - (6 - index));
+    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    const events = state.events.filter((event) => {
+      const at = new Date(event.at);
+      return at.getFullYear() === date.getFullYear() && at.getMonth() === date.getMonth() && at.getDate() === date.getDate();
+    });
+    return { key, label: date.toLocaleDateString(undefined, { weekday: "short" }), count: events.length, xp: events.reduce((sum, event) => sum + event.xp, 0) };
+  });
+  const weeklyEvents = weekDays.reduce((sum, day) => sum + day.count, 0);
+  const weeklyXp = weekDays.reduce((sum, day) => sum + day.xp, 0);
+  const activeDays = weekDays.filter((day) => day.count > 0).length;
+  const maxDailyEvents = Math.max(1, ...weekDays.map((day) => day.count));
 
   function onChallenge(challenge: Challenge) {
     completeChallenge(challenge);
@@ -137,6 +153,47 @@ export function GamificationPanel({ compact = false }: { compact?: boolean }) {
           {next ? ` · ${next.name} unlocks ${next.unlocks}` : ""}
         </p>
       </div>
+
+      {/* Recent seven-day activity */}
+      <section className="luna-card animate-rise p-5 sm:p-6">
+        <SectionTitle
+          icon={CalendarDays}
+          title="Last 7 days"
+          hint="A simple view of the learning activity recorded on this device."
+        />
+        <div className="grid grid-cols-3 gap-3">
+          <div>
+            <p className="text-2xl font-bold text-foreground tabular-nums">{weeklyEvents}</p>
+            <p className="text-xs text-muted-foreground">Activities</p>
+          </div>
+          <div>
+            <p className="text-2xl font-bold text-foreground tabular-nums">{weeklyXp}</p>
+            <p className="text-xs text-muted-foreground">XP earned</p>
+          </div>
+          <div>
+            <p className="text-2xl font-bold text-foreground tabular-nums">{activeDays}/7</p>
+            <p className="text-xs text-muted-foreground">Active days</p>
+          </div>
+        </div>
+        <div className="mt-5 grid grid-cols-7 gap-2" aria-label="Activity by day over the last seven days">
+          {weekDays.map((day) => (
+            <div key={day.key} className="min-w-0 text-center">
+              <div className="flex h-16 items-end justify-center rounded-md bg-muted/60 p-1">
+                <div
+                  className="w-full max-w-7 rounded-sm bg-primary transition-[height]"
+                  style={{ height: day.count ? `${Math.max(12, (day.count / maxDailyEvents) * 100)}%` : "3px", opacity: day.count ? 1 : 0.25 }}
+                  title={`${day.count} activities · ${day.xp} XP`}
+                />
+              </div>
+              <p className="mt-1 text-[10px] text-muted-foreground">{day.label}</p>
+              <p className="text-[10px] font-medium tabular-nums text-foreground">{day.count}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground">
+          {weeklyEvents ? "Counts come from your recorded learning activity, not estimated study time." : "Log a learning activity to begin building your weekly history."}
+        </p>
+      </section>
 
       {/* Course progress */}
       <section>
@@ -285,36 +342,7 @@ export function GamificationPanel({ compact = false }: { compact?: boolean }) {
             </div>
           </section>
 
-          {/* Leaderboard */}
-          <section>
-            <SectionTitle
-              icon={Trophy}
-              title="Encouraging leaderboard"
-              hint="Ranked by consistency, not raw competition — everyone in the band is doing well."
-            />
-            <div className="luna-card overflow-hidden">
-              {[
-                { name: "You", xp: state.xp, you: true },
-                { name: "Study group average", xp: 640, you: false },
-                { name: "Most consistent this week", xp: 980, you: false },
-                { name: "Top branch learner", xp: 1520, you: false },
-              ]
-                .sort((a, b) => b.xp - a.xp)
-                .map((row, i) => (
-                  <div
-                    key={row.name}
-                    className={`flex items-center justify-between border-b border-border/60 px-5 py-3 last:border-0 ${
-                      row.you ? "bg-primary/10" : ""
-                    }`}
-                  >
-                    <span className="text-sm font-medium text-foreground">
-                      {i + 1}. {row.name}
-                    </span>
-                    <span className="text-sm text-muted-foreground">{row.xp} XP</span>
-                  </div>
-                ))}
-            </div>
-          </section>
+          {/* Community rankings are not shown until real, consent-based group data is available. */}
 
           {/* Recent achievements */}
           <section>
