@@ -75,9 +75,13 @@ Copy `.env.example` to `.env` and replace the placeholders with credentials from
 | `bun run lint` | Run ESLint |
 | `bun run format` | Format the repository with Prettier |
 
+## Database migrations
+
+The repository contains both Drizzle and Supabase migration histories. The project security hardening is represented in both histories, but the production migration runner must be confirmed before applying changes. Do not blindly replay either history against an existing database or run both migration systems against the same environment.
+
 ## Project status
 
-StudyLuna AI is actively evolving. Features, workflows, and integrations may change as the product is developed and validated. The repository's automated quality checks are being refined; check the latest GitHub Actions runs before relying on build or lint status.
+StudyLuna AI is actively evolving. Features, workflows, and integrations may change as the product is developed and validated. GitHub Actions runs ESLint and a production build on pushes to `main` and pull requests targeting `main`; check the latest run for the current result.
 
 ## Founder & product development
 
