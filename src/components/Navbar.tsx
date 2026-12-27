@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { to: "/", label: "Home" },
   { to: "/smart-feed", label: "Smart Feed" },
   { to: "/luna-ai", label: "AI Tutor" },
+  { to: "/ai-tools", label: "AI Tools" },
   { to: "/luna-pro", label: "Pro" },
   { to: "/roadmaps", label: "Roadmaps" },
   { to: "/skills", label: "Skills" },
