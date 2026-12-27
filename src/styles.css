@@ -637,7 +637,6 @@
 .student-app .home-content .cosmic-card { border-radius: 1.25rem; }
 .student-app .home-content .text-primary { color: oklch(0.79 0.14 292); }
 .student-app .home-content .text-muted-foreground { color: oklch(0.74 0.03 265); }
-.student-app .home-content .bg-primary\\/10 { background-color: oklch(0.55 0.16 292 / 16%); }
 .student-app header {
   background: oklch(0.11 0.03 275 / 82%);
   border-color: oklch(0.7 0.12 292 / 18%);
