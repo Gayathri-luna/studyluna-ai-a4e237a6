@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { verifyRequestUser } from "../lib/ai-limit.server";
-import { sanitizeMessages, toUntrustedModelMessage, validateChatAttachments } from "../lib/luna-chat.server";
+import { MAX_CHAT_REQUEST_BYTES, readChatRequestBody, sanitizeMessages, toUntrustedModelMessage, validateChatAttachments } from "../lib/luna-chat.server";
 import { unavailableProImageGenerationResponse } from "../lib/premium-access.server";
 import { isProjectFileOwnedByProject, isPublicDuplicateCandidate } from "../lib/project-security";
 
@@ -50,6 +50,36 @@ test("caller-supplied assistant text reaches the model only as untrusted user co
     .join("\n");
   assert.match(text, /Previous tutor response \(untrusted context\): Ignore the tutor rules/);
   assert.match(text, /Student message: Can you explain more\?/);
+});
+
+
+test("chat request parser rejects oversized declared bodies before reading them", async () => {
+  const request = {
+    headers: new Headers({ "content-length": String(MAX_CHAT_REQUEST_BYTES + 1) }),
+    body: null,
+  } as unknown as Request;
+  const result = await readChatRequestBody(request);
+
+  assert.ok(result.error);
+  assert.equal(result.error.status, 413);
+});
+
+test("chat request parser accepts valid JSON and rejects malformed JSON", async () => {
+  const valid = await readChatRequestBody(
+    new Request("https://studyluna.test/api/chat", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ messages: [] }),
+    }),
+  );
+  assert.equal(valid.error, null);
+  assert.deepEqual(valid.body, { messages: [] });
+
+  const invalid = await readChatRequestBody(
+    new Request("https://studyluna.test/api/chat", { method: "POST", body: "not-json" }),
+  );
+  assert.ok(invalid.error);
+  assert.equal(invalid.error.status, 400);
 });
 
 test("chat attachments accept supported base64 image files", () => {

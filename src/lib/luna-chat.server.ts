@@ -23,6 +23,82 @@ const SUPPORTED_ATTACHMENT_TYPES = new Set([
 ]);
 const MAX_ATTACHMENT_DATA_URL_CHARS = Math.ceil(MAX_ATTACHMENT_BYTES / 3) * 4 + 512;
 
+/** Maximum complete JSON request size, including base64 expansion and chat history. */
+export const MAX_CHAT_REQUEST_BYTES = 30 * 1024 * 1024;
+
+/** Read JSON with a streaming byte cap so oversized bodies are rejected before parsing. */
+export async function readChatRequestBody(
+  request: Request,
+): Promise<{ body: unknown; error: null } | { body: null; error: Response }> {
+  const declaredLength = Number(request.headers.get("content-length"));
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_CHAT_REQUEST_BYTES) {
+    return {
+      body: null,
+      error: new Response("This chat request is too large. Please reduce the attachment size.", {
+        status: 413,
+      }),
+    };
+  }
+
+  if (!request.body) {
+    return {
+      body: null,
+      error: new Response("StudyLuna.ai received an invalid request. Please try again.", {
+        status: 400,
+      }),
+    };
+  }
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > MAX_CHAT_REQUEST_BYTES) {
+        await reader.cancel();
+        return {
+          body: null,
+          error: new Response("This chat request is too large. Please reduce the attachment size.", {
+            status: 413,
+          }),
+        };
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return {
+      body: null,
+      error: new Response("StudyLuna.ai could not read that request. Please try again.", {
+        status: 400,
+      }),
+    };
+  } finally {
+    reader.releaseLock();
+  }
+
+  const bytes = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  try {
+    return { body: JSON.parse(new TextDecoder().decode(bytes)) as unknown, error: null };
+  } catch {
+    return {
+      body: null,
+      error: new Response("StudyLuna.ai received an invalid request. Please try again.", {
+        status: 400,
+      }),
+    };
+  }
+}
+
 type AnyPart = { type: string; [key: string]: unknown };
 
 function isSupportedPart(part: AnyPart): boolean {
