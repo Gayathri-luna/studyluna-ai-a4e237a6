@@ -47,8 +47,15 @@ const WRITING_TOOL_MODES: Partial<Record<string, WritingMode>> = {
 };
 
 const RESEARCH_TOOL_MODES: Partial<Record<string, ResearchMode>> = {
-  "Research Assistant": "question",\n  "Topic Explorer": "scope",\n  "Research Paper Summarizer": "evaluate",\n  "Citation Assistant": "evaluate",\n  "Source Organizer": "review",\n  "Literature Review Planner": "review",
-};\n\nconst TOOLS = [
+  "Research Assistant": "question",
+  "Topic Explorer": "scope",
+  "Research Paper Summarizer": "evaluate",
+  "Citation Assistant": "evaluate",
+  "Source Organizer": "review",
+  "Literature Review Planner": "review",
+};
+
+const TOOLS = [
   { name: "AI Tutor", category: "study", description: "Get a clear, level-aware explanation of a topic." },
   { name: "PDF to Notes", category: "study", description: "Turn document content into structured study notes." },
   { name: "PDF Summarizer", category: "study", description: "Understand the key ideas in a document." },
