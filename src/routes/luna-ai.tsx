@@ -2,6 +2,7 @@ import { createFileRoute, Link, Outlet, useNavigate, useParams } from "@tanstack
 import { useCallback, useEffect, useState } from "react";
 import { MessageSquare, Plus, Trash2, Rocket } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/lib/auth";
 import { LunaModelSelector } from "@/components/LunaModelSelector";
 import { LUNA_CAPABILITIES, getLunaModel, useLunaModel } from "@/lib/luna-models";
 import {
@@ -45,10 +46,11 @@ function LunaLayout() {
   const navigate = useNavigate();
   const params = useParams({ strict: false }) as { threadId?: string };
   const [threads, setThreads] = useState<LunaThread[]>([]);
+  const { user } = useAuth();
   const { model } = useLunaModel();
   const activeModel = getLunaModel(model);
 
-  const refresh = useCallback(() => setThreads(loadThreads()), []);
+  const refresh = useCallback(() => setThreads(loadThreads(user?.id ?? null)), [user?.id]);
 
   useEffect(() => {
     refresh();
@@ -59,12 +61,12 @@ function LunaLayout() {
 
   const startNewChat = () => {
     const thread = createThread();
-    setThreads(upsertThread(thread));
+    setThreads(upsertThread(thread, user?.id ?? null));
     void navigate({ to: "/luna-ai/$threadId", params: { threadId: thread.id } });
   };
 
   const removeThread = (id: string) => {
-    const next = deleteThread(id);
+    const next = deleteThread(id, user?.id ?? null);
     setThreads(next);
     if (params.threadId === id) void navigate({ to: "/luna-ai" });
   };
