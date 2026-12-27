@@ -4,6 +4,7 @@ import { Reveal, Stagger } from "@/components/motion";
 
 const PLATFORM = [
   { to: "/platform", label: "Platform" },
+  { to: "/ai-tools", label: "AI Tools" },
   { to: "/hub", label: "Career Hub", search: { tab: "career" } },
   { to: "/hub", label: "Learning Hub", search: { tab: "learning" } },
   { to: "/projects", label: "Projects" },
