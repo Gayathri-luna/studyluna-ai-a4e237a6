@@ -24,7 +24,6 @@ export const Route = createFileRoute("/api/generate-audio")({
 
         const parsed = await readBoundedJsonRequest(request, 16 * 1024);
         if (parsed.error) return parsed.error;
-        if (limited) return limited;
 
         const key = process.env["LOVABLE_API_KEY"];
         if (!key) return new Response("Audio generation is not configured.", { status: 500 });
