@@ -73,7 +73,7 @@ function HomePage() {
   return (
     <div className="home-content overflow-hidden">
       <AnimatedSection className="relative flex min-h-[88svh] items-center border-b border-border/50 pt-20">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,theme(colors.primary/12),transparent_58%)]" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent" aria-hidden="true" />
         <Reveal className="relative mx-auto flex w-full max-w-7xl flex-col items-center px-4 py-16 text-center sm:px-6 sm:py-20">
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-2 text-xs font-semibold text-primary">
             <Sparkles className="size-4" /> Your all-in-one student companion
