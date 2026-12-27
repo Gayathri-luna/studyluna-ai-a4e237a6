@@ -22,7 +22,7 @@ const CATEGORIES = [
   { id: "career", name: "Career & Productivity", icon: BriefcaseBusiness, description: "Plan skills, goals and career next steps." },
 ] as const;
 
-const TOOLS = [
+const STUDY_KIT_FORMATS: Record<string, "flashcards" | "notes" | "quiz" | "guide"> = {\n  "Flashcard Generator": "flashcards",\n  "Quiz Generator": "quiz",\n  "Text Summarizer": "notes",\n  "Study Plan Generator": "guide",\n};\n\nconst TOOLS = [
   { name: "AI Tutor", category: "study", description: "Get a clear, level-aware explanation of a topic." },
   { name: "PDF to Notes", category: "study", description: "Turn document content into structured study notes." },
   { name: "PDF Summarizer", category: "study", description: "Understand the key ideas in a document." },
@@ -107,13 +107,13 @@ function AiToolsPage() {
         {filtered.length ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((tool) => {
             const categoryName = CATEGORIES.find((item) => item.id === tool.category)?.name ?? "Study";
-            return <article key={tool.name} className="flex min-h-52 flex-col rounded-2xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40">
+            const studyKitFormat = STUDY_KIT_FORMATS[tool.name];\n            return <article key={tool.name} className="flex min-h-52 flex-col rounded-2xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40">
               <div className="flex items-start justify-between gap-3">
                 <div><p className="text-xs font-medium text-muted-foreground">{categoryName}</p><h3 className="mt-1 text-lg font-bold text-foreground">{tool.name}</h3></div>
                 <span className="shrink-0 rounded-full bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300">Limited free</span>
               </div>
               <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{tool.description}</p>
-              <Link to="/luna-ai" search={{ q: `Help me with ${tool.name.toLowerCase()}. ${tool.description} Ask me for the information you need, then guide me step by step.` }} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Try with LunaAI <ArrowRight className="size-4" /></Link>
+              {studyKitFormat ? (\n                <Link to="/ai-tools/study-kit" search={{ format: studyKitFormat }} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Build with Study Kit <ArrowRight className="size-4" /></Link>\n              ) : (\n                <Link to="/luna-ai" search={{ q: `Help me with ${tool.name.toLowerCase()}. ${tool.description} Ask me for the information you need, then guide me step by step.` }} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Try with LunaAI <ArrowRight className="size-4" /></Link>\n              )}
             </article>;
           })}
         </div> : <div className="rounded-2xl border border-dashed border-border px-6 py-12 text-center"><p className="font-semibold text-foreground">No matching tools</p><p className="mt-1 text-sm text-muted-foreground">Try another search or choose a different category.</p></div>}
@@ -121,7 +121,7 @@ function AiToolsPage() {
 
       <aside className="mt-10 rounded-2xl border border-border bg-muted/40 p-5 sm:p-6">
         <h2 className="font-semibold text-foreground">How these tools work today</h2>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">Every card currently opens the existing LunaAI chat with a task-specific starting prompt. These are guided assistant workflows, not separate dedicated tool engines yet. Usage follows LunaAI’s current free limits; dedicated tool pages and workflows will be added in Phase 2. Review important answers and verify sources before using them in assignments or research.</p>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">Flashcard Generator, Quiz Generator, Text Summarizer and Study Plan Generator now open the dedicated Study Kit Builder, which collects your topic and learning level before starting a prepared LunaAI workflow. Other cards still open LunaAI with a task-specific prompt. These workflows use the existing assistant rather than separate AI engines, so LunaAI sign-in and usage limits apply. Review important answers and verify sources before using them in assignments or research.</p>
       </aside>
     </main>
   );
