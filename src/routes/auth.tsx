@@ -45,8 +45,8 @@ function AuthPage() {
       !redirect ||
       !redirect.startsWith("/") ||
       redirect.startsWith("//") ||
-      redirect.includes("\\\\") ||
-      /[\\u0000-\\u001f]/.test(redirect)
+      redirect.includes("\\") ||
+      /[\u0000-\u001f]/.test(redirect)
     ) {
       return "/dashboard";
     }
@@ -54,7 +54,7 @@ function AuthPage() {
     try {
       const target = new URL(redirect, "https://studyluna.invalid");
       if (target.origin !== "https://studyluna.invalid") return "/dashboard";
-      return `${target.pathname}${target.search}${target.hash}`;
+      return \`${target.pathname}${target.search}${target.hash}\`;
     } catch {
       return "/dashboard";
     }
