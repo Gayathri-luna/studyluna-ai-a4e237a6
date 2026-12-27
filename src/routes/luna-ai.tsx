@@ -16,7 +16,7 @@ import {
 } from "@/lib/luna-threads";
 
 const DESCRIPTION =
-  "StudyLuna.ai is a multimodal learning assistant for engineering students — chat, photos, audio, podcasts and documents turned into clear explanations, notes and questions.";
+  "StudyLuna.ai is a multimodal learning assistant for school, college, university and independent learners — turn questions, images, audio, podcasts and documents into clear explanations, notes and practice.";
 
 export const Route = createFileRoute("/luna-ai")({
   validateSearch: (search: Record<string, unknown>): { topic?: string; q?: string } => {
