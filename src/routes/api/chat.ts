@@ -5,6 +5,7 @@ import {
   sanitizeMessages,
   toUntrustedModelMessage,
   validateChatAttachments,
+  readChatRequestBody,
 } from "@/lib/luna-chat.server";
 import { searchYouTube } from "@/lib/youtube-search.server";
 import { createFileRoute } from "@tanstack/react-router";
@@ -125,14 +126,9 @@ export const Route = createFileRoute("/api/chat")({
           );
         }
 
-        let body: ChatRequestBody;
-        try {
-          body = (await request.json()) as ChatRequestBody;
-        } catch {
-          return new Response("StudyLuna.ai received an invalid request. Please try again.", {
-            status: 400,
-          });
-        }
+        const parsed = await readChatRequestBody(request);
+        if (parsed.error) return parsed.error;
+        const body = parsed.body as ChatRequestBody;
 
         const attachmentError = validateChatAttachments(body.messages);
         if (attachmentError) {
