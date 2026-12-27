@@ -42,7 +42,7 @@ export interface LearningGoal {
 }
 
 const KEY = "luna-learning-plan-v2";
-const storageKey = (userId: string | null) => (userId ? `${KEY}:${userId}` : null);
+const storageKey = (userId: string | null) => `${KEY}:${userId ?? "guest"}`;
 const EVENT = "luna-plan-change";
 
 const isBrowser = () => typeof window !== "undefined";
@@ -50,7 +50,6 @@ const isBrowser = () => typeof window !== "undefined";
 export function loadGoals(userId: string | null): LearningGoal[] {
   if (!isBrowser()) return [];
   const key = storageKey(userId);
-  if (!key) return [];
   try {
     const raw = window.localStorage.getItem(key);
     if (!raw) return [];
@@ -64,7 +63,6 @@ export function loadGoals(userId: string | null): LearningGoal[] {
 export function saveGoals(goals: LearningGoal[], userId: string | null) {
   if (!isBrowser()) return;
   const key = storageKey(userId);
-  if (!key) return;
   try {
     window.localStorage.setItem(key, JSON.stringify(goals));
   } catch {
@@ -96,7 +94,6 @@ export function usePlan(userId: string | null) {
   }, [userId]);
 
   const addGoal = useCallback((goal: Omit<LearningGoal, "id" | "createdAt" | "status"> & { status?: StatusId | undefined }) => {
-    if (!userId) return null;
     const next: LearningGoal = {
       ...goal,
       status: goal.status ?? "not-started",
@@ -108,7 +105,6 @@ export function usePlan(userId: string | null) {
   }, [userId]);
 
   const updateGoal = useCallback((id: string, patch: Partial<LearningGoal>) => {
-    if (!userId) return;
     saveGoals(loadGoals(userId).map((g) => (g.id === id ? { ...g, ...patch } : g)), userId);
   }, [userId]);
 
