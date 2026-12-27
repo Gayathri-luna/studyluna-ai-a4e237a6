@@ -1,5 +1,5 @@
 import { searchYouTube } from "@/lib/youtube-search.server";
-import { verifyRequestUser } from "@/lib/ai-limit.server";
+import { checkEndpointRateLimit, readBoundedJsonRequest, verifyRequestUser } from "@/lib/ai-limit.server";
 import { createFileRoute } from "@tanstack/react-router";
 
 /** Secure server-side YouTube search endpoint (the API key stays on the server). */
@@ -10,14 +10,14 @@ export const Route = createFileRoute("/api/search-youtube")({
         const verified = await verifyRequestUser(request);
         if ("error" in verified) return verified.error;
 
-        let body: { query?: unknown; maxResults?: unknown; language?: unknown };
-        try {
-          body = (await request.json()) as typeof body;
-        } catch {
-          return Response.json({ error: "Invalid request body." }, { status: 400 });
-        }
+        const limited = checkEndpointRateLimit(verified.userId, "youtube-search", 20);
+        if (limited) return limited;
 
-        const query = typeof body.query === "string" ? body.query.trim() : "";
+        const parsed = await readBoundedJsonRequest(request, 8 * 1024);
+        if (parsed.error) return parsed.error;
+        const body = (parsed.body ?? {}) as { query?: unknown; maxResults?: unknown; language?: unknown };
+
+        const query = typeof body.query === "string" ? body.query.trim().slice(0, 200) : "";
         if (!query) return Response.json({ error: "A search query is required." }, { status: 400 });
 
         const result = await searchYouTube(query, {

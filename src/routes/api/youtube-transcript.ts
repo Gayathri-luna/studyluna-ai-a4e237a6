@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { verifyRequestUser } from "@/lib/ai-limit.server";
+import { checkEndpointRateLimit, readBoundedJsonRequest, verifyRequestUser } from "@/lib/ai-limit.server";
 import { extractVideoId, watchUrl } from "@/lib/youtube";
 
 const UA =
@@ -32,12 +32,12 @@ export const Route = createFileRoute("/api/youtube-transcript")({
         const verified = await verifyRequestUser(request);
         if ("error" in verified) return verified.error;
 
-        let url = "";
-        try {
-          url = String(((await request.json()) as { url?: unknown }).url ?? "").trim();
-        } catch {
-          return new Response("Invalid request.", { status: 400 });
-        }
+        const limited = checkEndpointRateLimit(verified.userId, "youtube-transcript", 10);
+        if (limited) return limited;
+
+        const parsed = await readBoundedJsonRequest(request, 4 * 1024);
+        if (parsed.error) return parsed.error;
+        const url = String((parsed.body as { url?: unknown } | null)?.url ?? "").trim();
 
         const videoId = extractVideoId(url);
         if (!videoId) return new Response("That is not a valid YouTube link.", { status: 400 });

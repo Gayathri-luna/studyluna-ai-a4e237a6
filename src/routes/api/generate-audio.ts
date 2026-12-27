@@ -1,4 +1,4 @@
-import { checkMediaRateLimit, verifyRequestUser } from "@/lib/ai-limit.server";
+import { checkEndpointRateLimit, readBoundedJsonRequest, verifyRequestUser } from "@/lib/ai-limit.server";
 import { createFileRoute } from "@tanstack/react-router";
 
 const MODEL = "openai/gpt-4o-mini-tts";
@@ -19,21 +19,20 @@ export const Route = createFileRoute("/api/generate-audio")({
         const verified = await verifyRequestUser(request);
         if ("error" in verified) return verified.error;
 
-        const limited = checkMediaRateLimit(verified.userId, "audio");
+        const limited = checkEndpointRateLimit(verified.userId, "audio", 4);
         if (limited) return limited;
+
+        const parsed = await readBoundedJsonRequest(request, 16 * 1024);
+        if (parsed.error) return parsed.error;
 
         const key = process.env["LOVABLE_API_KEY"];
         if (!key) return new Response("Audio generation is not configured.", { status: 500 });
 
         let script = "";
         let voice = "alloy";
-        try {
-          const body = (await request.json()) as { script?: unknown; voice?: unknown };
-          script = String(body.script ?? "").trim();
-          if (typeof body.voice === "string" && body.voice) voice = body.voice;
-        } catch {
-          return new Response("Invalid audio request.", { status: 400 });
-        }
+        const body = (parsed.body ?? {}) as { script?: unknown; voice?: unknown };
+        script = typeof body.script === "string" ? body.script.trim().slice(0, MAX_SCRIPT_CHARS) : "";
+        if (typeof body.voice === "string" && body.voice) voice = body.voice;
         if (!script) return new Response("There is no script to narrate yet.", { status: 400 });
 
         try {
