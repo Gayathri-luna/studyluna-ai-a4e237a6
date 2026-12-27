@@ -99,6 +99,13 @@
       "when": 1797859249888,
       "tag": "0013_validate_project_file_ownership",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798358880000,
+      "tag": "0014_require_published_projects_for_interactions",
+      "breakpoints": true
     }
   ]
 }
