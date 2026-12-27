@@ -10,13 +10,18 @@ export interface SavedStudyOutput {
 }
 
 const KEY = "studyluna-saved-outputs-v1";
+
+function storageKey(userId: string | null): string | null {
+  return userId ? `${KEY}:${userId}` : null;
+}
 const EVENT = "studyluna-saved-outputs-change";
 const MAX_OUTPUTS = 100;
 
-export function loadSavedOutputs(): SavedStudyOutput[] {
-  if (typeof window === "undefined") return [];
+export function loadSavedOutputs(userId: string | null): SavedStudyOutput[] {
+  const key = storageKey(userId);
+  if (typeof window === "undefined" || !key) return [];
   try {
-    const raw = window.localStorage.getItem(KEY);
+    const raw = window.localStorage.getItem(key);
     const parsed: unknown = raw ? JSON.parse(raw) : [];
     if (!Array.isArray(parsed)) return [];
     return parsed.filter((item): item is SavedStudyOutput =>
@@ -29,29 +34,32 @@ export function loadSavedOutputs(): SavedStudyOutput[] {
   }
 }
 
-function persist(outputs: SavedStudyOutput[]) {
-  if (typeof window === "undefined") return;
+function persist(userId: string | null, outputs: SavedStudyOutput[]) {
+  const key = storageKey(userId);
+  if (typeof window === "undefined" || !key) return;
   try {
-    window.localStorage.setItem(KEY, JSON.stringify(outputs.slice(0, MAX_OUTPUTS)));
+    window.localStorage.setItem(key, JSON.stringify(outputs.slice(0, MAX_OUTPUTS)));
   } catch {
     // Keep the chat usable if browser storage is unavailable or full.
   }
   window.dispatchEvent(new Event(EVENT));
 }
 
-export function saveStudyOutput(output: Omit<SavedStudyOutput, "createdAt">) {
-  const existing = loadSavedOutputs().filter((item) => item.id !== output.id);
-  persist([{ ...output, createdAt: Date.now() }, ...existing]);
+export function saveStudyOutput(output: Omit<SavedStudyOutput, "createdAt">, userId: string | null) {
+  if (!userId) return;
+  const existing = loadSavedOutputs(userId).filter((item) => item.id !== output.id);
+  persist(userId, [{ ...output, createdAt: Date.now() }, ...existing]);
 }
 
-export function removeSavedOutput(id: string) {
-  persist(loadSavedOutputs().filter((item) => item.id !== id));
+export function removeSavedOutput(id: string, userId: string | null) {
+  if (!userId) return;
+  persist(userId, loadSavedOutputs(userId).filter((item) => item.id !== id));
 }
 
-export function useSavedOutputs() {
+export function useSavedOutputs(userId: string | null) {
   const [outputs, setOutputs] = useState<SavedStudyOutput[]>([]);
   useEffect(() => {
-    const refresh = () => setOutputs(loadSavedOutputs());
+    const refresh = () => setOutputs(loadSavedOutputs(userId));
     refresh();
     window.addEventListener(EVENT, refresh);
     window.addEventListener("storage", refresh);
@@ -59,7 +67,7 @@ export function useSavedOutputs() {
       window.removeEventListener(EVENT, refresh);
       window.removeEventListener("storage", refresh);
     };
-  }, []);
-  const remove = useCallback((id: string) => removeSavedOutput(id), []);
+  }, [userId]);
+  const remove = useCallback((id: string) => removeSavedOutput(id, userId), [userId]);
   return { outputs, remove };
 }
