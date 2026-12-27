@@ -73,7 +73,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const userId = session?.user.id ?? null;
 
   useEffect(() => {
-    if (!userId) return;
+    if (!userId) {
+      setBranchState(localStorage.getItem(branchStorageKey(null)));
+      return;
+    }
+    setBranchState(null);
     let cancelled = false;
     const storageKey = branchStorageKey(userId);
     void supabase
