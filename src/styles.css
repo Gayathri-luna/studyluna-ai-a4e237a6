@@ -715,3 +715,12 @@
   .student-app .home-content .hero-button,
   .student-app .home-content .hero-button:hover { transform: none; transition: none; }
 }
+
+
+@keyframes luna-logo-intro {
+  0% { opacity: 0; transform: translateY(8px) scale(.82); filter: blur(7px); }
+  65% { opacity: 1; transform: translateY(-1px) scale(1.035); filter: blur(0); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+.luna-logo-reveal { animation: luna-logo-intro .85s cubic-bezier(.16,1,.3,1) both; }
+@media (prefers-reduced-motion: reduce) { .luna-logo-reveal { animation: none; } }
