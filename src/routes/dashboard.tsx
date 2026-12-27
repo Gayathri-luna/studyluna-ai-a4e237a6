@@ -127,7 +127,7 @@ function DashboardPage() {
           {threads.length ? (
             <div className="grid gap-3 sm:grid-cols-3">
               {threads.map((thread) => (
-                <Link key={thread.id} to="/luna-ai" className="cosmic-panel group rounded-2xl p-4 transition-transform hover:-translate-y-1">
+                <Link key={thread.id} to="/luna-ai/$threadId" params={{ threadId: thread.id }} className="cosmic-panel group rounded-2xl p-4 transition-transform hover:-translate-y-1">
                   <div className="flex items-center justify-between gap-2"><span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-violet-200">{thread.mode}</span><Clock3 className="size-4 text-muted-foreground" /></div>
                   <p className="mt-4 line-clamp-2 font-semibold text-foreground">{thread.title || "Study session"}</p>
                   <p className="mt-2 text-xs text-muted-foreground">{thread.updatedAt ? new Date(thread.updatedAt).toLocaleDateString() : "Saved session"}</p>
