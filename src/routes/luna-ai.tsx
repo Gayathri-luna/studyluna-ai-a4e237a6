@@ -46,11 +46,17 @@ function LunaLayout() {
   const navigate = useNavigate();
   const params = useParams({ strict: false }) as { threadId?: string };
   const [threads, setThreads] = useState<LunaThread[]>([]);
+  const [threadOwnerId, setThreadOwnerId] = useState<string | null>(null);
   const { user } = useAuth();
   const { model } = useLunaModel();
   const activeModel = getLunaModel(model);
 
-  const refresh = useCallback(() => setThreads(loadThreads(user?.id ?? null)), [user?.id]);
+  const refresh = useCallback(() => {
+    const ownerId = user?.id ?? null;
+    setThreadOwnerId(ownerId);
+    setThreads(loadThreads(ownerId));
+  }, [user?.id]);
+  const visibleThreads = threadOwnerId === (user?.id ?? null) ? threads : [];
 
   useEffect(() => {
     refresh();
@@ -103,10 +109,10 @@ function LunaLayout() {
             New chat
           </Button>
           <div className="mt-3 max-h-[50vh] space-y-1 overflow-y-auto rounded-lg border border-border bg-card p-2 lg:max-h-[60vh]">
-            {threads.length === 0 ? (
+            {visibleThreads.length === 0 ? (
               <p className="px-2 py-3 text-xs text-muted-foreground">No conversations yet.</p>
             ) : (
-              threads.map((thread) => (
+              visibleThreads.map((thread) => (
                 <div
                   key={thread.id}
                   className={`flex items-center gap-1 rounded-md px-1 ${
