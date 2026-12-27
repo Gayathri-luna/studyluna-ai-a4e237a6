@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { branchBySlug } from "@/data/branches";
-import { usePlan, planProgress } from "@/lib/planner";
+import { usePlan, planProgress, isDueToday } from "@/lib/planner";
 import { loadThreads, type LunaThread } from "@/lib/luna-threads";
 import { GamificationPanel } from "@/components/gamification/GamificationPanel";
 import { Button } from "@/components/ui/button";
@@ -37,9 +37,10 @@ const SHORTCUTS = [
 
 function DashboardPage() {
   const { user, loading, branch } = useAuth();
-  const { goals } = usePlan();
+  const { goals, updateGoal } = usePlan();
   const [threads, setThreads] = useState<LunaThread[]>([]);
   const progress = useMemo(() => planProgress(goals), [goals]);
+  const todayGoals = useMemo(() => goals.filter((goal) => goal.status !== "completed" && isDueToday(goal)).slice(0, 3), [goals]);
   const branchName = (branch ? branchBySlug(branch)?.name : null) ?? "Add your learning area";
   const displayName =
     (typeof user?.user_metadata?.full_name === "string" && user.user_metadata.full_name.trim()) ||
@@ -109,6 +110,38 @@ function DashboardPage() {
             <p className="mt-1 text-xs text-muted-foreground">Your selected study area</p>
             <Link to="/settings" className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-violet-300 hover:text-sky-200">Account settings <ArrowRight className="size-3" /></Link>
           </div>
+        </section>
+
+        <section className="cosmic-panel mt-8 rounded-2xl p-5 sm:p-6">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[.16em] text-sky-300">A manageable next step</p>
+              <h2 className="mt-1 text-xl font-bold text-foreground">Today’s learning focus</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Your active goals scheduled for today, based on the plan saved on this device.</p>
+            </div>
+            <Link to="/my-plan" className="text-xs font-semibold text-violet-300 hover:text-sky-200">Manage goals <ArrowRight className="ml-1 inline size-3" /></Link>
+          </div>
+          {todayGoals.length ? (
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {todayGoals.map((goal) => (
+                <li key={goal.id} className="rounded-xl border border-white/10 bg-white/[.035] p-4">
+                  <p className="font-semibold text-foreground">{goal.topic}</p>
+                  <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{goal.goal}</p>
+                  {goal.dailyMinutes ? <p className="mt-2 text-xs text-sky-200">{goal.dailyMinutes} min planned</p> : null}
+                  <Button size="sm" variant="outline" className="mt-3 rounded-full" onClick={() => updateGoal(goal.id, { status: "completed" })}>
+                    <CheckCircle2 className="mr-1.5 size-3.5" /> Mark complete
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="mt-4 rounded-xl border border-dashed border-white/15 p-4">
+              <p className="text-sm font-medium text-foreground">No active goals scheduled for today.</p>
+              <p className="mt-1 text-xs text-muted-foreground">Add a goal or choose a study schedule to give your next session a clear direction.</p>
+              <Button asChild size="sm" variant="outline" className="mt-3 rounded-full"><Link to="/my-plan">Create a learning goal</Link></Button>
+            </div>
+          )}
+          {goals.length > 3 && <p className="mt-3 text-xs text-muted-foreground">Showing up to three goals. Your complete plan remains available in My Learning Plan.</p>}
         </section>
 
         <section className="mt-10">
