@@ -40,6 +40,7 @@ function DashboardPage() {
   const { user, loading, branch } = useAuth();
   const { goals, updateGoal } = usePlan();
   const [threads, setThreads] = useState<LunaThread[]>([]);
+  const [threadOwnerId, setThreadOwnerId] = useState<string | null>(null);
   const progress = useMemo(() => planProgress(goals), [goals]);
   const todayGoals = useMemo(() => goals.filter((goal) => goal.status !== "completed" && isDueToday(goal)).slice(0, 3), [goals]);
   const branchName = (branch ? branchBySlug(branch)?.name : null) ?? "Add your learning area";
@@ -49,7 +50,11 @@ function DashboardPage() {
     "Learner";
 
   useEffect(() => {
-    const refresh = () => setThreads(loadThreads(user?.id ?? null).slice(0, 3));
+    const refresh = () => {
+      const ownerId = user?.id ?? null;
+      setThreadOwnerId(ownerId);
+      setThreads(loadThreads(ownerId).slice(0, 3));
+    };
     refresh();
     window.addEventListener("storage", refresh);
     window.addEventListener("luna-threads-changed", refresh);
@@ -58,6 +63,8 @@ function DashboardPage() {
       window.removeEventListener("luna-threads-changed", refresh);
     };
   }, [user?.id]);
+
+  const visibleThreads = threadOwnerId === (user?.id ?? null) ? threads : [];
 
   return (
     <div className="relative min-h-screen overflow-hidden">
@@ -158,9 +165,9 @@ function DashboardPage() {
             <div><p className="text-xs font-semibold uppercase tracking-[.16em] text-violet-300">Pick up where you left off</p><h2 className="mt-1 text-2xl font-bold text-foreground">Recent AI sessions</h2></div>
             <Link to="/luna-ai" className="text-xs font-semibold text-violet-300 hover:text-sky-200">Open LunaAI <ArrowRight className="ml-1 inline size-3" /></Link>
           </div>
-          {threads.length ? (
+          {visibleThreads.length ? (
             <div className="grid gap-3 sm:grid-cols-3">
-              {threads.map((thread) => (
+              {visibleThreads.map((thread) => (
                 <Link key={thread.id} to="/luna-ai/$threadId" params={{ threadId: thread.id }} className="cosmic-panel group rounded-2xl p-4 transition-transform hover:-translate-y-1">
                   <div className="flex items-center justify-between gap-2"><span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-violet-200">{thread.mode}</span><Clock3 className="size-4 text-muted-foreground" /></div>
                   <p className="mt-4 line-clamp-2 font-semibold text-foreground">{thread.title || "Study session"}</p>
