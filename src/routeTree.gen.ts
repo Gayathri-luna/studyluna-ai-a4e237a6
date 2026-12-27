@@ -30,6 +30,7 @@ import { Route as PodcastsRouteImport } from './routes/podcasts'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as SavedStudyRouteImport } from './routes/saved-study'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SmartFeedRouteImport } from './routes/smart-feed'
@@ -161,6 +162,11 @@ const ProgressRoute = ProgressRouteImport.update({
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SavedStudyRoute = SavedStudyRouteImport.update({
+  id: '/saved-study',
+  path: '/saved-study',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsRoute = SettingsRouteImport.update({
@@ -321,6 +327,7 @@ export interface FileRoutesByFullPath {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/progress': typeof ProgressRoute
   '/projects': typeof ProjectsRoute
+  '/saved-study': typeof SavedStudyRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/smart-feed': typeof SmartFeedRoute
@@ -370,6 +377,7 @@ export interface FileRoutesByTo {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/progress': typeof ProgressRoute
   '/projects': typeof ProjectsRoute
+  '/saved-study': typeof SavedStudyRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/smart-feed': typeof SmartFeedRoute
@@ -421,6 +429,7 @@ export interface FileRoutesById {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/progress': typeof ProgressRoute
   '/projects': typeof ProjectsRoute
+  '/saved-study': typeof SavedStudyRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/smart-feed': typeof SmartFeedRoute
@@ -623,6 +632,7 @@ export interface RootRouteChildren {
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ProgressRoute: typeof ProgressRoute
   ProjectsRoute: typeof ProjectsRoute
+  SavedStudyRoute: typeof SavedStudyRoute
   SettingsRoute: typeof SettingsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SmartFeedRoute: typeof SmartFeedRoute
@@ -797,6 +807,13 @@ declare module '@tanstack/react-router' {
       path: '/projects'
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saved-study': {
+      id: '/saved-study'
+      path: '/saved-study'
+      fullPath: '/saved-study'
+      preLoaderRoute: typeof SavedStudyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings': {
@@ -1026,6 +1043,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   ProgressRoute: ProgressRoute,
   ProjectsRoute: ProjectsRoute,
+  SavedStudyRoute: SavedStudyRoute,
   SettingsRoute: SettingsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SmartFeedRoute: SmartFeedRoute,

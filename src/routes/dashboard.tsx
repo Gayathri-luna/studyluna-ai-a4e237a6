@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import {
-  ArrowRight, BookOpen, BrainCircuit, CalendarDays, CheckCircle2,
+  ArrowRight, BookOpen, BrainCircuit, BookmarkCheck, CalendarDays, CheckCircle2,
   Clock3, Compass, GraduationCap, Sparkles, Target, WandSparkles,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth";
@@ -32,6 +32,7 @@ const SHORTCUTS = [
   { to: "/ai-tools", label: "AI Tools", detail: "Build a study kit, write, research or code", icon: WandSparkles },
   { to: "/hub", search: { tab: "learning" }, label: "Learning Hub", detail: "Explore subjects and learning resources", icon: GraduationCap },
   { to: "/luna-ai", label: "LunaAI Tutor", detail: "Ask questions and practise concepts", icon: BrainCircuit },
+  { to: "/saved-study", label: "Saved Study Outputs", detail: "Return to notes and useful AI answers", icon: BookmarkCheck },
   { to: "/projects", label: "Projects", detail: "Turn knowledge into practical work", icon: Compass },
 ] as const;
 
