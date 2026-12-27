@@ -19,6 +19,7 @@ const AuthContext = createContext<AuthValue>({
 });
 
 const BRANCH_KEY = "luna-branch";
+const branchStorageKey = (userId: string | null) => `${BRANCH_KEY}:${userId ?? "guest"}`;
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
@@ -26,7 +27,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [branch, setBranchState] = useState<string | null>(null);
 
   useEffect(() => {
-    setBranchState(localStorage.getItem(BRANCH_KEY));
+    setBranchState(localStorage.getItem(branchStorageKey(null)));
 
     let settled = false;
     const settle = (next: Session | null, from: "event" | "initial") => {
@@ -74,6 +75,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!userId) return;
     let cancelled = false;
+    const storageKey = branchStorageKey(userId);
     void supabase
       .from("profiles")
       .select("branch")
@@ -81,11 +83,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .maybeSingle()
       .then(({ data }) => {
         if (cancelled) return;
-        const stored = localStorage.getItem(BRANCH_KEY);
         if (data?.branch) {
-          localStorage.setItem(BRANCH_KEY, data.branch);
+          localStorage.setItem(storageKey, data.branch);
           setBranchState(data.branch);
-        } else if (stored) {
+          return;
+        }
+        const stored = localStorage.getItem(storageKey);
+        setBranchState(stored);
+        if (stored) {
           void supabase.from("profiles").update({ branch: stored }).eq("id", userId);
         }
       });
@@ -101,7 +106,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       loading,
       branch,
       setBranch: (slug: string) => {
-        localStorage.setItem(BRANCH_KEY, slug);
+        localStorage.setItem(branchStorageKey(userId), slug);
         setBranchState(slug);
         if (userId) void supabase.from("profiles").update({ branch: slug }).eq("id", userId);
       },
