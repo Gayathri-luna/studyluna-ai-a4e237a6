@@ -36,7 +36,7 @@ export function BranchWelcome() {
         <DialogHeader>
           <DialogTitle className="text-2xl">Welcome to LUNA</DialogTitle>
           <DialogDescription>
-            Choose your engineering branch. We'll personalise roadmaps, projects and resources for you.
+            If you study engineering, choose your branch to personalise roadmaps, projects and resources. You can skip this if you are learning other subjects.
           </DialogDescription>
         </DialogHeader>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
