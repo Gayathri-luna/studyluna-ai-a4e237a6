@@ -13,6 +13,11 @@ export function checkEndpointRateLimit(
   windowMs = 60_000,
 ): Response | null {
   const now = Date.now();
+  for (const [key, timestamps] of endpointHits) {
+    const active = timestamps.filter((time) => now - time < windowMs);
+    if (active.length) endpointHits.set(key, active);
+    else endpointHits.delete(key);
+  }
   const bucket = `${endpoint}:${userId}`;
   const recent = (endpointHits.get(bucket) ?? []).filter((time) => now - time < windowMs);
   if (recent.length >= limit) {
