@@ -80,6 +80,7 @@ export const ANONYMOUS_NAME = "Anonymous Student";
 export function sanitizeText(value: string, max = 6000): string {
   return value
     .replace(/<[^>]*>/g, " ")
+    // eslint-disable-next-line no-control-regex -- intentionally strips C0 control characters from untrusted text.
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "")
     .replace(/[ \t]+\n/g, "\n")
     .trim()
