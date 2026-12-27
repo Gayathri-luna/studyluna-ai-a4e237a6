@@ -775,13 +775,17 @@ function ChatWindow({
                       type="button"
                       onClick={() => {
                         const conversation = loadThreads().find((thread) => thread.id === threadId);
+                        if (!user) {
+                          toast.error("Sign in to save study outputs to your account.");
+                          return;
+                        }
                         saveStudyOutput({
                           id: threadId + ":" + message.id,
                           threadId,
                           title: (text.split(String.fromCharCode(10)).find((line) => line.trim()) ?? conversation?.title ?? "Study output").replace(/^#+\s*/, "").slice(0, 90),
                           content: text,
                           mode,
-                        });
+                        }, user.id);
                         toast.success("Saved to your study library.");
                       }}
                       className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
