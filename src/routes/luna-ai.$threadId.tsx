@@ -778,7 +778,7 @@ function ChatWindow({
                         saveStudyOutput({
                           id: threadId + ":" + message.id,
                           threadId,
-                          title: (text.split(String.fromCharCode(10)).find((line) => line.trim()) ?? conversation?.title ?? "Study output").replace(/^#+\\s*/, "").slice(0, 90),
+                          title: (text.split(String.fromCharCode(10)).find((line) => line.trim()) ?? conversation?.title ?? "Study output").replace(/^#+\s*/, "").slice(0, 90),
                           content: text,
                           mode,
                         });
