@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useSavedOutputs } from "@/lib/saved-study-outputs";
+import { useAuth } from "@/lib/auth";
 
 export const Route = createFileRoute("/saved-study")({
   head: () => ({
@@ -19,7 +20,8 @@ export const Route = createFileRoute("/saved-study")({
 });
 
 function SavedStudyPage() {
-  const { outputs, remove } = useSavedOutputs();
+  const { user } = useAuth();
+  const { outputs, remove } = useSavedOutputs(user?.id ?? null);
   const [query, setQuery] = useState("");
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -53,7 +55,7 @@ function SavedStudyPage() {
       </header>
 
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-muted-foreground">{outputs.length} saved {outputs.length === 1 ? "output" : "outputs"} on this device</p>
+        <p className="text-sm text-muted-foreground">{outputs.length} saved {outputs.length === 1 ? "output" : "outputs"} for this account on this device</p>
         <div className="relative w-full sm:max-w-sm">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search saved outputs…" className="pl-9" />
@@ -98,7 +100,7 @@ function SavedStudyPage() {
           <Button asChild className="mt-5 rounded-full"><Link to="/luna-ai">Open LunaAI</Link></Button>
         </div>
       )}
-      <p className="mt-6 text-center text-xs text-muted-foreground">Saved outputs are stored in this browser on this device. They are not synced across devices or accounts.</p>
+      <p className="mt-6 text-center text-xs text-muted-foreground">Saved outputs are stored separately for each signed-in account in this browser on this device. They are not synced across devices. Sign out on shared devices when you finish.</p>
     </main>
   );
 }
