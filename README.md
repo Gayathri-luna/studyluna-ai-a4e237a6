@@ -63,7 +63,7 @@ bun install
 bun run dev
 ```
 
-The app may require environment configuration for connected services. Use the project's documented example configuration where available; never commit real credentials or secret keys.
+Copy `.env.example` to `.env` and replace the placeholders with credentials from your connected services. `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` are the browser-side Supabase settings; service-role, AI, YouTube, cron, and database migration credentials must remain server-side and must never use the `VITE_` prefix. Only configure optional keys when you use the related feature. Never commit `.env` or real credentials.
 
 ### Available scripts
 
