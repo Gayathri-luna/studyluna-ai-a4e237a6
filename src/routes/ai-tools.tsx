@@ -25,7 +25,7 @@ const CATEGORIES = [
 const STUDY_KIT_FORMATS: Record<string, "flashcards" | "notes" | "quiz" | "guide"> = {
   "Flashcard Generator": "flashcards",
   "Quiz Generator": "quiz",
-  "Text Summarizer": "notes",
+  "Study Notes Generator": "notes",
   "Study Guide Generator": "guide",
 };
 
@@ -39,6 +39,7 @@ const TOOLS = [
   { name: "Practice Question Generator", category: "study", description: "Practise a subject with targeted questions." },
   { name: "Explain Any Topic", category: "study", description: "Break a difficult concept into simple steps." },
   { name: "Study Plan Generator", category: "study", description: "Create a realistic study schedule around your goals." },
+  { name: "Study Notes Generator", category: "study", description: "Create structured notes with definitions, examples and a quick recap." },
   { name: "Study Guide Generator", category: "study", description: "Build a step-by-step learning guide with practice and revision checkpoints." },
   { name: "Concept Simplifier", category: "study", description: "Make complex ideas easier to understand." },
   { name: "Essay Assistant", category: "writing", description: "Plan and improve an essay in your own voice." },
@@ -215,7 +216,7 @@ function AiToolsPage() {
 
       <aside className="mt-10 rounded-2xl border border-border bg-muted/40 p-5 sm:p-6">
         <h2 className="font-semibold text-foreground">How these tools work today</h2>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">Flashcard Generator, Quiz Generator, Text Summarizer and Study Plan Generator now open the dedicated Study Kit Builder, which collects your topic and learning level before starting a prepared LunaAI workflow. Other cards still open LunaAI with a task-specific prompt. These workflows use the existing assistant rather than separate AI engines, so LunaAI sign-in and usage limits apply. Review important answers and verify sources before using them in assignments or research.</p>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">Flashcard Generator, Quiz Generator, Study Notes Generator and Study Guide Generator now open the Study Kit Builder, which collects your topic and learning level before starting a prepared LunaAI workflow. Other cards still open LunaAI with a task-specific prompt. These workflows use the existing assistant rather than separate AI engines, so LunaAI sign-in and usage limits apply. Review important answers and verify sources before using them in assignments or research.</p>
       </aside>
     </main>
   );
