@@ -226,9 +226,10 @@ function CopyButton({ text }: { text: string }) {
 function LunaThreadPage() {
   const { threadId } = Route.useParams();
   const { topic, q } = useSearch({ from: "/luna-ai" }) as { topic?: string; q?: string };
+  const { user } = useAuth();
   const stored = useMemo<LunaThread | undefined>(
-    () => loadThreads().find((t) => t.id === threadId),
-    [threadId],
+    () => loadThreads(user?.id ?? null).find((t) => t.id === threadId),
+    [threadId, user?.id],
   );
 
   return (
@@ -423,7 +424,7 @@ function ChatWindow({
   // Persist the thread whenever the conversation settles.
   useEffect(() => {
     if (isLoading) return;
-    const existing = loadThreads().find((t) => t.id === threadId);
+    const existing = loadThreads(user?.id ?? null).find((t) => t.id === threadId);
     if (!existing && messages.length === 0) return;
     upsertThread({
       id: threadId,
@@ -431,9 +432,9 @@ function ChatWindow({
       updatedAt: Date.now(),
       mode,
       messages,
-    });
+    }, user?.id ?? null);
     window.dispatchEvent(new Event("luna-threads-changed"));
-  }, [messages, isLoading, threadId, mode]);
+  }, [messages, isLoading, threadId, mode, user?.id]);
 
   const addFiles = (list: FileList | null) => {
     if (!list) return;
@@ -612,7 +613,7 @@ function ChatWindow({
     setInput("");
     setErrorText(null);
     setAttachments([]);
-    upsertThread({ id: threadId, title: "New chat", updatedAt: Date.now(), mode, messages: [] });
+    upsertThread({ id: threadId, title: "New chat", updatedAt: Date.now(), mode, messages: [] }, user?.id ?? null);
     window.dispatchEvent(new Event("luna-threads-changed"));
     textareaRef.current?.focus();
   };
@@ -774,7 +775,7 @@ function ChatWindow({
                     <button
                       type="button"
                       onClick={() => {
-                        const conversation = loadThreads().find((thread) => thread.id === threadId);
+                        const conversation = loadThreads(user?.id ?? null).find((thread) => thread.id === threadId);
                         if (!user) {
                           toast.error("Sign in to save study outputs to your account.");
                           return;
