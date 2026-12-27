@@ -49,15 +49,15 @@ function DashboardPage() {
     "Learner";
 
   useEffect(() => {
-    const refresh = () => setThreads(loadThreads().slice(0, 3));
+    const refresh = () => setThreads(loadThreads(user?.id ?? null).slice(0, 3));
     refresh();
     window.addEventListener("storage", refresh);
-    window.addEventListener("luna-threads-change", refresh);
+    window.addEventListener("luna-threads-changed", refresh);
     return () => {
       window.removeEventListener("storage", refresh);
-      window.removeEventListener("luna-threads-change", refresh);
+      window.removeEventListener("luna-threads-changed", refresh);
     };
-  }, []);
+  }, [user?.id]);
 
   return (
     <div className="relative min-h-screen overflow-hidden">
