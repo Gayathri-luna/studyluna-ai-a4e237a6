@@ -4,6 +4,7 @@ import { Reveal, Stagger } from "@/components/motion";
 
 const PLATFORM = [
   { to: "/platform", label: "Platform" },
+  { to: "/ai-tools", label: "AI Tools" },
   { to: "/hub", label: "Career Hub", search: { tab: "career" } },
   { to: "/hub", label: "Learning Hub", search: { tab: "learning" } },
   { to: "/projects", label: "Projects" },
@@ -49,7 +50,7 @@ export function Footer() {
             <h3 className="text-lg font-extrabold tracking-tight text-gradient-animated">LUNA</h3>
             <p className="mt-2 text-sm text-muted-foreground">One Platform. Endless Learning.</p>
             <p className="mt-2 text-sm text-muted-foreground">
-              Empowering the future of engineers across every branch.
+              Helping students everywhere learn, create and grow.
             </p>
             <div className="mt-4 flex items-center gap-2">
               {SOCIALS.map(({ href, label, icon: Icon }) => (

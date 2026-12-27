@@ -77,6 +77,9 @@ export function GlobalSearch({ open, onOpenChange }: Props) {
         </CommandGroup>
 
         <CommandGroup heading="StudyLuna.ai">
+          <CommandItem value="AI tools directory study writing research coding" onSelect={() => go("/ai-tools")}>
+            Browse AI Tools
+          </CommandItem>
           <CommandItem value="studyluna ai chat conversations" onSelect={() => go("/luna-ai")}>
             Open StudyLuna.ai chat
           </CommandItem>

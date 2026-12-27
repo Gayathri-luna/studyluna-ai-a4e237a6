@@ -15,6 +15,7 @@ export const Route = createFileRoute("/categories")({
 });
 
 const CATEGORIES = [
+  { title: "AI Tools", to: "/ai-tools", icon: Sparkles },
   { title: "Courses", to: "/subjects", icon: BookOpen },
   { title: "Roadmaps", to: "/roadmaps", icon: RouteIcon },
   { title: "Skills", to: "/skills", icon: Code2 },
