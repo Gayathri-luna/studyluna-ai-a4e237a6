@@ -10,6 +10,7 @@ import { NotificationBell } from "@/components/NotificationBell";
 const NAV_LINKS = [
   { to: "/", label: "Home" }, { to: "/smart-feed", label: "Smart Feed" },
   { to: "/luna-ai", label: "AI Tutor" }, { to: "/ai-tools", label: "AI Tools" },
+  { to: "/saved-study", label: "Saved Study Outputs" },
   { to: "/luna-pro", label: "Pro" }, { to: "/roadmaps", label: "Roadmaps" },
   { to: "/skills", label: "Skills" }, { to: "/exams", label: "Exams" },
   { to: "/subjects", label: "Subjects" }, { to: "/resources", label: "Resources" },
