@@ -23,12 +23,25 @@ const CATEGORIES = [
 ] as const;
 
 type StudyKitFormat = "flashcards" | "notes" | "quiz" | "guide";
+type WritingMode = "essay" | "clarity" | "paraphrase" | "email" | "outline" | "report";
 
 const STUDY_KIT_FORMATS: Partial<Record<string, StudyKitFormat>> = {
   "Flashcard Generator": "flashcards",
   "Quiz Generator": "quiz",
   "Study Notes Generator": "notes",
   "Study Guide Generator": "guide",
+};
+
+
+const WRITING_TOOL_MODES: Partial<Record<string, WritingMode>> = {
+  "Essay Assistant": "essay",
+  "Grammar Checker": "clarity",
+  "Professional Writing Assistant": "clarity",
+  "Paraphrasing Assistant": "paraphrase",
+  "Email Writer": "email",
+  "Professional Email Assistant": "email",
+  "Report Generator": "report",
+  "Assignment Outline Generator": "outline",
 };
 
 const TOOLS = [
@@ -156,8 +169,99 @@ function StudyKitBuilder({ initialFormat, onBack }: { initialFormat: StudyKitFor
   );
 }
 
+
+const WRITING_MODES: { id: WritingMode; label: string; instruction: string }[] = [
+  { id: "essay", label: "Essay planning", instruction: "Help me plan an essay with a clear thesis, balanced arguments, evidence I should look for, counterarguments and a logical paragraph structure. Do not write a complete submission for me." },
+  { id: "clarity", label: "Grammar & clarity feedback", instruction: "Act as a writing tutor. First ask me to paste the draft I want reviewed in this chat. Then give feedback on grammar, clarity, sentence structure and organisation. Explain the reason for each important suggestion and preserve my own voice." },
+  { id: "paraphrase", label: "Paraphrasing practice", instruction: "First ask me to share the short passage or idea I need to understand. Then teach me how to paraphrase it in my own words, explain the key meaning, offer a short illustrative example, and remind me to cite the original source where appropriate. Do not disguise copied text." },
+  { id: "email", label: "Email drafting", instruction: "Help me draft a clear, polite email with an appropriate subject, greeting, concise message and sign-off. Use placeholders for details I have not supplied." },
+  { id: "outline", label: "Assignment outline", instruction: "Create a structured assignment outline with sections, guiding questions, evidence to find and a checklist. Help me develop my own response rather than writing it for submission." },
+  { id: "report", label: "Report structure", instruction: "Create a report framework with a title, purpose, section headings, evidence needs, findings structure and conclusion prompts. Do not invent data or results." },
+];
+
+function WritingStudio({ initialMode, onBack }: { initialMode: WritingMode; onBack: () => void }) {
+  const navigate = useNavigate();
+  const [mode, setMode] = useState<WritingMode>(initialMode);
+  const [topic, setTopic] = useState("");
+  const [audience, setAudience] = useState("teacher or lecturer");
+  const [tone, setTone] = useState("clear and natural");
+  const [length, setLength] = useState("concise");
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const subject = topic.trim();
+    if (!subject) return;
+    const selected = WRITING_MODES.find((item) => item.id === mode)!;
+    const prompt = "Act as a supportive writing tutor. " + selected.instruction + "\n\nMy writing task or topic: " + subject + ".\n\nIntended audience: " + audience + ".\nPreferred tone: " + tone + ".\nPreferred length: " + length + ".\n\nAsk a clarifying question if an essential detail is missing. Be transparent about assumptions, do not invent sources or facts, and explain useful improvements so I can learn.";
+    void navigate({ to: "/luna-ai", search: { q: prompt } });
+  };
+
+  return (
+    <main className="mx-auto max-w-5xl px-4 py-10 pb-28 sm:px-6 sm:py-14">
+      <button type="button" onClick={onBack} className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">← Back to all AI tools</button>
+      <section className="mt-6 rounded-3xl border border-border bg-card p-6 sm:p-10">
+        <span className="inline-flex rounded-full border border-primary/25 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary">WRITING & DOCUMENTS</span>
+        <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">Writing Studio</h1>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Plan your writing, practise paraphrasing, improve clarity or prepare a professional message with guided feedback from LunaAI.</p>
+        <form onSubmit={handleSubmit} className="mt-8 space-y-7">
+          <fieldset>
+            <legend className="text-sm font-semibold text-foreground">1. What would you like help with?</legend>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {WRITING_MODES.map((item) => (
+                <button key={item.id} type="button" aria-pressed={mode === item.id} onClick={() => setMode(item.id)} className={"rounded-xl border p-4 text-left transition-colors " + (mode === item.id ? "border-primary bg-primary/5 ring-1 ring-primary/30" : "border-border bg-background hover:border-primary/40")}>
+                  <span className="block font-semibold text-foreground">{item.label}</span>
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <div>
+            <label htmlFor="writing-topic" className="text-sm font-semibold text-foreground">2. Describe your task or topic</label>
+            <textarea id="writing-topic" required maxLength={1000} rows={4} value={topic} onChange={(event) => setTopic(event.target.value)} placeholder="e.g. Plan an essay about renewable energy, or draft an email asking about assignment feedback…" className="mt-2 w-full resize-y rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/15" />
+            <p className="mt-1 text-xs text-muted-foreground">{topic.length} / 1,000 characters. Don't include passwords, contact details or other private information.</p>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="writing-audience" className="text-sm font-semibold text-foreground">3. Intended audience</label>
+              <select id="writing-audience" value={audience} onChange={(event) => setAudience(event.target.value)} className="mt-2 h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-primary">
+                <option value="teacher or lecturer">Teacher or lecturer</option>
+                <option value="classmates or peers">Classmates or peers</option>
+                <option value="a school or college office">School or college office</option>
+                <option value="a workplace or organisation">Workplace or organisation</option>
+                <option value="a general audience">General audience</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="writing-tone" className="text-sm font-semibold text-foreground">4. Preferred tone</label>
+              <select id="writing-tone" value={tone} onChange={(event) => setTone(event.target.value)} className="mt-2 h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-primary">
+                <option value="clear and natural">Clear and natural</option>
+                <option value="formal and academic">Formal and academic</option>
+                <option value="friendly and polite">Friendly and polite</option>
+                <option value="confident and professional">Confident and professional</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label htmlFor="writing-length" className="text-sm font-semibold text-foreground">5. Preferred length</label>
+            <select id="writing-length" value={length} onChange={(event) => setLength(event.target.value)} className="mt-2 h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-primary sm:max-w-sm">
+              <option value="concise">Concise</option>
+              <option value="moderate detail">Moderate detail</option>
+              <option value="detailed">Detailed</option>
+            </select>
+          </div>
+          <div className="flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs leading-5 text-muted-foreground">Opens a new LunaAI chat. Sign-in and existing usage limits apply.</p>
+            <button type="submit" disabled={!topic.trim()} className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">Continue with LunaAI →</button>
+          </div>
+        </form>
+      </section>
+      <p className="mt-5 text-center text-xs leading-5 text-muted-foreground">Use AI as a learning and editing aid. Review the result, check facts and sources, and follow your school's academic integrity rules.</p>
+    </main>
+  );
+}
+
 function AiToolsPage() {
   const [builderFormat, setBuilderFormat] = useState<StudyKitFormat | null>(null);
+  const [writingMode, setWritingMode] = useState<WritingMode | null>(null);
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const filtered = useMemo(() => TOOLS.filter((tool) => {
@@ -167,6 +271,7 @@ function AiToolsPage() {
   }), [category, query]);
 
   if (builderFormat) return <StudyKitBuilder initialFormat={builderFormat} onBack={() => setBuilderFormat(null)} />;
+  if (writingMode) return <WritingStudio initialMode={writingMode} onBack={() => setWritingMode(null)} />;
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 pb-28 sm:px-6 sm:py-14">
@@ -198,13 +303,16 @@ function AiToolsPage() {
           {filtered.map((tool) => {
             const categoryName = CATEGORIES.find((item) => item.id === tool.category)?.name ?? "Study";
             const studyKitFormat = STUDY_KIT_FORMATS[tool.name];
+            const writingToolMode = WRITING_TOOL_MODES[tool.name];
             return <article key={tool.name} className="flex min-h-52 flex-col rounded-2xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40">
               <div className="flex items-start justify-between gap-3">
                 <div><p className="text-xs font-medium text-muted-foreground">{categoryName}</p><h3 className="mt-1 text-lg font-bold text-foreground">{tool.name}</h3></div>
                 <span className="shrink-0 rounded-full bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300">Limited free</span>
               </div>
               <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{tool.description}</p>
-              {studyKitFormat ? (
+              {writingToolMode ? (
+                <button type="button" onClick={() => setWritingMode(writingToolMode)} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Open Writing Studio <ArrowRight className="size-4" /></button>
+              ) : studyKitFormat ? (
                 <button type="button" onClick={() => setBuilderFormat(studyKitFormat)} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Build with Study Kit <ArrowRight className="size-4" /></button>
               ) : (
                 <Link to="/luna-ai" search={{ q: `Help me with ${tool.name.toLowerCase()}. ${tool.description} Ask me for the information you need, then guide me step by step.` }} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Try with LunaAI <ArrowRight className="size-4" /></Link>
@@ -216,7 +324,7 @@ function AiToolsPage() {
 
       <aside className="mt-10 rounded-2xl border border-border bg-muted/40 p-5 sm:p-6">
         <h2 className="font-semibold text-foreground">How these tools work today</h2>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">Flashcard Generator, Quiz Generator, Study Notes Generator and Study Guide Generator now open the Study Kit Builder, which collects your topic and learning level before starting a prepared LunaAI workflow. Other cards still open LunaAI with a task-specific prompt. These workflows use the existing assistant rather than separate AI engines, so LunaAI sign-in and usage limits apply. Review important answers and verify sources before using them in assignments or research.</p>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">Flashcard Generator, Quiz Generator, Study Notes Generator and Study Guide Generator open the Study Kit Builder. Essay Assistant, Grammar Checker, Paraphrasing Assistant, Email Writer, Report Generator, Assignment Outline Generator and Professional Email Assistant open Writing Studio. Both workflows collect task details before starting a prepared LunaAI chat. Other cards still open LunaAI with a task-specific prompt. These workflows use the existing assistant rather than separate AI engines, so LunaAI sign-in and usage limits apply. Review important answers and verify sources before using them in assignments or research.</p>
       </aside>
     </main>
   );
