@@ -68,6 +68,11 @@ const IMAGE_TYPES = "image/png,image/jpeg,image/jpg,image/webp,image/gif";
 const AUDIO_TYPES = "audio/mpeg,audio/mp3,audio/wav,audio/x-wav";
 const DOC_TYPES = "application/pdf,text/plain,text/markdown,text/csv";
 const MAX_FILE_MB = 20;
+const SUPPORTED_UPLOAD_TYPES = new Set([
+  ...IMAGE_TYPES.split(","),
+  ...AUDIO_TYPES.split(","),
+  ...DOC_TYPES.split(","),
+]);
 
 const SUGGESTIONS = [
   "Explain a tough concept from my subject with a worked example",
@@ -440,12 +445,13 @@ function ChatWindow({
     if (!list) return;
     const next: Attachment[] = [];
     for (const file of Array.from(list)) {
-      if (file.size > MAX_FILE_MB * 1024 * 1024) {
-        toast.error(`${file.name} is larger than ${MAX_FILE_MB}MB.`);
+      const mediaType = file.type.toLowerCase();
+      if (!SUPPORTED_UPLOAD_TYPES.has(mediaType)) {
+        toast.error(`${file.name} is not a supported file type. Use an image, mp3/wav audio, PDF or text document.`);
         continue;
       }
-      if (file.type.startsWith("audio/") && !/mpeg|mp3|wav/.test(file.type)) {
-        toast.error("Audio must be mp3 or wav so StudyLuna.ai can actually process it.");
+      if (file.size > MAX_FILE_MB * 1024 * 1024) {
+        toast.error(`${file.name} is larger than ${MAX_FILE_MB}MB.`);
         continue;
       }
       next.push({
