@@ -57,9 +57,9 @@ export function removeSavedOutput(id: string, userId: string | null) {
 }
 
 export function useSavedOutputs(userId: string | null) {
-  const [outputs, setOutputs] = useState<SavedStudyOutput[]>([]);
+  const [snapshot, setSnapshot] = useState<{ userId: string | null; outputs: SavedStudyOutput[] }>({ userId: null, outputs: [] });
   useEffect(() => {
-    const refresh = () => setOutputs(loadSavedOutputs(userId));
+    const refresh = () => setSnapshot({ userId, outputs: loadSavedOutputs(userId) });
     refresh();
     window.addEventListener(EVENT, refresh);
     window.addEventListener("storage", refresh);
@@ -69,5 +69,7 @@ export function useSavedOutputs(userId: string | null) {
     };
   }, [userId]);
   const remove = useCallback((id: string) => removeSavedOutput(id, userId), [userId]);
+  // Never render the previous account's snapshot while an account switch is settling.
+  const outputs = snapshot.userId === userId ? snapshot.outputs : [];
   return { outputs, remove };
 }
