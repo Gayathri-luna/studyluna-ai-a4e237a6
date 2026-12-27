@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState, type FormEvent } from "react";
+import { useAuth } from "@/lib/auth";
 import { toast } from "sonner";
 import { BellRing, CalendarClock, CheckCircle2, Clock, Plus, Target, Trash2 } from "lucide-react";
 import {
@@ -40,7 +41,8 @@ export const Route = createFileRoute("/my-plan")({
 });
 
 function MyPlanPage() {
-  const { goals, addGoal, updateGoal, removeGoal } = usePlan();
+  const { user } = useAuth();
+  const { goals, addGoal, updateGoal, removeGoal } = usePlan(user?.id ?? null);
   const [topic, setTopic] = useState("");
   const [goal, setGoal] = useState("");
   const [schedule, setSchedule] = useState<ScheduleId>("daily");
