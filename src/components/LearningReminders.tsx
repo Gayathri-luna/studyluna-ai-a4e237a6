@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { dueReminders, loadGoals, reminderMessage, saveGoals } from "@/lib/planner";
+import { useAuth } from "@/lib/auth";
 
 /**
  * In-browser reminder runner. Mounted once in the root layout.
@@ -9,16 +10,18 @@ import { dueReminders, loadGoals, reminderMessage, saveGoals } from "@/lib/plann
  * permission) a browser Notification. No email, SMS or push backend exists.
  */
 export function LearningReminders() {
+  const { user } = useAuth();
+  const userId = user?.id ?? null;
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
     const check = () => {
-      const goals = loadGoals();
+      const goals = loadGoals(userId);
       const due = dueReminders(goals);
       if (due.length === 0) return;
 
       const now = Date.now();
-      saveGoals(goals.map((g) => (due.some((d) => d.id === g.id) ? { ...g, lastRemindedAt: now } : g)));
+      saveGoals(goals.map((g) => (due.some((d) => d.id === g.id) ? { ...g, lastRemindedAt: now } : g)), userId);
 
       for (const goal of due) {
         const message = reminderMessage(goal);
@@ -38,7 +41,7 @@ export function LearningReminders() {
     return () => {
       if (timer.current) clearInterval(timer.current);
     };
-  }, []);
+  }, [userId]);
 
   return null;
 }
