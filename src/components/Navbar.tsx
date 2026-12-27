@@ -51,7 +51,7 @@ export function Navbar() {
           </nav>}
         </div>
         <Link to="/" aria-label="StudyLuna.ai home" className="group flex min-w-0 items-center gap-2.5">
-          <span className="relative"><span aria-hidden className="absolute -inset-1 rounded-full bg-violet-400/20 blur-md transition-opacity group-hover:opacity-100" /><LunaLogo size={34} className="relative" /></span>
+          <span className="luna-logo-reveal relative"><span aria-hidden className="absolute -inset-1 rounded-full bg-violet-400/20 blur-md transition-opacity group-hover:opacity-100" /><LunaLogo size={34} className="relative" /></span>
           <span className="font-[family-name:var(--font-display)] text-base font-bold tracking-tight text-white sm:text-lg">StudyLuna<span className="text-violet-300">.ai</span></span>
         </Link>
         <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
