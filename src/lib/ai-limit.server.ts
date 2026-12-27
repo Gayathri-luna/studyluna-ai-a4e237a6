@@ -1,6 +1,74 @@
 import { createClient } from "@supabase/supabase-js";
 
+
 export const DAILY_AI_MESSAGE_LIMIT = 60;
+
+/** Best-effort per-instance limits for secondary AI-backed endpoints. */
+const endpointHits = new Map<string, number[]>();
+
+export function checkEndpointRateLimit(
+  userId: string,
+  endpoint: "audio" | "youtube-search" | "youtube-transcript",
+  limit: number,
+  windowMs = 60_000,
+): Response | null {
+  const now = Date.now();
+  const bucket = `${endpoint}:${userId}`;
+  const recent = (endpointHits.get(bucket) ?? []).filter((time) => now - time < windowMs);
+  if (recent.length >= limit) {
+    endpointHits.set(bucket, recent);
+    return new Response("Too many requests. Please wait a moment and try again.", { status: 429 });
+  }
+  recent.push(now);
+  endpointHits.set(bucket, recent);
+  return null;
+}
+
+/** Parse a small JSON request without buffering an unbounded body. */
+export async function readBoundedJsonRequest(
+  request: Request,
+  maxBytes: number,
+): Promise<{ body: unknown; error: null } | { body: null; error: Response }> {
+  const declaredLength = Number(request.headers.get("content-length"));
+  if (Number.isFinite(declaredLength) && declaredLength > maxBytes) {
+    return { body: null, error: new Response("Request is too large.", { status: 413 }) };
+  }
+  if (!request.body) {
+    return { body: null, error: new Response("Invalid request body.", { status: 400 }) };
+  }
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        return { body: null, error: new Response("Request is too large.", { status: 413 }) };
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return { body: null, error: new Response("Could not read request body.", { status: 400 }) };
+  } finally {
+    reader.releaseLock();
+  }
+
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  try {
+    return { body: JSON.parse(new TextDecoder().decode(bytes)) as unknown, error: null };
+  } catch {
+    return { body: null, error: new Response("Invalid request body.", { status: 400 }) };
+  }
+}
 
 /** Media generation (image / audio) is far pricier than text, so cap it per minute. */
 export const MEDIA_PER_MINUTE_LIMIT = 4;
