@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type FormEvent } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, BriefcaseBusiness, Code2, FileText, Lightbulb, Search, Sparkles } from "lucide-react";
 
 const DESCRIPTION = "Explore StudyLuna AI tools for studying, writing, research, coding, creativity and career preparation.";
@@ -76,7 +77,95 @@ const TOOLS = [
   { name: "Professional Email Assistant", category: "career", description: "Prepare professional messages with the right tone." },
 ] as const;
 
+
+type StudyKitFormat = "flashcards" | "notes" | "quiz" | "guide";
+type StudyLevel = "school" | "college" | "independent";
+
+const STUDY_KIT_OPTIONS: { id: StudyKitFormat; label: string; description: string }[] = [
+  { id: "flashcards", label: "Flashcards", description: "Question-and-answer cards for active recall." },
+  { id: "quiz", label: "Practice quiz", description: "Questions with an answer key and explanations." },
+  { id: "notes", label: "Study notes", description: "Organised notes, definitions, examples and recap." },
+  { id: "guide", label: "Study guide", description: "A learning sequence with practice and revision checkpoints." },
+];
+
+const STUDY_KIT_PROMPTS: Record<StudyKitFormat, string> = {
+  flashcards: "Create 10 to 15 useful study flashcards. Format each as FRONT and BACK, cover the important ideas, and keep each answer concise.",
+  quiz: "Create a practice quiz with 6 multiple-choice questions, 3 true/false questions and 2 short-answer questions. Put the answer key with brief explanations at the end.",
+  notes: "Create clear, structured study notes with: Overview, Key Concepts, Important Definitions, Examples, Common Confusions, and Quick Revision.",
+  guide: "Create a step-by-step study guide with prerequisites, a sensible learning order, key ideas to understand, short practice activities and a final revision checklist.",
+};
+
+function StudyKitBuilder({ initialFormat, onBack }: { initialFormat: StudyKitFormat; onBack: () => void }) {
+  const navigate = useNavigate();
+  const [format, setFormat] = useState<StudyKitFormat>(initialFormat);
+  const [topic, setTopic] = useState("");
+  const [level, setLevel] = useState<StudyLevel>("school");
+  const [material, setMaterial] = useState("");
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const trimmedTopic = topic.trim();
+    if (!trimmedTopic) return;
+    const levelLabel = level === "school" ? "school-level learner" : level === "college" ? "college or university learner" : "independent learner";
+    const source = material.trim()
+      ? "\n\nUse the following student-provided material as the main source. Do not invent details that are not present; flag missing context.\n\n--- START MATERIAL ---\n" + material.trim().slice(0, 12000) + "\n--- END MATERIAL ---"
+      : "";
+    const formatLabel = format === "quiz" ? "practice quiz" : format === "guide" ? "study guide" : format === "notes" ? "set of study notes" : "set of study flashcards";
+    const prompt = "Help me build a " + formatLabel + " for: " + trimmedTopic + ".\n\nMy learning level: " + levelLabel + ".\n\n" + STUDY_KIT_PROMPTS[format] + "\n\nTeach for understanding, use age-appropriate language, define unfamiliar terms, and include examples where useful. Do not present uncertain facts as certain. Help me learn and practise rather than write work for me to submit unchanged." + source;
+    void navigate({ to: "/luna-ai", search: { q: prompt } });
+  };
+
+  return (
+    <main className="mx-auto max-w-5xl px-4 py-10 pb-28 sm:px-6 sm:py-14">
+      <button type="button" onClick={onBack} className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">← Back to all AI tools</button>
+      <section className="mt-6 rounded-3xl border border-border bg-card p-6 sm:p-10">
+        <span className="inline-flex rounded-full border border-primary/25 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary">STUDY TOOLKIT</span>
+        <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">Build your study kit</h1>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Choose what you want to create, tell LunaAI what you are learning, and add class notes or source text if you have them.</p>
+        <form onSubmit={handleSubmit} className="mt-8 space-y-7">
+          <fieldset>
+            <legend className="text-sm font-semibold text-foreground">1. Choose a study format</legend>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              {STUDY_KIT_OPTIONS.map((option) => (
+                <button key={option.id} type="button" aria-pressed={format === option.id} onClick={() => setFormat(option.id)} className={"rounded-xl border p-4 text-left transition-colors " + (format === option.id ? "border-primary bg-primary/5 ring-1 ring-primary/30" : "border-border bg-background hover:border-primary/40")}>
+                  <span className="block font-semibold text-foreground">{option.label}</span>
+                  <span className="mt-1 block text-sm leading-5 text-muted-foreground">{option.description}</span>
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="study-topic" className="text-sm font-semibold text-foreground">2. What topic are you learning?</label>
+              <input id="study-topic" required maxLength={160} value={topic} onChange={(event) => setTopic(event.target.value)} placeholder="e.g. Photosynthesis, quadratic equations…" className="mt-2 h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/15" />
+            </div>
+            <div>
+              <label htmlFor="study-level" className="text-sm font-semibold text-foreground">3. Your learning level</label>
+              <select id="study-level" value={level} onChange={(event) => setLevel(event.target.value as StudyLevel)} className="mt-2 h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/15">
+                <option value="school">School</option>
+                <option value="college">College / university</option>
+                <option value="independent">Independent learning</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label htmlFor="study-material" className="text-sm font-semibold text-foreground">4. Add your notes or source text <span className="font-normal text-muted-foreground">(optional)</span></label>
+            <textarea id="study-material" rows={6} value={material} onChange={(event) => setMaterial(event.target.value.slice(0, 12000))} placeholder="Paste class notes, a lesson excerpt or your own revision material…" className="mt-2 w-full resize-y rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/15" />
+            <p className="mt-1 text-xs text-muted-foreground">{material.length.toLocaleString()} / 12,000 characters. Avoid pasting private information.</p>
+          </div>
+          <div className="flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs leading-5 text-muted-foreground">Opens a new LunaAI chat. Sign-in and existing usage limits apply.</p>
+            <button type="submit" disabled={!topic.trim()} className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">Create with LunaAI →</button>
+          </div>
+        </form>
+      </section>
+      <p className="mt-5 text-center text-xs leading-5 text-muted-foreground">AI-generated material can contain mistakes. Check important facts against your textbook or teacher’s notes.</p>
+    </main>
+  );
+}
+
 function AiToolsPage() {
+  const [builderFormat, setBuilderFormat] = useState<StudyKitFormat | null>(null);
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const filtered = useMemo(() => TOOLS.filter((tool) => {
@@ -84,6 +173,8 @@ function AiToolsPage() {
     const text = `${tool.name} ${tool.description}`.toLowerCase();
     return matchesCategory && text.includes(query.trim().toLowerCase());
   }), [category, query]);
+
+  if (builderFormat) return <StudyKitBuilder initialFormat={builderFormat} onBack={() => setBuilderFormat(null)} />;
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 pb-28 sm:px-6 sm:py-14">
@@ -122,7 +213,7 @@ function AiToolsPage() {
               </div>
               <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{tool.description}</p>
               {studyKitFormat ? (
-                <Link to="/ai-tools/study-kit" search={{ format: studyKitFormat }} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Build with Study Kit <ArrowRight className="size-4" /></Link>
+                <button type="button" onClick={() => setBuilderFormat(studyKitFormat)} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Build with Study Kit <ArrowRight className="size-4" /></button>
               ) : (
                 <Link to="/luna-ai" search={{ q: `Help me with ${tool.name.toLowerCase()}. ${tool.description} Ask me for the information you need, then guide me step by step.` }} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Try with LunaAI <ArrowRight className="size-4" /></Link>
               )}
