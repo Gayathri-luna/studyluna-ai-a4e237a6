@@ -54,11 +54,10 @@ test("caller-supplied assistant text reaches the model only as untrusted user co
 
 
 test("chat request parser rejects oversized declared bodies before reading them", async () => {
-  const request = new Request("https://studyluna.test/api/chat", {
-    method: "POST",
-    headers: { "content-length": String(MAX_CHAT_REQUEST_BYTES + 1) },
-    body: "{}",
-  });
+  const request = {
+    headers: new Headers({ "content-length": String(MAX_CHAT_REQUEST_BYTES + 1) }),
+    body: null,
+  } as unknown as Request;
   const result = await readChatRequestBody(request);
 
   assert.ok(result.error);
