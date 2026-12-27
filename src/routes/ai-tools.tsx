@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState, type FormEvent } from "react";
-import { ArrowRight, BookOpen, BriefcaseBusiness, Code2, FileText, Lightbulb, Search, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, BriefcaseBusiness, Code2, FileText, Lightbulb, Search, Sparkles } from "lucide-react";\nimport { ResearchStudio } from "@/components/ResearchStudio";
 
 const DESCRIPTION = "Explore StudyLuna AI tools for studying, writing, research, coding, creativity and career preparation.";
 export const Route = createFileRoute("/ai-tools")({
@@ -23,7 +23,7 @@ const CATEGORIES = [
 ] as const;
 
 type StudyKitFormat = "flashcards" | "notes" | "quiz" | "guide";
-type WritingMode = "essay" | "clarity" | "paraphrase" | "email" | "outline" | "report";
+type WritingMode = "essay" | "clarity" | "paraphrase" | "email" | "outline" | "report";\ntype ResearchMode = "question" | "scope" | "strategy" | "evaluate" | "review" | "proposal";
 
 const STUDY_KIT_FORMATS: Partial<Record<string, StudyKitFormat>> = {
   "Flashcard Generator": "flashcards",
@@ -44,7 +44,7 @@ const WRITING_TOOL_MODES: Partial<Record<string, WritingMode>> = {
   "Assignment Outline Generator": "outline",
 };
 
-const TOOLS = [
+const RESEARCH_TOOL_MODES: Partial<Record<string, ResearchMode>> = {\n  "Research Assistant": "question",\n  "Topic Explorer": "scope",\n  "Research Paper Summarizer": "evaluate",\n  "Citation Assistant": "evaluate",\n  "Source Organizer": "review",\n  "Literature Review Planner": "review",\n};\n\nconst TOOLS = [
   { name: "AI Tutor", category: "study", description: "Get a clear, level-aware explanation of a topic." },
   { name: "PDF to Notes", category: "study", description: "Turn document content into structured study notes." },
   { name: "PDF Summarizer", category: "study", description: "Understand the key ideas in a document." },
@@ -261,7 +261,7 @@ function WritingStudio({ initialMode, onBack }: { initialMode: WritingMode; onBa
 
 function AiToolsPage() {
   const [builderFormat, setBuilderFormat] = useState<StudyKitFormat | null>(null);
-  const [writingMode, setWritingMode] = useState<WritingMode | null>(null);
+  const [writingMode, setWritingMode] = useState<WritingMode | null>(null);\n  const [researchMode, setResearchMode] = useState<ResearchMode | null>(null);
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const filtered = useMemo(() => TOOLS.filter((tool) => {
@@ -271,7 +271,7 @@ function AiToolsPage() {
   }), [category, query]);
 
   if (builderFormat) return <StudyKitBuilder initialFormat={builderFormat} onBack={() => setBuilderFormat(null)} />;
-  if (writingMode) return <WritingStudio initialMode={writingMode} onBack={() => setWritingMode(null)} />;
+  if (writingMode) return <WritingStudio initialMode={writingMode} onBack={() => setWritingMode(null)} />;\n  if (researchMode) return <ResearchStudio initialMode={researchMode} onBack={() => setResearchMode(null)} />;
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 pb-28 sm:px-6 sm:py-14">
@@ -303,14 +303,14 @@ function AiToolsPage() {
           {filtered.map((tool) => {
             const categoryName = CATEGORIES.find((item) => item.id === tool.category)?.name ?? "Study";
             const studyKitFormat = STUDY_KIT_FORMATS[tool.name];
-            const writingToolMode = WRITING_TOOL_MODES[tool.name];
+            const writingToolMode = WRITING_TOOL_MODES[tool.name];\n            const researchToolMode = RESEARCH_TOOL_MODES[tool.name];
             return <article key={tool.name} className="flex min-h-52 flex-col rounded-2xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40">
               <div className="flex items-start justify-between gap-3">
                 <div><p className="text-xs font-medium text-muted-foreground">{categoryName}</p><h3 className="mt-1 text-lg font-bold text-foreground">{tool.name}</h3></div>
                 <span className="shrink-0 rounded-full bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300">Limited free</span>
               </div>
               <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{tool.description}</p>
-              {writingToolMode ? (
+              {researchToolMode ? (\n                <button type="button" onClick={() => setResearchMode(researchToolMode)} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Open Research Studio <ArrowRight className="size-4" /></button>\n              ) : writingToolMode ? (
                 <button type="button" onClick={() => setWritingMode(writingToolMode)} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Open Writing Studio <ArrowRight className="size-4" /></button>
               ) : studyKitFormat ? (
                 <button type="button" onClick={() => setBuilderFormat(studyKitFormat)} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Build with Study Kit <ArrowRight className="size-4" /></button>
@@ -324,7 +324,7 @@ function AiToolsPage() {
 
       <aside className="mt-10 rounded-2xl border border-border bg-muted/40 p-5 sm:p-6">
         <h2 className="font-semibold text-foreground">How these tools work today</h2>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">Flashcard Generator, Quiz Generator, Study Notes Generator and Study Guide Generator open the Study Kit Builder. Essay Assistant, Grammar Checker, Paraphrasing Assistant, Email Writer, Report Generator, Assignment Outline Generator and Professional Email Assistant open Writing Studio. Both workflows collect task details before starting a prepared LunaAI chat. Other cards still open LunaAI with a task-specific prompt. These workflows use the existing assistant rather than separate AI engines, so LunaAI sign-in and usage limits apply. Review important answers and verify sources before using them in assignments or research.</p>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">Flashcard Generator, Quiz Generator, Study Notes Generator and Study Guide Generator open Study Kit Builder. Writing tools open Writing Studio. Research Assistant, Topic Explorer, Research Paper Summarizer, Citation Assistant, Source Organizer and Literature Review Planner open Research Studio. Each guided workflow collects task details before starting a prepared LunaAI chat. Other cards still open LunaAI with a task-specific prompt. These workflows use the existing assistant rather than separate AI engines, so LunaAI sign-in and usage limits apply. Review important answers and verify sources before using them in assignments or research.</p>
       </aside>
     </main>
   );
