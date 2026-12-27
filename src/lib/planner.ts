@@ -109,7 +109,6 @@ export function usePlan(userId: string | null) {
   }, [userId]);
 
   const removeGoal = useCallback((id: string) => {
-    if (!userId) return;
     saveGoals(loadGoals(userId).filter((g) => g.id !== id), userId);
   }, [userId]);
 
