@@ -38,7 +38,7 @@ const SHORTCUTS = [
 
 function DashboardPage() {
   const { user, loading, branch } = useAuth();
-  const { goals, updateGoal } = usePlan();
+  const { goals, updateGoal } = usePlan(user?.id ?? null);
   const [threads, setThreads] = useState<LunaThread[]>([]);
   const [threadOwnerId, setThreadOwnerId] = useState<string | null>(null);
   const progress = useMemo(() => planProgress(goals), [goals]);
