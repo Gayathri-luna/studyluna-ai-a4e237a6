@@ -89,7 +89,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 const SITE_TITLE = "StudyLuna.ai | Learn at your pace";
 const SITE_DESCRIPTION =
-  "StudyLuna.ai is an AI-powered learning platform that helps engineering students with roadmaps, AI guidance, projects, skills, career preparation, and learning resources.";
+  "StudyLuna.ai is a student-first learning ecosystem with AI tools, study resources, skill-building, exam preparation and career guidance for every learner.";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
