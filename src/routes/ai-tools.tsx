@@ -36,6 +36,7 @@ const STUDY_KIT_FORMATS: Partial<Record<string, StudyKitFormat>> = {
 const WRITING_TOOL_MODES: Partial<Record<string, WritingMode>> = {
   "Essay Assistant": "essay",
   "Grammar Checker": "clarity",
+  "Professional Writing Assistant": "clarity",
   "Paraphrasing Assistant": "paraphrase",
   "Email Writer": "email",
   "Professional Email Assistant": "email",
@@ -171,8 +172,8 @@ function StudyKitBuilder({ initialFormat, onBack }: { initialFormat: StudyKitFor
 
 const WRITING_MODES: { id: WritingMode; label: string; instruction: string }[] = [
   { id: "essay", label: "Essay planning", instruction: "Help me plan an essay with a clear thesis, balanced arguments, evidence I should look for, counterarguments and a logical paragraph structure. Do not write a complete submission for me." },
-  { id: "clarity", label: "Grammar & clarity feedback", instruction: "Act as a writing tutor. Give feedback on grammar, clarity, sentence structure and organisation. Explain the reason for each important suggestion and preserve my own voice." },
-  { id: "paraphrase", label: "Paraphrasing practice", instruction: "Teach me how to paraphrase the idea in my own words. Explain the key meaning, offer a short illustrative example, and remind me to cite the original source where appropriate. Do not disguise copied text." },
+  { id: "clarity", label: "Grammar & clarity feedback", instruction: "Act as a writing tutor. First ask me to paste the draft I want reviewed in this chat. Then give feedback on grammar, clarity, sentence structure and organisation. Explain the reason for each important suggestion and preserve my own voice." },
+  { id: "paraphrase", label: "Paraphrasing practice", instruction: "First ask me to share the short passage or idea I need to understand. Then teach me how to paraphrase it in my own words, explain the key meaning, offer a short illustrative example, and remind me to cite the original source where appropriate. Do not disguise copied text." },
   { id: "email", label: "Email drafting", instruction: "Help me draft a clear, polite email with an appropriate subject, greeting, concise message and sign-off. Use placeholders for details I have not supplied." },
   { id: "outline", label: "Assignment outline", instruction: "Create a structured assignment outline with sections, guiding questions, evidence to find and a checklist. Help me develop my own response rather than writing it for submission." },
   { id: "report", label: "Report structure", instruction: "Create a report framework with a title, purpose, section headings, evidence needs, findings structure and conclusion prompts. Do not invent data or results." },
