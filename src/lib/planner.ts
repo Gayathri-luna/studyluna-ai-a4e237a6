@@ -41,15 +41,18 @@ export interface LearningGoal {
   lastRemindedAt?: number | undefined;
 }
 
-const KEY = "luna-learning-plan-v1";
+const KEY = "luna-learning-plan-v2";
+const storageKey = (userId: string | null) => (userId ? `${KEY}:${userId}` : null);
 const EVENT = "luna-plan-change";
 
 const isBrowser = () => typeof window !== "undefined";
 
-export function loadGoals(): LearningGoal[] {
+export function loadGoals(userId: string | null): LearningGoal[] {
   if (!isBrowser()) return [];
+  const key = storageKey(userId);
+  if (!key) return [];
   try {
-    const raw = window.localStorage.getItem(KEY);
+    const raw = window.localStorage.getItem(key);
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     return Array.isArray(parsed) ? (parsed as LearningGoal[]) : [];
@@ -58,10 +61,12 @@ export function loadGoals(): LearningGoal[] {
   }
 }
 
-export function saveGoals(goals: LearningGoal[]) {
+export function saveGoals(goals: LearningGoal[], userId: string | null) {
   if (!isBrowser()) return;
+  const key = storageKey(userId);
+  if (!key) return;
   try {
-    window.localStorage.setItem(KEY, JSON.stringify(goals));
+    window.localStorage.setItem(key, JSON.stringify(goals));
   } catch {
     /* storage full or unavailable — ignore */
   }
@@ -72,12 +77,15 @@ export function createGoalId() {
   return `goal-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-/** Reactive access to the plan across components/tabs. */
-export function usePlan() {
-  const [goals, setGoals] = useState<LearningGoal[]>([]);
+/** Reactive access to the signed-in account's plan across components/tabs. */
+export function usePlan(userId: string | null) {
+  const [snapshot, setSnapshot] = useState<{ userId: string | null; goals: LearningGoal[] }>({
+    userId: null,
+    goals: [],
+  });
 
   useEffect(() => {
-    const sync = () => setGoals(loadGoals());
+    const sync = () => setSnapshot({ userId, goals: loadGoals(userId) });
     sync();
     window.addEventListener(EVENT, sync);
     window.addEventListener("storage", sync);
@@ -85,27 +93,32 @@ export function usePlan() {
       window.removeEventListener(EVENT, sync);
       window.removeEventListener("storage", sync);
     };
-  }, []);
+  }, [userId]);
 
   const addGoal = useCallback((goal: Omit<LearningGoal, "id" | "createdAt" | "status"> & { status?: StatusId | undefined }) => {
+    if (!userId) return null;
     const next: LearningGoal = {
       ...goal,
       status: goal.status ?? "not-started",
       id: createGoalId(),
       createdAt: Date.now(),
     };
-    saveGoals([next, ...loadGoals()]);
+    saveGoals([next, ...loadGoals(userId)], userId);
     return next;
-  }, []);
+  }, [userId]);
 
   const updateGoal = useCallback((id: string, patch: Partial<LearningGoal>) => {
-    saveGoals(loadGoals().map((g) => (g.id === id ? { ...g, ...patch } : g)));
-  }, []);
+    if (!userId) return;
+    saveGoals(loadGoals(userId).map((g) => (g.id === id ? { ...g, ...patch } : g)), userId);
+  }, [userId]);
 
   const removeGoal = useCallback((id: string) => {
-    saveGoals(loadGoals().filter((g) => g.id !== id));
-  }, []);
+    if (!userId) return;
+    saveGoals(loadGoals(userId).filter((g) => g.id !== id), userId);
+  }, [userId]);
 
+  // Do not display the previous account's goals while a switch is settling.
+  const goals = snapshot.userId === userId ? snapshot.goals : [];
   return { goals, addGoal, updateGoal, removeGoal };
 }
 
