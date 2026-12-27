@@ -4,13 +4,71 @@ import type { UIMessage } from "ai";
 export const MAX_HISTORY_MESSAGES = 24;
 /** Hard cap on characters of text in a single message. */
 export const MAX_TEXT_CHARS = 60_000;
+export const MAX_ATTACHMENT_BYTES = 20 * 1024 * 1024;
+
+const SUPPORTED_ATTACHMENT_TYPES = new Set([
+  "image/png",
+  "image/jpeg",
+  "image/jpg",
+  "image/webp",
+  "image/gif",
+  "audio/mpeg",
+  "audio/mp3",
+  "audio/wav",
+  "audio/x-wav",
+  "application/pdf",
+  "text/plain",
+  "text/markdown",
+  "text/csv",
+]);
+const MAX_ATTACHMENT_DATA_URL_CHARS = Math.ceil(MAX_ATTACHMENT_BYTES / 3) * 4 + 512;
 
 type AnyPart = { type: string; [key: string]: unknown };
 
 function isSupportedPart(part: AnyPart): boolean {
   if (part.type === "text") return typeof part["text"] === "string" && part["text"].trim() !== "";
-  if (part.type === "file") return typeof part["url"] === "string" && part["url"] !== "";
-  return false;
+  if (part.type !== "file") return false;
+
+  const url = part["url"];
+  const mediaType = part["mediaType"];
+  if (typeof url !== "string" || typeof mediaType !== "string") return false;
+  if (!SUPPORTED_ATTACHMENT_TYPES.has(mediaType.toLowerCase())) return false;
+  if (url.length > MAX_ATTACHMENT_DATA_URL_CHARS) return false;
+  return url.startsWith(`data:${mediaType.toLowerCase()};base64,`);
+}
+
+/** Reject unsupported or oversized files before sending them to the AI gateway. */
+export function validateChatAttachments(input: unknown): string | null {
+  if (!Array.isArray(input)) return null;
+
+  for (const raw of input) {
+    if (!raw || typeof raw !== "object") continue;
+    const message = raw as { parts?: unknown };
+    if (!Array.isArray(message.parts)) continue;
+
+    for (const rawPart of message.parts) {
+      if (!rawPart || typeof rawPart !== "object") continue;
+      const part = rawPart as AnyPart;
+      if (part.type !== "file") continue;
+
+      const url = part["url"];
+      const mediaType = part["mediaType"];
+      if (typeof url !== "string" || typeof mediaType !== "string") {
+        return "That attachment could not be read. Please upload it again.";
+      }
+      if (!SUPPORTED_ATTACHMENT_TYPES.has(mediaType.toLowerCase())) {
+        return "That file type is not supported. Use an image, mp3/wav audio, PDF or text document.";
+      }
+      if (url.length > MAX_ATTACHMENT_DATA_URL_CHARS) {
+        return "Attachments must be 20MB or smaller.";
+      }
+      if (!url.startsWith(`data:${mediaType.toLowerCase()};base64,`)) {
+        return "That attachment could not be read. Please upload it again.";
+      }
+    }
+  }
+
+  return null;
 }
 
 /**
