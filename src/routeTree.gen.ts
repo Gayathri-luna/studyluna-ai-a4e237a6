@@ -377,6 +377,7 @@ export interface FileRoutesByTo {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/progress': typeof ProgressRoute
   '/projects': typeof ProjectsRoute
+  '/saved-study': typeof SavedStudyRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/smart-feed': typeof SmartFeedRoute
@@ -428,6 +429,7 @@ export interface FileRoutesById {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/progress': typeof ProgressRoute
   '/projects': typeof ProjectsRoute
+  '/saved-study': typeof SavedStudyRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/smart-feed': typeof SmartFeedRoute
