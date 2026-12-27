@@ -234,7 +234,7 @@ function LunaThreadPage() {
 
   return (
     <ChatWindow
-      key={threadId}
+      key={`${user?.id ?? "signed-out"}:${threadId}`}
       threadId={threadId}
       initialMessages={stored?.messages ?? []}
       initialMode={stored?.mode ?? "learn"}
