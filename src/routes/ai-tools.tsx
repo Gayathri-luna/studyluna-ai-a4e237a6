@@ -1,0 +1,128 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
+import { ArrowRight, BookOpen, BriefcaseBusiness, Code2, FileText, Lightbulb, Search, Sparkles } from "lucide-react";
+
+const DESCRIPTION = "Explore StudyLuna AI tools for studying, writing, research, coding, creativity and career preparation.";
+export const Route = createFileRoute("/ai-tools")({
+  head: () => ({ meta: [
+    { title: "AI Tools for Students | StudyLuna AI" },
+    { name: "description", content: DESCRIPTION },
+    { property: "og:title", content: "AI Tools for Students | StudyLuna AI" },
+    { property: "og:description", content: DESCRIPTION },
+  ] }),
+  component: AiToolsPage,
+});
+
+const CATEGORIES = [
+  { id: "study", name: "Study & Learning", icon: BookOpen, description: "Understand concepts and study with confidence." },
+  { id: "writing", name: "Writing & Documents", icon: FileText, description: "Plan, refine and organise your writing." },
+  { id: "research", name: "Research", icon: Search, description: "Explore topics and organise research." },
+  { id: "coding", name: "Coding & Technical", icon: Code2, description: "Build technical understanding and practise." },
+  { id: "creative", name: "Presentation & Creativity", icon: Lightbulb, description: "Turn ideas into clear, creative outputs." },
+  { id: "career", name: "Career & Productivity", icon: BriefcaseBusiness, description: "Plan skills, goals and career next steps." },
+] as const;
+
+const TOOLS = [
+  { name: "AI Tutor", category: "study", description: "Get a clear, level-aware explanation of a topic." },
+  { name: "PDF to Notes", category: "study", description: "Turn document content into structured study notes." },
+  { name: "PDF Summarizer", category: "study", description: "Understand the key ideas in a document." },
+  { name: "Text Summarizer", category: "study", description: "Condense long text into useful takeaways." },
+  { name: "Flashcard Generator", category: "study", description: "Create question-and-answer revision cards." },
+  { name: "Quiz Generator", category: "study", description: "Generate practice questions from a topic." },
+  { name: "Practice Question Generator", category: "study", description: "Practise a subject with targeted questions." },
+  { name: "Explain Any Topic", category: "study", description: "Break a difficult concept into simple steps." },
+  { name: "Study Plan Generator", category: "study", description: "Create a realistic study schedule around your goals." },
+  { name: "Concept Simplifier", category: "study", description: "Make complex ideas easier to understand." },
+  { name: "Essay Assistant", category: "writing", description: "Plan and improve an essay in your own voice." },
+  { name: "Grammar Checker", category: "writing", description: "Find grammar issues and improve clarity." },
+  { name: "Paraphrasing Assistant", category: "writing", description: "Explore clearer ways to express your own ideas." },
+  { name: "Email Writer", category: "writing", description: "Draft clear, polite emails for school or work." },
+  { name: "Report Generator", category: "writing", description: "Organise report sections and supporting points." },
+  { name: "Assignment Outline Generator", category: "writing", description: "Build a structured outline for an assignment." },
+  { name: "Professional Writing Assistant", category: "writing", description: "Improve tone, structure and readability." },
+  { name: "Research Assistant", category: "research", description: "Break a research question into manageable steps." },
+  { name: "Topic Explorer", category: "research", description: "Discover subtopics, questions and useful directions." },
+  { name: "Research Paper Summarizer", category: "research", description: "Extract the purpose, method and main findings." },
+  { name: "Citation Assistant", category: "research", description: "Format citation details you provide." },
+  { name: "Source Organizer", category: "research", description: "Group notes and sources by theme." },
+  { name: "Literature Review Planner", category: "research", description: "Plan themes and sections for a literature review." },
+  { name: "Code Explainer", category: "coding", description: "Understand code line by line." },
+  { name: "Debugging Assistant", category: "coding", description: "Reason through errors and possible fixes." },
+  { name: "SQL Assistant", category: "coding", description: "Learn SQL queries and database concepts." },
+  { name: "Programming Practice Generator", category: "coding", description: "Create coding exercises for your level." },
+  { name: "Project Idea Generator", category: "coding", description: "Explore project ideas based on your interests." },
+  { name: "Engineering Formula Assistant", category: "coding", description: "Understand formulas, symbols and worked examples." },
+  { name: "Technical Interview Practice", category: "coding", description: "Practise explaining technical concepts." },
+  { name: "Presentation Outline Generator", category: "creative", description: "Structure a presentation around a clear message." },
+  { name: "Slide Content Assistant", category: "creative", description: "Draft concise content for individual slides." },
+  { name: "Brainstorming Assistant", category: "creative", description: "Generate and organise possible ideas." },
+  { name: "Mind Map Planner", category: "creative", description: "Arrange a topic into connected branches." },
+  { name: "Diagram Description Generator", category: "creative", description: "Plan the parts and labels of a diagram." },
+  { name: "Creative Writing Assistant", category: "creative", description: "Develop story ideas, characters and outlines." },
+  { name: "Resume Builder", category: "career", description: "Organise your real experience into a clear resume." },
+  { name: "Interview Preparation", category: "career", description: "Practise common interview questions and answers." },
+  { name: "Career Roadmap Generator", category: "career", description: "Map learning steps toward a career goal." },
+  { name: "Skill Gap Analyzer", category: "career", description: "Compare your current skills with a target role." },
+  { name: "Smart Study Planner", category: "career", description: "Prioritise tasks and organise study time." },
+  { name: "Task Organizer", category: "career", description: "Turn a large goal into actionable tasks." },
+  { name: "Goal Planner", category: "career", description: "Set milestones and review your progress." },
+  { name: "Professional Email Assistant", category: "career", description: "Prepare professional messages with the right tone." },
+] as const;
+
+function AiToolsPage() {
+  const [category, setCategory] = useState("all");
+  const [query, setQuery] = useState("");
+  const filtered = useMemo(() => TOOLS.filter((tool) => {
+    const matchesCategory = category === "all" || tool.category === category;
+    const text = `${tool.name} ${tool.description}`.toLowerCase();
+    return matchesCategory && text.includes(query.trim().toLowerCase());
+  }), [category, query]);
+
+  return (
+    <main className="mx-auto max-w-7xl px-4 py-10 pb-28 sm:px-6 sm:py-14">
+      <section className="relative overflow-hidden rounded-3xl border border-border bg-card px-6 py-10 sm:px-10 sm:py-14">
+        <div className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-primary/15 blur-3xl" aria-hidden="true" />
+        <div className="relative max-w-3xl">
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary"><Sparkles className="size-4" /> STUDYLUNA AI TOOLKIT</span>
+          <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">Find the right tool for your next step.</h1>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">Explore study, writing, research, coding, creativity and career helpers. Search by task or browse a category.</p>
+          <label className="mt-7 flex max-w-2xl items-center gap-3 rounded-xl border border-border bg-background px-4 py-3 focus-within:border-primary">
+            <Search className="size-5 shrink-0 text-muted-foreground" />
+            <span className="sr-only">Search AI tools</span>
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search tools, e.g. summarise a PDF…" className="min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground" />
+            {query && <button type="button" onClick={() => setQuery("")} className="text-xs font-semibold text-primary">Clear</button>}
+          </label>
+        </div>
+      </section>
+
+      <section className="mt-8">
+        <div className="flex gap-2 overflow-x-auto pb-3" aria-label="Filter tools by category">
+          <button type="button" onClick={() => setCategory("all")} aria-pressed={category === "all"} className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${category === "all" ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:text-foreground"}`}>All tools ({TOOLS.length})</button>
+          {CATEGORIES.map((item) => <button key={item.id} type="button" onClick={() => setCategory(item.id)} aria-pressed={category === item.id} className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${category === item.id ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:text-foreground"}`}>{item.name}</button>)}
+        </div>
+        <div className="mb-5 flex items-center justify-between gap-3">
+          <h2 className="text-xl font-bold text-foreground">{category === "all" ? "All AI tools" : CATEGORIES.find((item) => item.id === category)?.name}</h2>
+          <p className="text-sm text-muted-foreground">{filtered.length} shown</p>
+        </div>
+        {filtered.length ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((tool) => {
+            const categoryName = CATEGORIES.find((item) => item.id === tool.category)?.name ?? "Study";
+            return <article key={tool.name} className="flex min-h-52 flex-col rounded-2xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40">
+              <div className="flex items-start justify-between gap-3">
+                <div><p className="text-xs font-medium text-muted-foreground">{categoryName}</p><h3 className="mt-1 text-lg font-bold text-foreground">{tool.name}</h3></div>
+                <span className="shrink-0 rounded-full bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300">Limited free</span>
+              </div>
+              <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{tool.description}</p>
+              <Link to="/luna-ai" search={{ q: `Help me with ${tool.name.toLowerCase()}. ${tool.description} Ask me for the information you need, then guide me step by step.` }} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Try with LunaAI <ArrowRight className="size-4" /></Link>
+            </article>;
+          })}
+        </div> : <div className="rounded-2xl border border-dashed border-border px-6 py-12 text-center"><p className="font-semibold text-foreground">No matching tools</p><p className="mt-1 text-sm text-muted-foreground">Try another search or choose a different category.</p></div>}
+      </section>
+
+      <aside className="mt-10 rounded-2xl border border-border bg-muted/40 p-5 sm:p-6">
+        <h2 className="font-semibold text-foreground">How these tools work today</h2>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">Every card currently opens the existing LunaAI chat with a task-specific starting prompt. These are guided assistant workflows, not separate dedicated tool engines yet. Usage follows LunaAI’s current free limits; dedicated tool pages and workflows will be added in Phase 2. Review important answers and verify sources before using them in assignments or research.</p>
+      </aside>
+    </main>
+  );
+}
