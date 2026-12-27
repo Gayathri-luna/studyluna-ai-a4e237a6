@@ -33,7 +33,8 @@ export type LunaThread = {
   messages: UIMessage[];
 };
 
-const KEY = "luna-ai-threads-v7";
+const KEY = "luna-ai-threads-v8";
+const storageKey = (userId: string | null) => (userId ? `${KEY}:${userId}` : null);
 
 function isBrowser() {
   return typeof window !== "undefined";
@@ -45,10 +46,12 @@ export function newThreadId() {
     : Math.random().toString(36).slice(2);
 }
 
-export function loadThreads(): LunaThread[] {
+export function loadThreads(userId: string | null): LunaThread[] {
   if (!isBrowser()) return [];
+  const key = storageKey(userId);
+  if (!key) return [];
   try {
-    const raw = window.localStorage.getItem(KEY);
+    const raw = window.localStorage.getItem(key);
     const parsed = raw ? (JSON.parse(raw) as LunaThread[]) : [];
     if (!Array.isArray(parsed)) return [];
     return parsed
@@ -95,15 +98,17 @@ function stripHeavyParts(messages: UIMessage[]): UIMessage[] {
   })) as UIMessage[];
 }
 
-export function saveThreads(threads: LunaThread[]) {
+export function saveThreads(threads: LunaThread[], userId: string | null) {
   if (!isBrowser()) return;
+  const key = storageKey(userId);
+  if (!key) return;
   const capped = threads.slice(0, MAX_THREADS);
   try {
-    window.localStorage.setItem(KEY, JSON.stringify(capped));
+    window.localStorage.setItem(key, JSON.stringify(capped));
   } catch {
     // Quota exceeded — keep only the most recent conversations.
     try {
-      window.localStorage.setItem(KEY, JSON.stringify(capped.slice(0, 5)));
+      window.localStorage.setItem(key, JSON.stringify(capped.slice(0, 5)));
     } catch {
       /* give up silently rather than break the chat */
     }
@@ -114,20 +119,22 @@ export function createThread(mode: LunaMode = "learn"): LunaThread {
   return { id: newThreadId(), title: "New chat", updatedAt: Date.now(), mode, messages: [] };
 }
 
-export function upsertThread(thread: LunaThread): LunaThread[] {
-  const rest = loadThreads().filter((t) => t.id !== thread.id);
+export function upsertThread(thread: LunaThread, userId: string | null): LunaThread[] {
+  if (!userId) return [];
+  const rest = loadThreads(userId).filter((t) => t.id !== thread.id);
   const next = [
     { ...thread, messages: stripHeavyParts(thread.messages), updatedAt: Date.now() },
     ...rest,
   ].sort((a, b) => b.updatedAt - a.updatedAt);
-  saveThreads(next);
+  saveThreads(next, userId);
   return next;
 }
 
 
-export function deleteThread(id: string): LunaThread[] {
-  const next = loadThreads().filter((t) => t.id !== id);
-  saveThreads(next);
+export function deleteThread(id: string, userId: string | null): LunaThread[] {
+  if (!userId) return [];
+  const next = loadThreads(userId).filter((t) => t.id !== id);
+  saveThreads(next, userId);
   return next;
 }
 
