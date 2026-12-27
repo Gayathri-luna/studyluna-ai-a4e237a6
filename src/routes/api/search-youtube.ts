@@ -17,7 +17,7 @@ export const Route = createFileRoute("/api/search-youtube")({
         if (parsed.error) return parsed.error;
         const body = (parsed.body ?? {}) as { query?: unknown; maxResults?: unknown; language?: unknown };
 
-        const query = typeof body.query === "string" ? body.query.trim() : "";
+        const query = typeof body.query === "string" ? body.query.trim().slice(0, 200) : "";
         if (!query) return Response.json({ error: "A search query is required." }, { status: 400 });
 
         const result = await searchYouTube(query, {
