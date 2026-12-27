@@ -1,9 +1,46 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { verifyRequestUser } from "../lib/ai-limit.server";
+import { checkEndpointRateLimit, readBoundedJsonRequest, verifyRequestUser } from "../lib/ai-limit.server";
 import { MAX_CHAT_REQUEST_BYTES, readChatRequestBody, sanitizeMessages, toUntrustedModelMessage, validateChatAttachments } from "../lib/luna-chat.server";
 import { unavailableProImageGenerationResponse } from "../lib/premium-access.server";
 import { isProjectFileOwnedByProject, isPublicDuplicateCandidate } from "../lib/project-security";
+
+test("secondary endpoint request parser enforces byte limits and valid JSON", async () => {
+  const valid = await readBoundedJsonRequest(
+    new Request("https://studyluna.test/api/secondary", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ script: "hello" }),
+    }),
+    1024,
+  );
+  assert.equal(valid.error, null);
+  assert.deepEqual(valid.body, { script: "hello" });
+
+  const oversized = await readBoundedJsonRequest(
+    new Request("https://studyluna.test/api/secondary", {
+      method: "POST",
+      body: "x".repeat(1025),
+    }),
+    1024,
+  );
+  assert.ok(oversized.error);
+  assert.equal(oversized.error.status, 413);
+
+  const invalid = await readBoundedJsonRequest(
+    new Request("https://studyluna.test/api/secondary", { method: "POST", body: "not-json" }),
+    1024,
+  );
+  assert.ok(invalid.error);
+  assert.equal(invalid.error.status, 400);
+});
+
+test("secondary AI endpoint rate limits are tracked per user and endpoint", () => {
+  const user = "test-user-secondary-rate-limit";
+  assert.equal(checkEndpointRateLimit(user, "youtube-search", 1), null);
+  assert.equal(checkEndpointRateLimit(user, "youtube-search", 1)?.status, 429);
+  assert.equal(checkEndpointRateLimit(user, "youtube-transcript", 1), null);
+});
 
 test("protected AI routes reject requests without a signed-in session", async () => {
   const result = await verifyRequestUser(new Request("https://studyluna.test/api/chat"));
