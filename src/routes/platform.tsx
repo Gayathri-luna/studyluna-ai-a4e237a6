@@ -15,7 +15,7 @@ import {
 
 const TITLE = "Platform — LUNA | One Platform. Endless Learning.";
 const DESCRIPTION =
-  "LUNA is an AI-powered learning platform for engineering students: roadmaps, technical and non-technical skills, mini projects, career guidance, government jobs, industry updates and community.";
+  "StudyLuna AI is a student-first learning ecosystem with AI assistance, study resources, skill-building, projects, exam preparation, career guidance and community for learners at every level.";
 const URL = "https://studyluna-ai.lovable.app/platform";
 
 export const Route = createFileRoute("/platform")({
@@ -38,7 +38,7 @@ const FEATURES = [
   {
     icon: Bot,
     title: "StudyLuna.ai — Multimodal AI Learning Assistant",
-    text: "StudyLuna.ai understands text, photos, audio and podcasts, answers concept doubts, explains circuits and code, and mentors you like a senior engineer.",
+    text: "StudyLuna.ai helps students understand concepts, explore ideas, plan learning, work through technical questions and build confidence across subjects.",
   },
   {
     icon: RouteIcon,
@@ -83,7 +83,7 @@ const FEATURES = [
   {
     icon: GraduationCap,
     title: "Community",
-    text: "Learn alongside other engineering students, share builds and get unstuck faster.",
+    text: "Learn alongside other students, share what you are working on and get unstuck faster.",
   },
 ];
 
@@ -101,8 +101,8 @@ const AUDIENCE = [
     text: "Prepare for GATE, PSU and defence technical exams with structured roadmaps.",
   },
   {
-    title: "Early-career engineers",
-    text: "Upskill into VLSI, embedded, RF, IoT, AI and other in-demand specialisations.",
+    title: "Early-career learners",
+    text: "Build practical skills for your next study, project or career goal. Engineering specialisations remain available as a dedicated learning path.",
   },
 ];
 
@@ -119,7 +119,7 @@ function PlatformPage() {
             What is LUNA?
           </h1>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-            LUNA is an AI-powered learning platform for engineering students. It
+            StudyLuna AI is a student-first learning platform for school, college, university and independent learners. It
             brings roadmaps, skills, projects, career preparation and mentorship
             into one place, so you always know what to learn next and why it
             matters. One platform. Endless learning.
@@ -133,7 +133,7 @@ function PlatformPage() {
             Why LUNA was created
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Most engineering students do not struggle because of a lack of
+            Many students do not struggle because of a lack of
             content — they struggle because content is scattered. Roadmaps live
             on one site, projects on another, career advice on a third, and none
             of them talk to each other. LUNA was created to remove that
