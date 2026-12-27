@@ -39,7 +39,26 @@ function AuthPage() {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const { redirect } = Route.useSearch();
-  const destination = redirect && redirect.startsWith("/") ? redirect : "/dashboard";
+  // Only allow same-origin application paths; reject protocol-relative and malformed URLs.
+  const destination = (() => {
+    if (
+      !redirect ||
+      !redirect.startsWith("/") ||
+      redirect.startsWith("//") ||
+      redirect.includes("\\\\") ||
+      /[\\u0000-\\u001f]/.test(redirect)
+    ) {
+      return "/dashboard";
+    }
+
+    try {
+      const target = new URL(redirect, "https://studyluna.invalid");
+      if (target.origin !== "https://studyluna.invalid") return "/dashboard";
+      return `${target.pathname}${target.search}${target.hash}`;
+    } catch {
+      return "/dashboard";
+    }
+  })();
 
   useEffect(() => {
     if (!loading && user) void navigate({ to: destination, replace: true });
