@@ -1,20 +1,28 @@
 import lunaLogo from "@/assets/luna-logo.png";
 import { useEffect, useState } from "react";
 
-type Festival = { name: string; from: string; to: string; ring: string; glow: string };
+type Festival = {
+  name: string;
+  from: string;
+  to: string;
+  ring: string;
+  glow: string;
+  decoration: string;
+  decorationLabel: string;
+};
 
 /**
- * Seasonal accent for the LUNA mark. Dates are month-day ranges, so the logo
- * quietly changes its glow around festivals without any manual switch.
+ * Keep the original LUNA mark intact and add a small, automatic seasonal
+ * accent around it. Dates use the visitor's local calendar.
  */
 const FESTIVALS: Festival[] = [
-  { name: "New Year", from: "12-30", to: "01-02", ring: "#8ee6ff", glow: "#3fa9ff" },
-  { name: "Sankranti", from: "01-13", to: "01-16", ring: "#ffd479", glow: "#ff9f43" },
-  { name: "Republic Day", from: "01-25", to: "01-27", ring: "#7ee6a5", glow: "#ff9f43" },
-  { name: "Holi", from: "03-08", to: "03-16", ring: "#ff8ad1", glow: "#7c5cff" },
-  { name: "Independence Day", from: "08-14", to: "08-16", ring: "#8ff0b6", glow: "#ff9f43" },
-  { name: "Diwali", from: "10-25", to: "11-08", ring: "#ffd257", glow: "#ff7a2f" },
-  { name: "Christmas", from: "12-20", to: "12-27", ring: "#ff8f8f", glow: "#6fe7a0" },
+  { name: "New Year", from: "12-30", to: "01-02", ring: "#8ee6ff", glow: "#3fa9ff", decoration: "✨", decorationLabel: "New Year sparkle" },
+  { name: "Pongal", from: "01-13", to: "01-17", ring: "#ffd479", glow: "#ff9f43", decoration: "🌾", decorationLabel: "Pongal harvest" },
+  { name: "Republic Day", from: "01-25", to: "01-27", ring: "#7ee6a5", glow: "#ff9f43", decoration: "🇮🇳", decorationLabel: "India tricolour" },
+  { name: "Holi", from: "03-08", to: "03-16", ring: "#ff8ad1", glow: "#7c5cff", decoration: "🎨", decorationLabel: "Holi colours" },
+  { name: "Independence Day", from: "08-14", to: "08-16", ring: "#8ff0b6", glow: "#ff9f43", decoration: "🇮🇳", decorationLabel: "India tricolour" },
+  { name: "Diwali", from: "10-25", to: "11-08", ring: "#ffd257", glow: "#ff7a2f", decoration: "🪔", decorationLabel: "Diwali diya" },
+  { name: "Christmas", from: "12-20", to: "12-27", ring: "#ff8f8f", glow: "#6fe7a0", decoration: "🎄", decorationLabel: "Christmas tree" },
 ];
 
 function inRange(date: Date, from: string, to: string) {
@@ -24,7 +32,7 @@ function inRange(date: Date, from: string, to: string) {
 }
 
 export function festivalFor(date: Date): Festival | null {
-  return FESTIVALS.find((f) => inRange(date, f.from, f.to)) ?? null;
+  return FESTIVALS.find((festival) => inRange(date, festival.from, festival.to)) ?? null;
 }
 
 export function LunaLogo({
@@ -37,31 +45,51 @@ export function LunaLogo({
   const [festival, setFestival] = useState<Festival | null>(null);
 
   useEffect(() => {
-    setFestival(festivalFor(new Date()));
+    const updateFestival = () => setFestival(festivalFor(new Date()));
+    updateFestival();
+
+    // Re-check periodically so a logo left open across midnight updates too.
+    const interval = window.setInterval(updateFestival, 60_000);
+    return () => window.clearInterval(interval);
   }, []);
 
   return (
     <span
-      className={`luna-logo-badge relative inline-flex items-center justify-center overflow-hidden rounded-full ${className}`}
+      className={`luna-logo-badge relative inline-flex items-center justify-center rounded-full ${className}`}
       style={{ width: size, height: size }}
-      title={festival ? `Happy ${festival.name} from StudyLuna` : "StudyLuna"}
+      title={festival ? `StudyLuna celebrates ${festival.name}` : "StudyLuna"}
     >
       {festival && (
-        <span
-          aria-hidden
-          className="absolute inset-0 rounded-full"
-          style={{
-            boxShadow: `0 0 0 2px ${festival.ring}, 0 0 18px ${festival.glow}`,
-          }}
-        />
+        <>
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0 rounded-full"
+            style={{
+              boxShadow: `0 0 0 2px ${festival.ring}, 0 0 18px ${festival.glow}`,
+            }}
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -right-1 -top-1 z-10 flex items-center justify-center rounded-full border border-white/60 bg-slate-950 shadow-md"
+            style={{
+              width: Math.max(16, size * 0.48),
+              height: Math.max(16, size * 0.48),
+              fontSize: Math.max(10, size * 0.29),
+              lineHeight: 1,
+            }}
+          >
+            {festival.decoration}
+          </span>
+        </>
       )}
       <img
         src={lunaLogo}
-        alt="LUNA logo"
+        alt="StudyLuna logo"
         width={size}
         height={size}
         className="animate-float h-full w-full rounded-full object-contain transition-transform duration-300 group-hover:scale-110"
       />
+      {festival && <span className="sr-only">{festival.name}: {festival.decorationLabel}</span>}
     </span>
   );
 }
