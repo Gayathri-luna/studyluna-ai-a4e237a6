@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   UserRound, Shield, FileText, Mail, LogOut, ChevronRight, LayoutList,
   BookOpen, Palette, Languages, Target, Accessibility, Bell, Moon, Sun,
-  Monitor, Check, Sparkles,
+  Check, Sparkles,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
