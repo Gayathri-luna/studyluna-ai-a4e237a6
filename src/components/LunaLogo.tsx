@@ -24,11 +24,6 @@ const FESTIVAL_STYLES = {
 type FestivalStyle = keyof typeof FESTIVAL_STYLES;
 type DatedFestival = { name: string; date: string; style: FestivalStyle };
 
-/**
- * Fixed-date observances plus a year-specific calendar for lunar festivals.
- * Add each year's confirmed dates here; never guess movable festival dates.
- * The original LUNA artwork remains unchanged.
- */
 const FIXED_FESTIVALS: DatedFestival[] = [
   { name: "New Year's Day", date: "01-01", style: "newYear" },
   { name: "Lohri", date: "01-13", style: "harvest" },
@@ -52,8 +47,8 @@ const FIXED_FESTIVALS: DatedFestival[] = [
   { name: "New Year's Eve", date: "12-31", style: "newYear" },
 ];
 
-// Dates below follow the 2027 Andhra Pradesh Government holiday calendar.
-// Dates for moon-based observances can vary by local tradition and moon sighting.
+// Year-specific dates for movable observances. Confirm against local calendars
+// each year; moon-sighting dates can vary by region and community.
 const YEARLY_FESTIVALS: Record<number, DatedFestival[]> = {
   2027: [
     { name: "Bhogi", date: "01-14", style: "harvest" },
@@ -89,16 +84,47 @@ const YEARLY_FESTIVALS: Record<number, DatedFestival[]> = {
     { name: "Bhai Dooj", date: "10-31", style: "flowers" },
     { name: "Chhath Puja", date: "11-04", style: "harvest" },
     { name: "Guru Nanak Jayanti", date: "11-14", style: "devotion" },
-    { name: "Christmas", date: "12-25", style: "winter" },
   ],
 };
 
-function festivalFor(date: Date): Festival | null {
+// Keep the original seasonal windows while the expanded calendar is maintained.
+const LEGACY_SEASONAL_WINDOWS = [
+  { name: "New Year", from: "12-30", to: "01-02", style: "newYear" as const },
+  { name: "Pongal", from: "01-13", to: "01-17", style: "harvest" as const },
+  { name: "Republic Day", from: "01-25", to: "01-27", style: "national" as const },
+  { name: "Independence Day", from: "08-14", to: "08-16", style: "national" as const },
+  { name: "Christmas", from: "12-20", to: "12-27", style: "winter" as const },
+];
+
+function indiaCalendarDate() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    month: "2-digit",
+    day: "2-digit",
+    year: "numeric",
+  }).formatToParts(new Date());
+  const part = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((item) => item.type === type)?.value ?? "01";
+
+  return new Date(Number(part("year")), Number(part("month")) - 1, Number(part("day")));
+}
+
+function inRange(date: Date, from: string, to: string) {
+  const key = `${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  return from <= to ? key >= from && key <= to : key >= from || key <= to;
+}
+
+export function festivalFor(date: Date): Festival | null {
   const monthDay = `${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
   const yearly = YEARLY_FESTIVALS[date.getFullYear()] ?? [];
-  const match = [...yearly, ...FIXED_FESTIVALS].find((festival) => festival.date === monthDay);
-  if (!match) return null;
-  return { name: match.name, ...FESTIVAL_STYLES[match.style] };
+  const datedMatch = [...yearly, ...FIXED_FESTIVALS].find((festival) => festival.date === monthDay);
+  if (datedMatch) return { name: datedMatch.name, ...FESTIVAL_STYLES[datedMatch.style] };
+
+  const seasonalMatch = LEGACY_SEASONAL_WINDOWS.find((festival) =>
+    inRange(date, festival.from, festival.to),
+  );
+  if (!seasonalMatch) return null;
+  return { name: seasonalMatch.name, ...FESTIVAL_STYLES[seasonalMatch.style] };
 }
 
 export function LunaLogo({
@@ -111,9 +137,9 @@ export function LunaLogo({
   const [festival, setFestival] = useState<Festival | null>(null);
 
   useEffect(() => {
-    const updateFestival = () => setFestival(festivalFor(new Date()));
-    updateFestival();
-    const interval = window.setInterval(updateFestival, 60_000);
+    const refreshFestival = () => setFestival(festivalFor(indiaCalendarDate()));
+    refreshFestival();
+    const interval = window.setInterval(refreshFestival, 60_000);
     return () => window.clearInterval(interval);
   }, []);
 
@@ -122,6 +148,7 @@ export function LunaLogo({
       className={`luna-logo-badge relative inline-flex items-center justify-center rounded-full ${className}`}
       style={{ width: size, height: size }}
       title={festival ? `StudyLuna celebrates ${festival.name}` : "StudyLuna"}
+      data-festival={festival?.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") ?? "none"}
     >
       {festival && (
         <>
