@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import lunaLogo from "@/assets/luna-logo.png";
+import { LunaLogo } from "@/components/LunaLogo";
 
 const DESCRIPTION =
   "Sign in to LUNA to save your StudyLuna.ai chats, bookmarks and learning progress across devices.";
@@ -131,7 +131,7 @@ function AuthPage() {
     <div className="circuit-grid flex min-h-[calc(100vh-8rem)] items-center justify-center px-4 py-14">
       <div className="w-full max-w-md rounded-2xl border border-border/70 bg-card/60 p-8 backdrop-blur-xl">
         <div className="flex flex-col items-center text-center">
-          <img src={lunaLogo} alt="LUNA logo" width={56} height={56} className="h-14 w-14 object-contain" />
+          <LunaLogo size={56} />
           <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-foreground">
             {mode === "login" ? "Welcome back" : "Create your LUNA account"}
           </h1>
