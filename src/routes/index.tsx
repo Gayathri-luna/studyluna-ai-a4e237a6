@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  ArrowRight, Atom, BookOpen, Bot, Compass, GraduationCap, Layers3,
-  Rocket, Sparkles,
-  Target, WandSparkles, Zap,
+  ArrowRight, Atom, BookOpen, Compass, GraduationCap, Layers3,
+  Rocket, Sparkles, Target, WandSparkles,
 } from "lucide-react";
 import { HomeAiSearch } from "@/components/HomeAiSearch";
 import { Button } from "@/components/ui/button";
