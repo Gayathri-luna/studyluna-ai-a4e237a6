@@ -724,3 +724,67 @@
 }
 .luna-logo-reveal { animation: luna-logo-intro .85s cubic-bezier(.16,1,.3,1) both; }
 @media (prefers-reduced-motion: reduce) { .luna-logo-reveal { animation: none; } }
+
+
+/* StudyLuna student-first navigation and calm motion layer */
+.student-app {
+  position: relative;
+  isolation: isolate;
+}
+.student-app::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  height: min(900px, 100%);
+  pointer-events: none;
+  opacity: .72;
+  background:
+    radial-gradient(ellipse 42% 26% at 12% 8%, oklch(0.62 0.18 292 / 13%), transparent 72%),
+    radial-gradient(ellipse 36% 24% at 88% 18%, oklch(0.65 0.15 235 / 10%), transparent 74%);
+  background-size: 150% 150%;
+  animation: luna-aurora-drift 24s ease-in-out infinite alternate;
+}
+.student-app > main,
+.student-app > footer { position: relative; z-index: 1; }
+.student-nav-panel {
+  transform-origin: top left;
+  animation: luna-menu-enter .2s cubic-bezier(.2,.8,.2,1) both;
+}
+.student-nav-panel a,
+.student-nav-panel section {
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.student-nav-panel section:hover {
+  border-color: oklch(0.72 0.16 292 / 32%);
+  transform: translateY(-2px);
+}
+.student-bottom-nav {
+  box-shadow: 0 -12px 36px -28px oklch(0.02 0.02 275 / 90%);
+  backdrop-filter: blur(22px) saturate(145%);
+}
+.student-bottom-nav a[aria-current="page"] svg {
+  filter: drop-shadow(0 0 8px oklch(0.72 0.19 292 / 42%));
+}
+.student-app .cosmic-panel,
+.student-app .space-card,
+.student-app .luna-card {
+  transition: transform .24s cubic-bezier(.2,.8,.2,1), border-color .24s ease, box-shadow .24s ease;
+}
+@keyframes luna-aurora-drift {
+  from { background-position: 0% 0%, 100% 0%; }
+  to { background-position: 100% 60%, 0% 100%; }
+}
+@keyframes luna-menu-enter {
+  from { opacity: 0; transform: translateY(-7px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .student-app::before,
+  .student-nav-panel { animation: none; }
+  .student-nav-panel section,
+  .student-app .cosmic-panel,
+  .student-app .space-card,
+  .student-app .luna-card { transition: none; }
+  .student-nav-panel section:hover { transform: none; }
+}
