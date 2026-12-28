@@ -3,10 +3,10 @@ import { useNavigate } from "@tanstack/react-router";
 import { ArrowUp, Sparkles } from "lucide-react";
 
 const EXAMPLES = [
-  "Explain Fourier transform simply",
-  "Best roadmap for embedded systems",
-  "Project ideas for 2nd year ECE",
-  "How do I prepare for GATE?",
+  "Explain a complex idea clearly",
+  "Build a roadmap for a new skill",
+  "Plan a meaningful personal project",
+  "Explore a career direction",
 ] as const;
 
 /**
