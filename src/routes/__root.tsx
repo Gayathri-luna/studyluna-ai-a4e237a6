@@ -30,7 +30,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 const SITE_TITLE = "StudyLuna.ai | Your Learning Universe";
-const SITE_DESCRIPTION = "A student-first learning universe with AI tools, study resources, skill-building, exam preparation and career guidance for every learner.";
+const SITE_DESCRIPTION = "A connected learning and creation workspace with AI tools, resources, skill-building, projects and career exploration for every kind of learner.";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
