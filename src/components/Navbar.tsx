@@ -28,7 +28,7 @@ const NAV_GROUPS = [
       { to: "/luna-ai", label: "LunaAI Tutor" },
       { to: "/ai-tools", label: "AI study tools" },
       { to: "/saved-study", label: "Saved study outputs" },
-      { to: "/projects", label: "Student projects" },
+      { to: "/projects", label: "Projects" },
     ],
   },
   {
@@ -87,7 +87,7 @@ export function Navbar() {
             {open ? <X /> : <Menu />}
           </Button>
           {open && (
-            <nav id="student-navigation" aria-label="Student navigation" className="student-nav-panel absolute left-0 top-full mt-4 w-[min(48rem,calc(100vw-1.5rem))] rounded-2xl border border-violet-300/20 bg-slate-950/95 p-4 shadow-2xl shadow-violet-950/40 backdrop-blur-2xl sm:p-5">
+            <nav id="student-navigation" aria-label="Main navigation" className="student-nav-panel absolute left-0 top-full mt-4 w-[min(48rem,calc(100vw-1.5rem))] rounded-2xl border border-violet-300/20 bg-slate-950/95 p-4 shadow-2xl shadow-violet-950/40 backdrop-blur-2xl sm:p-5">
               <div className="mb-4 flex items-center justify-between gap-3 border-b border-white/10 pb-3">
                 <div>
                   <p className="font-semibold text-white">Explore StudyLuna</p>
@@ -130,7 +130,7 @@ export function Navbar() {
         </Link>
 
         <nav aria-label="Quick links" className="ml-5 hidden items-center gap-1 lg:flex">
-          <Link to="/dashboard" className="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white">Dashboard</Link>
+          <Link to="/dashboard" className="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white">Workspace</Link>
           <Link to="/luna-ai" className="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white">AI Tutor</Link>
           <Link to="/hub" search={{ tab: "learning" }} className="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white">Learning Hub</Link>
         </nav>
