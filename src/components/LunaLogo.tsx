@@ -37,7 +37,6 @@ const FIXED_FESTIVALS: DatedFestival[] = [
   { name: "Mattu Pongal", date: "01-16", style: "harvest" },
   { name: "Kanuma", date: "01-17", style: "harvest" },
   { name: "Republic Day", date: "01-26", style: "national" },
-  { name: "Basant Panchami", date: "02-14", style: "flowers" },
   { name: "International Women's Day", date: "03-08", style: "flowers" },
   { name: "April Fools' Day", date: "04-01", style: "colours" },
   { name: "May Day", date: "05-01", style: "national" },
