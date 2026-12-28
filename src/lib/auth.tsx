@@ -55,19 +55,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     }, 5000);
 
-    void supabase.auth
-      .getSession()
-      .then(({ data: result, error }) => {
+    void supabase.auth.getSession().then(
+      ({ data: result, error }) => {
         if (error) console.error("[auth] getSession error:", error);
         settle(result?.session ?? null, "initial");
-      })
-      .catch((error: unknown) => {
-        console.error("[auth] getSession failed:", error);
-      })
-      .finally(() => {
         settled = true;
         setLoading(false);
-      });
+      },
+      (error: unknown) => {
+        console.error("[auth] getSession failed:", error);
+        settled = true;
+        setLoading(false);
+      },
+    );
 
     return () => {
       clearTimeout(timeout);
@@ -102,6 +102,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (data?.branch) {
           localStorage.setItem(storageKey, data.branch);
           setBranchState(data.branch);
+          setBranchReady(true);
           return;
         }
         const stored = localStorage.getItem(storageKey);
@@ -109,9 +110,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (stored) {
           void supabase.from("profiles").update({ branch: stored }).eq("id", userId);
         }
-      })
-      .finally(() => {
-        if (!cancelled) setBranchReady(true);
+        setBranchReady(true);
+      }, (error: unknown) => {
+        if (cancelled) return;
+        console.error("[auth] profile branch lookup failed:", error);
+        setBranchReady(true);
       });
     return () => {
       cancelled = true;

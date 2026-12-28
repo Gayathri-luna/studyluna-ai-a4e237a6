@@ -45,8 +45,8 @@ function DashboardPage() {
   const todayGoals = useMemo(() => goals.filter((goal) => goal.status !== "completed" && isDueToday(goal)).slice(0, 3), [goals]);
   const branchName = (branch ? branchBySlug(branch)?.name : null) ?? "Add your learning area";
   const displayName =
-    (typeof user?.user_metadata?.full_name === "string" && user.user_metadata.full_name.trim()) ||
-    (typeof user?.user_metadata?.name === "string" && user.user_metadata.name.trim()) ||
+    (typeof user?.user_metadata?.["full_name"] === "string" && user.user_metadata["full_name"].trim()) ||
+    (typeof user?.user_metadata?.["name"] === "string" && user.user_metadata["name"].trim()) ||
     "Learner";
 
   useEffect(() => {
@@ -188,14 +188,23 @@ function DashboardPage() {
         <section className="mt-10">
           <div className="mb-4"><p className="text-xs font-semibold uppercase tracking-[.16em] text-sky-300">Explore your next step</p><h2 className="mt-1 text-2xl font-bold text-foreground">Your learning shortcuts</h2></div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {SHORTCUTS.map(({ to, label, detail, icon: Icon, ...rest }) => (
-              <Link key={to} to={to} search={"search" in rest ? rest.search : undefined} className="cosmic-panel group rounded-2xl p-5 transition-all hover:-translate-y-1 hover:border-violet-300/40">
-                <span className="flex size-10 items-center justify-center rounded-xl bg-violet-400/10 text-violet-200"><Icon className="size-5" /></span>
-                <h3 className="mt-4 font-semibold text-foreground">{label}</h3>
-                <p className="mt-1 text-xs leading-5 text-muted-foreground">{detail}</p>
-                <ArrowRight className="mt-4 size-4 text-sky-200 transition-transform group-hover:translate-x-1" />
-              </Link>
-            ))}
+            {SHORTCUTS.map((shortcut) => {
+              const { label, detail, icon: Icon } = shortcut;
+              const card = (
+                <>
+                  <span className="flex size-10 items-center justify-center rounded-xl bg-violet-400/10 text-violet-200"><Icon className="size-5" /></span>
+                  <h3 className="mt-4 font-semibold text-foreground">{label}</h3>
+                  <p className="mt-1 text-xs leading-5 text-muted-foreground">{detail}</p>
+                  <ArrowRight className="mt-4 size-4 text-sky-200 transition-transform group-hover:translate-x-1" />
+                </>
+              );
+              const className = "cosmic-panel group rounded-2xl p-5 transition-all hover:-translate-y-1 hover:border-violet-300/40";
+              return "search" in shortcut ? (
+                <Link key={shortcut.to} to={shortcut.to} search={shortcut.search} className={className}>{card}</Link>
+              ) : (
+                <Link key={shortcut.to} to={shortcut.to} className={className}>{card}</Link>
+              );
+            })}
           </div>
         </section>
 
