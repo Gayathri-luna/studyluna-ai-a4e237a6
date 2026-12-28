@@ -80,7 +80,7 @@ function RootComponent() {
           <Navbar />
           <main className="flex-1"><PageTransition /></main>
           {!isHomepage && <Footer />}
-          <BottomNav />
+          {!isHomepage && <BottomNav />}
         </div>
         {!isHomepage && <BranchWelcome />}
         {!isHomepage && <LearningReminders />}
