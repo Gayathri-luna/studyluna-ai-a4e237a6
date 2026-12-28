@@ -1,12 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  ArrowRight, Atom, BookOpen, Bot, Compass, GraduationCap, Layers3,
-  Rocket, Sparkles,
-  Target, WandSparkles, Zap,
+  ArrowRight, Atom, BookOpen, Compass, GraduationCap, Layers3,
+  Rocket, Sparkles, Target, WandSparkles,
 } from "lucide-react";
 import { HomeAiSearch } from "@/components/HomeAiSearch";
 import { Button } from "@/components/ui/button";
-import { AnimatedSection, Reveal, Stagger, LunaGlow, Particles } from "@/components/motion";
+import { AnimatedSection, Reveal, Stagger } from "@/components/motion";
 
 const DESCRIPTION = "Enter your learning universe. Explore AI study tools, build skills, create projects and shape your future with StudyLuna AI.";
 export const Route = createFileRoute("/")({
@@ -44,52 +43,94 @@ const QUICK_LINKS = [
 function HomePage() {
   return (
     <div className="home-content relative isolate overflow-hidden">
-      <AnimatedSection className="relative flex min-h-[min(790px,calc(100svh-5rem))] items-center px-4 pb-14 pt-10 sm:px-6 lg:px-8">
-        <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 -z-20 opacity-70" />
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_50%_35%,rgba(104,68,190,0.18),transparent_55%)]" />
-        <LunaGlow className="pointer-events-none absolute left-[58%] top-[12%] -z-10 h-[24rem] w-[24rem] rounded-full bg-violet-500/20 blur-[110px]" />
-        <Particles count={22} className="opacity-60" />
-        <div className="pointer-events-none absolute right-[7%] top-[16%] hidden h-44 w-44 rounded-full border border-violet-300/15 animate-float lg:block">
-          <div className="hero-orb absolute inset-5 rounded-full bg-gradient-to-br from-violet-300/80 via-indigo-500/50 to-sky-500/40" />
-          <div className="absolute -right-5 top-1/3 h-5 w-5 rounded-full bg-sky-300 shadow-[0_0_30px_rgba(96,190,255,.9)]" />
+      <AnimatedSection className="relative isolate overflow-hidden px-4 pb-16 pt-14 sm:px-6 sm:pb-20 sm:pt-20 lg:px-8">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-20 h-[42rem] bg-[radial-gradient(ellipse_at_48%_12%,rgba(124,92,246,.18),transparent_62%)]" />
+        <div aria-hidden className="pointer-events-none absolute -right-32 top-28 -z-10 size-[28rem] rounded-full bg-sky-400/[.08] blur-[110px]" />
+        <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.02fr_.98fr] lg:gap-14">
+          <Reveal className="relative">
+            <div className="hero-kicker inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] font-bold tracking-[.14em]">
+              <Sparkles className="size-3.5 text-violet-300" />
+              ONE WORKSPACE. MANY WAYS TO GROW.
+            </div>
+            <h1 className="mt-7 max-w-2xl text-balance text-4xl font-extrabold leading-[1.08] tracking-[-.045em] text-foreground sm:text-5xl lg:text-6xl">
+              Think bigger.<br />
+              <span className="text-gradient-animated">Learn anything.</span><br />
+              Build what’s next.
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+              A connected space to explore ideas, build real skills, create meaningful work and make progress—wherever you’re starting from.
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <Button asChild size="lg" className="hero-button h-12 rounded-full px-7 font-semibold">
+                <Link to="/ai-tools">Explore the workspace <ArrowRight className="ml-2 size-4" /></Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="h-12 rounded-full border-violet-300/25 bg-white/[.04] px-7 text-foreground backdrop-blur-xl hover:bg-white/[.09]">
+                <Link to="/hub" search={{ tab: "learning" }}>Discover learning paths</Link>
+              </Button>
+            </div>
+            <div className="mt-8 max-w-xl"><HomeAiSearch /></div>
+            <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-2"><BookOpen className="size-3.5 text-violet-300" /> Learn</span>
+              <span className="inline-flex items-center gap-2"><WandSparkles className="size-3.5 text-fuchsia-300" /> Create</span>
+              <span className="inline-flex items-center gap-2"><Rocket className="size-3.5 text-sky-300" /> Grow</span>
+            </div>
+          </Reveal>
+
+          <Reveal className="relative mx-auto w-full max-w-[34rem]">
+            <div aria-hidden className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-violet-500/15 via-transparent to-sky-400/15 blur-2xl" />
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-white/15 bg-[#111326]/95 p-4 shadow-[0_30px_100px_rgba(20,12,55,.28)] backdrop-blur-2xl sm:p-5">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/30 to-sky-400/20 text-violet-200"><Sparkles className="size-4" /></span>
+                  <div><p className="text-sm font-semibold text-white">Your workspace</p><p className="text-[11px] text-slate-400">A clear place to move forward</p></div>
+                </div>
+                <span className="rounded-full border border-emerald-300/20 bg-emerald-300/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-200">Ready when you are</span>
+              </div>
+              <div className="mt-5 rounded-2xl border border-violet-300/15 bg-gradient-to-br from-violet-500/15 via-fuchsia-500/[.06] to-sky-400/10 p-4 sm:p-5">
+                <p className="text-[10px] font-bold tracking-[.16em] text-violet-200">START WITH AN IDEA</p>
+                <p className="mt-2 text-xl font-bold leading-snug text-white sm:text-2xl">Turn curiosity into something real.</p>
+                <p className="mt-2 text-xs leading-5 text-slate-300">Ask, explore, plan or create—your next step starts here.</p>
+                <div className="mt-4 flex items-center gap-2 rounded-xl border border-white/10 bg-black/20 px-3 py-3">
+                  <Sparkles className="size-4 shrink-0 text-violet-200" />
+                  <span className="text-xs text-slate-400">What would you like to work on?</span>
+                  <ArrowRight className="ml-auto size-4 text-slate-300" />
+                </div>
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-3">
+                <div className="rounded-2xl border border-white/10 bg-white/[.045] p-4">
+                  <BookOpen className="size-5 text-violet-200" />
+                  <p className="mt-3 text-sm font-semibold text-white">Learn</p>
+                  <p className="mt-1 text-[11px] leading-5 text-slate-400">Build understanding and skills.</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[.045] p-4">
+                  <WandSparkles className="size-5 text-fuchsia-200" />
+                  <p className="mt-3 text-sm font-semibold text-white">Create</p>
+                  <p className="mt-1 text-[11px] leading-5 text-slate-400">Shape ideas into useful work.</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[.045] p-4">
+                  <Compass className="size-5 text-sky-200" />
+                  <p className="mt-3 text-sm font-semibold text-white">Explore</p>
+                  <p className="mt-1 text-[11px] leading-5 text-slate-400">Find paths and possibilities.</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[.045] p-4">
+                  <Target className="size-5 text-emerald-200" />
+                  <p className="mt-3 text-sm font-semibold text-white">Progress</p>
+                  <p className="mt-1 text-[11px] leading-5 text-slate-400">Keep your next steps in view.</p>
+                </div>
+              </div>
+              <div className="mt-4 flex items-center justify-between rounded-xl border border-white/10 bg-white/[.035] px-4 py-3">
+                <span className="text-xs text-slate-300">One connected learning universe</span>
+                <span className="flex items-center gap-1 text-[10px] font-semibold text-violet-200"><span className="size-1.5 rounded-full bg-violet-300" /> StudyLuna AI</span>
+              </div>
+            </div>
+          </Reveal>
         </div>
-        <div className="pointer-events-none absolute bottom-[12%] left-[5%] hidden h-20 w-20 rounded-full border border-sky-300/20 animate-float lg:block" style={{ animationDelay: "-2.5s" }}>
-          <div className="hero-orb absolute inset-2 rounded-full bg-gradient-to-br from-sky-200/70 to-indigo-600/60" />
-        </div>
-        <Reveal className="relative mx-auto w-full max-w-6xl text-center">
-          <div className="hero-kicker mx-auto inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] font-bold tracking-[.16em]">
-            <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-sky-300 opacity-60" /><span className="relative inline-flex size-2 rounded-full bg-sky-300" /></span>
-            THE FUTURE OF LEARNING IS HERE
-          </div>
-          <h1 className="mx-auto mt-8 text-balance font-extrabold text-foreground">
-            Your mind is the <span className="text-gradient-animated">universe.</span><br />
-            <span className="text-gradient-animated">Explore</span> what’s possible.
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
-            One intelligent space to learn deeply, create boldly, master new skills and turn curiosity into momentum.
-          </p>
-          <div className="mx-auto mt-8 max-w-2xl"><HomeAiSearch /></div>
-          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button asChild size="lg" className="hero-button h-12 rounded-full px-7 font-semibold">
-              <Link to="/ai-tools">Explore AI universe <Sparkles className="ml-2 size-4" /></Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="h-12 rounded-full border-violet-300/25 bg-white/[.04] px-7 text-foreground backdrop-blur-xl hover:bg-white/[.09]">
-              <Link to="/hub" search={{ tab: "learning" }}>Enter Learning Hub <ArrowRight className="ml-2 size-4" /></Link>
-            </Button>
-          </div>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-2"><Zap className="size-3.5 text-violet-300" /> Student-first AI</span>
-            <span className="inline-flex items-center gap-2"><Target className="size-3.5 text-sky-300" /> Learn at your pace</span>
-            <span className="inline-flex items-center gap-2"><Bot className="size-3.5 text-fuchsia-300" /> One connected ecosystem</span>
-          </div>
-        </Reveal>
-        <div aria-hidden className="pointer-events-none absolute bottom-0 left-1/2 h-px w-[min(80%,900px)] -translate-x-1/2 bg-gradient-to-r from-transparent via-violet-400/40 to-transparent" />
       </AnimatedSection>
 
       <AnimatedSection className="px-4 py-12 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div><p className="text-xs font-bold tracking-[.18em] text-violet-300">CHOOSE YOUR ORBIT</p><h2 className="mt-2 text-3xl font-bold text-foreground">A universe of ways to grow.</h2></div>
+            <div><p className="text-xs font-bold tracking-[.18em] text-violet-300">CHOOSE YOUR ORBIT</p><h2 className="mt-2 text-3xl font-bold text-foreground">Explore what you can do.</h2></div>
             <Link to="/ai-tools" className="inline-flex items-center gap-2 text-sm font-semibold text-violet-300 hover:text-sky-200">Explore all tools <ArrowRight className="size-4" /></Link>
           </div>
           <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

@@ -72,7 +72,7 @@ function DashboardPage() {
       <div className="container relative mx-auto max-w-7xl px-4 py-7 pb-28 sm:px-6 sm:py-10 lg:px-8">
         <header className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="flex items-center gap-2 inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-300/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-violet-200">
+            <p className="inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-300/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-violet-200">
               <Sparkles className="size-4" /> Your learning universe
             </p>
             <h1 className="mt-4 text-4xl font-black tracking-[-.045em] text-white sm:text-5xl lg:text-6xl">

@@ -788,3 +788,7 @@
   .student-app .luna-card { transition: none; }
   .student-nav-panel section:hover { transform: none; }
 }
+
+
+/* The public landing page uses its own footer and does not reserve app-tab space. */
+.student-app[data-page="home"] { padding-bottom: 0; }
