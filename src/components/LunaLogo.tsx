@@ -145,7 +145,7 @@ export function LunaLogo({
 
   return (
     <span
-      className={`luna-logo-badge relative inline-flex items-center justify-center rounded-full ${className}`}
+      className={`luna-logo-badge relative inline-flex shrink-0 items-center justify-center overflow-visible rounded-full border border-violet-200 bg-white p-1 shadow-[0_2px_10px_rgba(91,65,150,.16)] ${className}`}
       style={{ width: size, height: size }}
       title={festival ? `StudyLuna celebrates ${festival.name}` : "StudyLuna"}
       data-festival={festival?.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") ?? "none"}
@@ -176,7 +176,7 @@ export function LunaLogo({
         alt="StudyLuna logo"
         width={size}
         height={size}
-        className="animate-float h-full w-full rounded-full object-contain transition-transform duration-300 group-hover:scale-110"
+        className="animate-float relative z-[1] h-full w-full rounded-full bg-white object-contain p-0.5 opacity-100 drop-shadow-[0_1px_2px_rgba(35,20,70,.28)] transition-transform duration-300 group-hover:scale-110"
       />
       {festival && <span className="sr-only">{festival.name}: {festival.decorationLabel}</span>}
     </span>
