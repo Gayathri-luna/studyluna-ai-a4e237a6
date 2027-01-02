@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
+import { branches } from "@/data/branches";
 
 const BASE_URL = "https://studyluna-ai.lovable.app";
 
@@ -13,6 +14,12 @@ const entries: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/platform", changefreq: "monthly", priority: "0.9" },
   { path: "/hub", changefreq: "weekly", priority: "0.9" },
+  { path: "/roadmaps", changefreq: "monthly", priority: "0.8" },
+  ...branches.map(({ slug }) => ({
+    path: `/roadmaps/${slug}`,
+    changefreq: "monthly" as const,
+    priority: "0.8",
+  })),
   { path: "/projects", changefreq: "weekly", priority: "0.8" },
   { path: "/luna-ai", changefreq: "monthly", priority: "0.8" },
   { path: "/industry-news", changefreq: "weekly", priority: "0.7" },
